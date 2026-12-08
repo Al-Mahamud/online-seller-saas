@@ -17,7 +17,7 @@ import { Label } from "@/components/ui/label";
 import { AuthPage, authButton, LabelLink, StepBar } from "./AuthLayout";
 import { CodeBoxes } from "./CodeBoxes";
 import { ResendCode } from "./ResendCode";
-import { code, name, newPassword, newUserId, phone } from "./schemas";
+import { code, name, newPassword, newUserId, optionalEmail, phone } from "./schemas";
 
 const route = getRouteApi("/_auth/sign-up");
 
@@ -26,7 +26,7 @@ const detailsSchema = z
     name,
     phone,
     userId: newUserId,
-    email: z.string().check(z.trim()),
+    email: optionalEmail,
     password: newPassword,
     confirmPassword: z.string().check(z.minLength(1, "field.required")),
     codeSentTo: z.enum(["PHONE", "EMAIL"]),

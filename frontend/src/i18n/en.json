@@ -262,6 +262,8 @@
   },
   "field": {
     "required": "Please fill this in.",
+    "phoneInvalid": "Enter a Bangladesh mobile number, like 01712345678.",
+    "emailInvalid": "Enter a valid email address, like name@gmail.com.",
     "sixDigits": "Enter the 6-digit code.",
     "passwordShort": "The password must be at least 8 characters.",
     "passwordLong": "The password can't be longer than 128 characters.",
