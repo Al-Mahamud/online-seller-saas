@@ -104,16 +104,44 @@ class AuthTests {
     }
 
     @Test
-    void signUpCodesAreNotSentToSomeoneWhoAlreadyHasAnAccount() {
+    void signingUpWithAPhoneThatHasAnAccountSaysSoAndSendsNoCode() {
         Account existing = TestAccounts.signUpWithPhone(client(), messages);
 
         int before = messages.to(existing.e164()).size();
 
-        // Same answer as for a new number, so nobody can probe which numbers have accounts.
-        client().withHeader("X-Forwarded-For", "203.0.113.50")
-                .post("/api/v1/auth/otp", Map.of("to", existing.phone(), "purpose", "SIGNUP")).expectStatus(202);
+        // Said plainly, so the owner goes to sign in instead of waiting for a code.
+        ApiResponse answer = client().withHeader("X-Forwarded-For", "203.0.113.50")
+                .post("/api/v1/auth/otp", Map.of("to", existing.phone(), "purpose", "SIGNUP"))
+                .expectError(409, "account.phone_taken");
 
+        assertThat(answer.<String>json("$.detail")).isEqualTo("An account with this phone number already exists.");
         assertThat(messages.to(existing.e164())).hasSize(before);
+    }
+
+    @Test
+    void signingUpWithAnEmailThatHasAnAccountSaysSoAndSendsNoCode() {
+        Account existing = TestAccounts.signUp(client(), messages);
+
+        int before = messages.to(existing.email()).size();
+
+        client().withHeader("X-Forwarded-For", "203.0.113.51").withHeader("Accept-Language", "en")
+                .post("/api/v1/auth/otp", Map.of("to", existing.email().toUpperCase(), "purpose", "SIGNUP"))
+                .expectError(409, "account.email_taken");
+
+        assertThat(messages.to(existing.email())).hasSize(before);
+    }
+
+    @Test
+    void probingForAccountsStillCountsAgainstTheLimits() {
+        Account existing = TestAccounts.signUp(client(), messages);
+        ApiClient prober = client().withHeader("X-Forwarded-For", "203.0.113.52");
+
+        prober.post("/api/v1/auth/otp", Map.of("to", existing.email(), "purpose", "SIGNUP"))
+                .expectError(409, "account.email_taken");
+
+        // The same address again within the minute: the cooldown counted the first try.
+        prober.post("/api/v1/auth/otp", Map.of("to", existing.email(), "purpose", "SIGNUP"))
+                .expectError(429, "rate_limited");
     }
 
     @Test

@@ -14,7 +14,7 @@ export function Brand({ large = false, onDark = false }: { large?: boolean; onDa
           large ? "size-9.5 text-xl" : "size-8 text-sm",
         )}
       >
-        ম
+        C
       </span>
       <span
         className={cn(

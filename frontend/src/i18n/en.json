@@ -315,9 +315,11 @@
       "continue": "Continue",
       "unavailable": "New accounts can't be created right now. Please try again a little later.",
       "haveAccount": "Already have an account?",
+      "isItYours": "Is it yours?",
       "signIn": "Sign in",
       "codeTitle": "Enter the code",
-      "codeSent": "We've sent a 6-digit code to {{to}}. If it doesn't arrive, there may already be an account with it: try signing in.",
+      "codeSent": "We've sent a 6-digit code to {{to}}.",
+      "checkSpam": "Can't find it? Check your spam folder.",
       "submit": "Create account",
       "editDetails": "Change my details"
     },

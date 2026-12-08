@@ -54,6 +54,8 @@ Keeps green `#0B6B4F`, ink `#17201B` and Hind Siliguri in its three weights, so 
 
 **Sign up, step 2.** Step bar, six boxes for the code, "অ্যাকাউন্ট খুলুন", the resend timer and "তথ্য বদলান".
 
+**Sign up, an existing account.** When the phone or email that gets the code already has an account, step 1 stays: the field says so ("এই ইমেইল ঠিকানায় আগেই একটি অ্যাকাউন্ট আছে।") with "অ্যাকাউন্টটি কি আপনার?", "লগ ইন করুন" and "ইউজার আইডি ভুলে গেছেন?" under it. Typing another one takes them away. Step 2 no longer guesses about existing accounts; for email it adds "কোড খুঁজে না পেলে স্প্যাম ফোল্ডারও দেখুন।"
+
 **User ID field states.** Before checking, checking, available, already taken, not allowed. Typing again clears the result.
 
 **Forgot user ID.** Phone or email, then the six-box code, then the ID shown large with "লগ ইন করুন" and "পাসওয়ার্ডও ভুলে গেছেন?". The code screen says the same thing whether or not an account exists.
@@ -156,3 +158,4 @@ Each has a default that the build will use unless changed.
 - **Nov 5, 2026:** sign-in and sign-up no longer promise "১৪ দিন বিনামূল্যে Pro"; they say to start free ('নতুন? বিনামূল্যে শুরু করুন।', and on sign-up 'বিনামূল্যে শুরু করুন। ব্যবসা বাড়লে Starter বা Pro নিন।').
 - **Nov 5, 2026:** at Al Mahamud's request, local runs open the admin area with `is_platform_admin` alone, without two-step sign-in (`mojud.admin.require-two-factor: false` in `application-local.yml`). A server refuses to start with it off (ProductionChecks), and the browser tests' server keeps it on.
 - **Nov 7, 2026:** a new password must differ from the current one: on the security page, and when staff set their first one (keeping the starting password, which the owner saw and sent, was allowed). A bad phone number asks for a phone number, not "a phone number or email". Two-step setup's wrong-code message no longer mentions recovery codes, and its texts load with the security page (size budget). Signing out no longer leaves refused requests behind. Security emails write times in Bangla ("রাত ৯:৫৮").
+- **Dec 8, 2026:** at Al Mahamud's request, sign-up says when the phone or email already has an account (`POST /auth/otp` answers 409 `account.phone_taken` or `account.email_taken`), instead of answering 202 and sending nothing, which left people waiting for a code. This shows whether an account exists: chosen for clarity. The code limits apply before the lookup, so checking many addresses stays slow (20 an hour from one IP, one a minute per address). Forgot user ID and forgot password still answer the same either way. The brand mark shows "C" for Chintaless.

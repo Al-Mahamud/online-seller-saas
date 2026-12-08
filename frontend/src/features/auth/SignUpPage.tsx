@@ -14,7 +14,7 @@ import { showServerError } from "@/components/form/serverErrors";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { AuthPage, authButton, StepBar } from "./AuthLayout";
+import { AuthPage, authButton, LabelLink, StepBar } from "./AuthLayout";
 import { CodeBoxes } from "./CodeBoxes";
 import { ResendCode } from "./ResendCode";
 import { code, name, newPassword, newUserId, phone } from "./schemas";
@@ -46,6 +46,31 @@ type Details = Omit<z.output<typeof detailsSchema>, "confirmPassword">;
 
 const codeSchema = z.object({ code });
 
+/** The answers that mean the phone or email already belongs to an account, and where they show. */
+const TAKEN_FIELDS = { "account.phone_taken": "phone", "account.email_taken": "email" } as const;
+
+function takenContact(error: unknown) {
+  return error instanceof ApiError && error.code in TAKEN_FIELDS
+    ? TAKEN_FIELDS[error.code as keyof typeof TAKEN_FIELDS]
+    : undefined;
+}
+
+/** Under a phone or email that already has an account: the way in, instead of a second account. */
+function ExistingAccount({ redirect }: { redirect?: string }) {
+  const { t } = useTranslation();
+  return (
+    <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+      <span className="text-muted-foreground">{t("auth.signUp.isItYours")}</span>
+      <Button variant="link" className="-my-2.5 px-0 text-sm font-semibold" asChild>
+        <Link to="/sign-in" search={{ redirect }}>
+          {t("auth.signUp.signIn")}
+        </Link>
+      </Button>
+      <LabelLink to="/forgot-user-id">{t("auth.userId.forgot")}</LabelLink>
+    </p>
+  );
+}
+
 const CHANNEL_CARD =
   "min-h-13 rounded-[10px] border-[1.5px] border-input px-3 text-base font-semibold has-checked:border-primary has-checked:bg-accent has-focus-visible:ring-3 has-focus-visible:ring-ring/50";
 
@@ -60,6 +85,8 @@ export function SignUpPage() {
   const [details, setDetails] = useState<Details>();
   // The last answer about a User ID: it stands only while that ID is what's in the box.
   const [checked, setChecked] = useState<{ userId: string; available: boolean }>();
+  // The phone or email that already has an account: its field offers signing in instead.
+  const [taken, setTaken] = useState<"phone" | "email">();
 
   const detailsForm = useForm({
     resolver: zodResolver(detailsSchema),
@@ -78,6 +105,8 @@ export function SignUpPage() {
   const typedUserId = detailsForm.watch("userId").trim();
   const userIdFree = checked?.userId === typedUserId && checked.available;
   const userIdError = detailsForm.getFieldState("userId", detailsForm.formState).error;
+  const phoneError = detailsForm.getFieldState("phone", detailsForm.formState).error;
+  const emailError = detailsForm.getFieldState("email", detailsForm.formState).error;
 
   // With one way of receiving codes there is nothing to choose (no SMS until a gateway is set up).
   const onlyChannel = channels.length === 1 ? channels[0] : undefined;
@@ -125,11 +154,18 @@ export function SignUpPage() {
     meta: { showsOwnErrors: true },
     onSuccess: (_data, values) => setDetails(values),
     onError: (error, values) => {
-      if (details) {
+      const contact = takenContact(error);
+      // A resend that fails stays on the code screen, unless the contact turned out to have an account.
+      if (details && !contact) {
         showServerError(codeForm, error);
-      } else {
-        showServerError(detailsForm, error, { fields: { to: values.codeSentTo === "PHONE" ? "phone" : "email" } });
+        return;
       }
+      setDetails(undefined);
+      setTaken(contact);
+      showServerError(detailsForm, error, {
+        fields: { to: values.codeSentTo === "PHONE" ? "phone" : "email" },
+        codes: TAKEN_FIELDS,
+      });
     },
   });
   const create = useMutation({
@@ -152,6 +188,7 @@ export function SignUpPage() {
       if (taken || (error instanceof ApiError && error.fields.some((field) => field.field !== "code"))) {
         setDetails(undefined);
         setChecked(undefined);
+        setTaken(takenContact(error));
         showServerError(detailsForm, error, {
           codes: {
             "account.phone_taken": "phone",
@@ -169,7 +206,11 @@ export function SignUpPage() {
     return (
       <AuthPage
         title={t("auth.signUp.codeTitle")}
-        description={t("auth.signUp.codeSent", { to: details.codeSentTo === "PHONE" ? details.phone : details.email })}
+        description={
+          details.codeSentTo === "PHONE"
+            ? t("auth.signUp.codeSent", { to: details.phone })
+            : `${t("auth.signUp.codeSent", { to: details.email })} ${t("auth.signUp.checkSpam")}`
+        }
       >
         <StepBar step={2} />
         <form
@@ -213,7 +254,10 @@ export function SignUpPage() {
             <FormError form={detailsForm} strong />
           </div>
           <TextField form={detailsForm} name="name" label={t("auth.signUp.name")} autoComplete="name" />
-          <TextField form={detailsForm} name="phone" label={t("auth.phone")} type="tel" autoComplete="tel" />
+          <div className="flex min-w-0 flex-col gap-1.5">
+            <TextField form={detailsForm} name="phone" label={t("auth.phone")} type="tel" autoComplete="tel" />
+            {taken === "phone" && phoneError && <ExistingAccount redirect={redirect} />}
+          </div>
           <div className="min-w-0 min-[880px]:col-span-2">
             <TextField
               form={detailsForm}
@@ -258,7 +302,7 @@ export function SignUpPage() {
               {userIdFree ? t("auth.userId.available") : ""}
             </p>
           </div>
-          <div className="min-w-0 min-[880px]:col-span-2">
+          <div className="flex min-w-0 flex-col gap-1.5 min-[880px]:col-span-2">
             <TextField
               form={detailsForm}
               name="email"
@@ -266,6 +310,7 @@ export function SignUpPage() {
               type="email"
               autoComplete="email"
             />
+            {taken === "email" && emailError && <ExistingAccount redirect={redirect} />}
           </div>
           <div className="min-w-0 min-[880px]:col-span-2">
             <PasswordField
