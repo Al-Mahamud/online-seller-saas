@@ -68,9 +68,15 @@ class AuthService {
 
     /**
      * Sends a code only when it can be used: sign-up codes to a phone or email no account has
-     * verified, User ID recovery codes to one an account has verified. The answer is the same
-     * either way, the limits apply before the lookup, and sending happens after the answer, so
-     * callers cannot learn whether an account exists.
+     * verified, User ID recovery codes to one an account has verified.
+     *
+     * <p>Sign-up says plainly when the phone or email already has an account
+     * ({@code account.phone_taken} or {@code account.email_taken}), so that person is sent to sign
+     * in instead of waiting for a code that never comes. This shows that an account exists, a
+     * choice made for clarity (Dec 2026). The limits apply before the lookup, so probing stays
+     * slow (20 an hour from one IP). Recovery still answers the same either way.
+     *
+     * @throws ApiException {@code account.phone_taken} or {@code account.email_taken} for SIGNUP
      */
     void requestCode(OtpDestination destination, OtpPurpose purpose, String clientIp) {
         if (purpose == OtpPurpose.VERIFY_CONTACT || purpose == OtpPurpose.PASSWORD_RESET) {
@@ -80,9 +86,13 @@ class AuthService {
         otp.requireAvailable(destination.channel());
         limits.codeRequested(destination.value(), purpose, clientIp);
         Optional<User> holder = users.findVerified(destination);
-        // A disabled account gets no codes: it cannot use them, and each SMS costs money.
-        boolean usable = purpose == OtpPurpose.SIGNUP ? holder.isEmpty() : holder.map(User::isActive).orElse(false);
-        if (usable) {
+        if (purpose == OtpPurpose.SIGNUP) {
+            if (holder.isPresent()) {
+                throw new ApiException(destination.isPhone() ? ErrorCode.PHONE_TAKEN : ErrorCode.EMAIL_TAKEN);
+            }
+            otp.issue(destination, purpose);
+        } else if (holder.map(User::isActive).orElse(false)) {
+            // A disabled account gets no codes: it cannot use them, and each SMS costs money.
             otp.issue(destination, purpose);
         }
     }

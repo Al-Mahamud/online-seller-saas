@@ -76,7 +76,10 @@ class AuthController {
     record CodeRequest(@NotBlank String to, @NotNull OtpPurpose purpose) {
     }
 
-    /** Always 202, whether or not a code was sent (see AuthService#requestCode). */
+    /**
+     * 202 when a code was sent, and for recovery also when it wasn't. A sign-up for a phone or
+     * email that already has an account gets 409 instead (see AuthService#requestCode).
+     */
     @PostMapping("/otp")
     @ResponseStatus(HttpStatus.ACCEPTED)
     void requestCode(@Valid @RequestBody CodeRequest body, HttpServletRequest request) {

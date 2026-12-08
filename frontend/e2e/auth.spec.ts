@@ -113,22 +113,78 @@ test("the two passwords must match before a code is sent", async ({ page }) => {
   await expectFirstRun(page);
 });
 
-test("a detail the server refuses leads back to the details, with the problem under its field", async ({ page }) => {
-  const phone = newPhone();
+test("a wrong phone or email stops on the details, before a code is sent", async ({ page }) => {
+  const email = newEmail();
   await page.goto("/sign-up");
 
   await label(page, "আপনার নাম").fill("Rahima Khatun");
-  await label(page, "ফোন নম্বর").fill(phone);
+  await label(page, "ফোন নম্বর").fill("0171234567");
   await label(page, "ইউজার আইডি").fill(newUserId());
-  await label(page, "ইমেইল (ঐচ্ছিক)").fill("not-an-email");
+  await label(page, "ইমেইল (ঐচ্ছিক)").fill("rahima@gmail");
   await label(page, "পাসওয়ার্ড").fill(PASSWORD);
   await label(page, "পাসওয়ার্ড আবার দিন").fill(PASSWORD);
   await page.getByRole("button", { name: "এগিয়ে যান" }).click();
+
+  // Both are wrong, whichever one the code goes to: each says so under itself.
+  await expect(page.getByRole("heading", { level: 1, name: "নতুন অ্যাকাউন্ট" })).toBeVisible();
+  await expect(page.getByText("বাংলাদেশি মোবাইল নম্বর দিন, যেমন 01712345678।")).toBeVisible();
+  await expect(label(page, "ফোন নম্বর")).toHaveAttribute("aria-invalid", "true");
+  await expect(page.getByText("সঠিক ইমেইল ঠিকানা দিন, যেমন name@gmail.com।")).toBeVisible();
+  await expect(label(page, "ইমেইল (ঐচ্ছিক)")).toHaveAttribute("aria-invalid", "true");
+  await expectAccessible(page);
+
+  // Put right, the code goes, and the account is made with them.
+  const phone = newPhone();
+  await label(page, "ফোন নম্বর").fill(phone);
+  await label(page, "ইমেইল (ঐচ্ছিক)").fill(email);
+  await page.getByRole("button", { name: "এগিয়ে যান" }).click();
   await label(page, "৬ সংখ্যার কোড").fill(await readCode(page.request, phone));
   await page.getByRole("button", { name: "অ্যাকাউন্ট খুলুন" }).click();
+  await expectFirstRun(page);
+});
 
+test("an email that already has an account says so, and offers signing in instead", async ({ page }) => {
+  // An account whose email is proved in its settings: a different kind of code from signing up,
+  // so the one sign-up code a minute to this address is still unused.
+  const email = newEmail();
+  await signUpWithBusiness(page.request);
+  const headers = { "X-XSRF-TOKEN": await xsrf(page) };
+  await page.request.post("/api/v1/me/contact/code", { headers, data: { to: email } });
+  const proved = await page.request.post("/api/v1/me/contact", {
+    headers,
+    data: { to: email, code: await readCode(page.request, email), currentPassword: PASSWORD },
+  });
+  expect(proved.ok()).toBe(true);
+  await page.request.post("/api/v1/auth/logout", { headers: { "X-XSRF-TOKEN": await xsrf(page) } });
+
+  await page.goto("/sign-up");
+  await label(page, "আপনার নাম").fill("Rahima Khatun");
+  await label(page, "ফোন নম্বর").fill(newPhone());
+  await label(page, "ইউজার আইডি").fill(newUserId());
+  await label(page, "ইমেইল (ঐচ্ছিক)").fill(email);
+  await label(page, "পাসওয়ার্ড").fill(PASSWORD);
+  await label(page, "পাসওয়ার্ড আবার দিন").fill(PASSWORD);
+  await page.getByRole("radio", { name: "ইমেইল" }).check();
+  await page.getByRole("button", { name: "এগিয়ে যান" }).click();
+
+  // Still on the details, with the reason under the email and the ways in beside it.
   await expect(page.getByRole("heading", { level: 1, name: "নতুন অ্যাকাউন্ট" })).toBeVisible();
-  await expect(label(page, "ইমেইল (ঐচ্ছিক)")).toHaveAttribute("aria-invalid", "true");
+  await expect(page.getByText("এই ইমেইল ঠিকানায় আগেই একটি অ্যাকাউন্ট আছে।")).toBeVisible();
+  await expect(page.getByRole("textbox", { name: "ইমেইল", exact: true })).toHaveAttribute("aria-invalid", "true");
+  const offer = page.getByText("অ্যাকাউন্টটি কি আপনার?").locator("..");
+  await expect(offer.getByRole("link", { name: "লগ ইন" })).toHaveAttribute("href", "/sign-in");
+  await expect(offer.getByRole("link", { name: "ইউজার আইডি ভুলে গেছেন?" })).toHaveAttribute("href", "/forgot-user-id");
+  await expectAccessible(page);
+
+  // Typing another address takes the offer away with the error.
+  await page.getByRole("textbox", { name: "ইমেইল", exact: true }).fill(newEmail());
+  await expect(page.getByText("অ্যাকাউন্টটি কি আপনার?")).toBeHidden();
+  await expect(page.getByRole("textbox", { name: "ইমেইল", exact: true })).not.toHaveAttribute("aria-invalid", "true");
+
+  // A new address goes on to its code, with the spam folder mentioned.
+  await page.getByRole("button", { name: "এগিয়ে যান" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "কোড দিন" })).toBeVisible();
+  await expect(page.getByText("কোড খুঁজে না পেলে স্প্যাম ফোল্ডারও দেখুন।")).toBeVisible();
 });
 
 async function xsrf(page: Page): Promise<string> {
