@@ -99,7 +99,7 @@ class AuthTests {
                 .post("/api/v1/auth/otp", Map.of("to", email, "purpose", "SIGNUP")).expectStatus(202);
 
         CapturedMessages.Message message = messages.to(email).get(0);
-        assertThat(message.subject()).startsWith("আপনার মজুদ কোড");
+        assertThat(message.subject()).startsWith("আপনার Chintaless কোড");
         assertThat(message.body()).contains("কাউকে দেবেন না");
     }
 

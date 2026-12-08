@@ -81,7 +81,7 @@ public class TwoFactor {
 
     /**
      * A new secret for the app, replacing an unfinished setup. {@code accountName} is what the app
-     * shows under "Mojud" (the phone number).
+     * shows under "Chintaless" (the phone number).
      */
     @Transactional
     public Setup setup(UUID userId, String accountName) {
@@ -102,9 +102,9 @@ public class TwoFactor {
                 .params(userId, box.seal(secret, owner(userId)), now, now)
                 .update();
         String base32 = Totp.base32(secret);
-        String label = URLEncoder.encode("Mojud:" + accountName, StandardCharsets.UTF_8).replace("+", "%20");
+        String label = URLEncoder.encode("Chintaless:" + accountName, StandardCharsets.UTF_8).replace("+", "%20");
         return new Setup(base32, "otpauth://totp/" + label + "?secret=" + base32
-                + "&issuer=Mojud&algorithm=SHA1&digits=6&period=" + Totp.PERIOD_SECONDS);
+                + "&issuer=Chintaless&algorithm=SHA1&digits=6&period=" + Totp.PERIOD_SECONDS);
     }
 
     /** Turns it on with a code from the app; returns the recovery codes, shown this once. */

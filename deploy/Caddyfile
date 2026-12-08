@@ -53,3 +53,9 @@
 	header -Server
 	log
 }
+
+# www.APP_DOMAIN gets its own certificate and sends visitors to APP_DOMAIN, keeping the path.
+# Its DNS record must point at this server too.
+www.{$APP_DOMAIN} {
+	redir https://{$APP_DOMAIN}{uri} permanent
+}

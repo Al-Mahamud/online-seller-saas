@@ -14,7 +14,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.util.HtmlUtils;
 
 /**
- * Mojud's invoices to a business as printable HTML (implementation-plan.md 11b; browsers draw Bangla
+ * Chintaless's invoices to a business as printable HTML (implementation-plan.md 11b; browsers draw Bangla
  * correctly, so PDFs are saved from the browser). In Bangla or English; VAT shown.
  */
 @Component
@@ -48,7 +48,7 @@ class InvoicePages {
         html.append("<!doctype html>\n<html lang=\"").append(bangla ? "bn" : "en").append("\">\n<head>\n<meta charset=\"utf-8\">\n<title>")
                 .append(e(label("invoice.title", locale) + " " + invoice.number())).append("</title>\n<style>\n").append(STYLE)
                 .append("</style>\n</head>\n<body>\n<main class=\"invoice\">\n<header>\n<div><h1>")
-                .append(e(environment.getProperty("mojud.billing.seller.name", "Mojud"))).append("</h1><p>")
+                .append(e(environment.getProperty("mojud.billing.seller.name", "Chintaless"))).append("</h1><p>")
                 .append(e(environment.getProperty("mojud.billing.seller.address", ""))).append("</p>");
         String bin = environment.getProperty("mojud.billing.seller.bin", "");
         if (!bin.isBlank()) {

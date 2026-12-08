@@ -11,5 +11,5 @@ View the invoice:
 https://app.mojud.example/billing/invoices/01a1833c-e2b9-773b-930d-1a351c3f0b06
 
 -- 
-Mojud
-This email was sent automatically by Mojud, so replies are not read.
+Chintaless
+This email was sent automatically by Chintaless, so replies are not read.

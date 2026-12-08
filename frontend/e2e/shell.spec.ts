@@ -16,7 +16,7 @@ test("opens in Bangla with the four tabs", async ({ page }, info) => {
   await page.goto("/");
 
   await expect(page.locator("html")).toHaveAttribute("lang", "bn");
-  await expect(page).toHaveTitle("মজুদ");
+  await expect(page).toHaveTitle("Chintaless");
   await expect(page.getByRole("heading", { level: 1, name: "আজ" })).toBeVisible();
   const navigation = mainNavigation(page);
   await expect(navigation).toHaveCount(1);
