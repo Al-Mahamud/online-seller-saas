@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import com.mojud.billing.system.SubscriptionAdvancer;
 import com.mojud.billing.system.SubscriptionJobs;
 import com.mojud.shared.db.system.SystemDatabase;
+import com.mojud.shared.time.DhakaTime;
 import com.mojud.support.ApiClient;
 import com.mojud.support.ApiResponse;
 import com.mojud.support.CapturedMessages;
@@ -14,6 +15,8 @@ import com.mojud.support.TestBusinesses;
 import com.mojud.support.TestClock;
 import java.sql.Timestamp;
 import java.time.Duration;
+import java.time.LocalTime;
+import java.time.ZonedDateTime;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -54,6 +57,9 @@ class LifecycleTests {
 
     @BeforeEach
     void business() {
+        // Day counts are Dhaka calendar days, so each test starts at noon there whatever the hour it
+        // runs: a step of "7 days and 5 minutes" from 23:58 would end on another date.
+        startAt(LocalTime.NOON);
         owner = new ApiClient(port);
         TestAccounts.signUp(owner, messages);
         business = TestBusinesses.createOnFree(owner, "Lifecycle Shop");
@@ -173,6 +179,24 @@ class LifecycleTests {
     }
 
     @Test
+    void gracePastMidnightCountsDhakaDays() {
+        // The period ends at 23:59 in Dhaka and is found unpaid on the next date. Grace still ends
+        // 7 days after the period, at 23:59, so its last day is now 6 dates away.
+        startAt(LocalTime.of(23, 59));
+        systemDatabase.jdbc().sql("""
+                        update subscriptions set plan_code = 'PRO', status = 'ACTIVE', current_period_end = ?
+                        where business_id = ?
+                        """)
+                .params(Timestamp.from(clock.instant()), business).update();
+
+        clock.advance(Duration.ofMinutes(5));
+        advancer.advance(business);
+
+        assertThat(owner.get("/api/v1/billing").<String>json("$.status")).isEqualTo("GRACE");
+        assertThat(billingNotices().get(0)).isEqualTo("Your plan has ended. Pay within 6 days to keep making changes.");
+    }
+
+    @Test
     void aSuspendedBusinessReachesOnlyBilling() {
         systemDatabase.jdbc().sql("update subscriptions set suspended_from = status, status = 'SUSPENDED' where business_id = ?")
                 .param(business).update();
@@ -213,6 +237,16 @@ class LifecycleTests {
     }
 
     /** Moves the clock {@code days} ahead and runs the day's lifecycle. */
+    /** Moves the clock to the next {@code time} in Dhaka. */
+    private void startAt(LocalTime time) {
+        ZonedDateTime now = clock.instant().atZone(DhakaTime.ZONE);
+        ZonedDateTime next = now.with(time);
+        if (!next.isAfter(now)) {
+            next = next.plusDays(1);
+        }
+        clock.advance(Duration.between(now, next));
+    }
+
     private void day(int days) {
         clock.advance(Duration.ofDays(days));
         advancer.advance(business);
