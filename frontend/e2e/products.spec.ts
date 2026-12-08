@@ -287,7 +287,7 @@ test("shows the totals and details, and changes the details in a dialog", async 
   const totals = page.getByRole("region", { name: "পণ্যের হিসাব" });
   await expect(totals).toContainText("হাতে আছে১৩");
   await expect(totals).toContainText("বিক্রয়যোগ্য১৩");
-  await expect(totals).toContainText("৳১,৪০০–১,৫০০");
+  await expect(totals).toContainText("৳১,৪০০ – ৳১,৫০০");
   await expect(page.getByText("কোনো বর্ণনা দেওয়া হয়নি।")).toBeVisible();
   // L is at or below the business's alert level of 5.
   await expect(page.getByRole("listitem").filter({ has: page.getByRole("button", { name: "বদলান: L" }) })).toContainText(

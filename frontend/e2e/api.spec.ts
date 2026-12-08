@@ -12,7 +12,8 @@ test("reaches the API on the app's own origin", async ({ request }) => {
 test("gives every answer an ID, to find its lines in the server's log", async ({ request }) => {
   const answer = await request.get("/api/v1/me");
   const id = answer.headers()["x-request-id"];
-  expect(id).toMatch(/^[0-9a-f]{12}$/);
+  // Dhaka time to the second, then 7 random hex digits: 261208200115-01bba19 (RequestIdFilter).
+  expect(id).toMatch(/^\d{12}-[0-9a-f]{7}$/);
   expect((await answer.json()).requestId).toBe(id);
 });
 
