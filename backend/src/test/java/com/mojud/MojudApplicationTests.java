@@ -67,7 +67,7 @@ class MojudApplicationTests {
         HttpResponse<String> response = get("/api/v1/openapi");
 
         assertThat(response.statusCode()).isEqualTo(200);
-        assertThat(response.body()).contains("\"openapi\"").contains("Mojud API");
+        assertThat(response.body()).contains("\"openapi\"").contains("Chintaless API");
     }
 
     @Test

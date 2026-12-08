@@ -12,5 +12,5 @@ https://app.mojud.example/products/low-stock
 You get this every morning while products are low. Turn it off in Settings, Notifications: https://app.mojud.example/settings/notifications
 
 -- 
-Mojud
-This email was sent automatically by Mojud, so replies are not read.
+Chintaless
+This email was sent automatically by Chintaless, so replies are not read.

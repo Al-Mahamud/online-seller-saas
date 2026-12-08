@@ -8,5 +8,5 @@ Open billing:
 https://app.mojud.example/billing
 
 -- 
-Mojud
-This email was sent automatically by Mojud, so replies are not read.
+Chintaless
+This email was sent automatically by Chintaless, so replies are not read.

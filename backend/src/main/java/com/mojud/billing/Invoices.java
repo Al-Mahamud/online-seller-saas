@@ -63,7 +63,7 @@ class Invoices implements PaymentConfirmations {
     }
 
     /**
-     * A wallet the owner picked in Mojud, so SSLCommerz opens on it (its {@code multi_card_name},
+     * A wallet the owner picked in Chintaless, so SSLCommerz opens on it (its {@code multi_card_name},
      * {@code mojud.billing.sslcommerz.wallets.*}): bKash has its own; SSLCommerz documents none for
      * Nagad, so Nagad opens the mobile wallets, Nagad among them.
      */
@@ -312,7 +312,7 @@ class Invoices implements PaymentConfirmations {
         fields.put("cus_country", "Bangladesh");
         fields.put("shipping_method", "NO");
         fields.put("num_of_item", "1");
-        fields.put("product_name", "Mojud " + plan.nameEn() + (kind.equals("UPGRADE") ? " upgrade"
+        fields.put("product_name", "Chintaless " + plan.nameEn() + (kind.equals("UPGRADE") ? " upgrade"
                 : ", " + months + (months == 1 ? " month" : " months")));
         fields.put("product_category", "Software");
         fields.put("product_profile", "non-physical-goods");

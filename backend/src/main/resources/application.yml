@@ -62,7 +62,7 @@ mojud:
   email:
     # "smtp" on servers (any provider: Brevo, Amazon SES, ...); "log" locally; "none" sends nothing.
     provider: ${EMAIL_PROVIDER:none}
-    # Like: Mojud <no-reply@your-domain>. Required with smtp.
+    # Like: Chintaless <no-reply@your-domain>. Required with smtp.
     from: ${EMAIL_FROM:}
     smtp:
       host: ${SMTP_HOST:}
@@ -120,20 +120,20 @@ mojud:
       base-url: ${SSLCOMMERZ_BASE_URL:https://sandbox.sslcommerz.com}
       store-id: ${SSLCOMMERZ_STORE_ID:}
       store-password: ${SSLCOMMERZ_STORE_PASSWORD:}
-      # What the gateway's page opens on when the owner picks a wallet in Mojud (its multi_card_name).
+      # What the gateway's page opens on when the owner picks a wallet in Chintaless (its multi_card_name).
       # SSLCommerz documents "bkash"; for Nagad it documents no name, so Nagad opens the mobile wallets
       # ("mobilebank"). If SSLCommerz gives Nagad's own name, set it here.
       wallets:
         bkash: bkash
         nagad: mobilebank
-    # Printed on Mojud's invoices to businesses (placeholders until the company's details are final).
+    # Printed on Chintaless's invoices to businesses (placeholders until the company's details are final).
     seller:
-      name: Mojud
+      name: Chintaless
       address: Dhaka, Bangladesh
       bin: ""
     bank-transfer:
       # Shown when an owner chooses to pay by bank transfer; an admin marks the invoice paid on arrival.
-      instructions: "Pay by bank transfer to Mojud (account details to be added). Write the invoice number as the reference."
+      instructions: "Pay by bank transfer to Chintaless (account details to be added). Write the invoice number as the reference."
     data-deletion:
       # Deleting the data of businesses read-only for 90 days: off until the wording is approved.
       enabled: false

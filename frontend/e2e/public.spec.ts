@@ -9,7 +9,7 @@ test("sends someone signed out to sign-in, keeping the page", async ({ page }) =
 
   await expect(page).toHaveURL(/\/sign-in\?redirect=%2Fproducts$/);
   await expect(page.getByRole("heading", { level: 1, name: "আবার স্বাগতম" })).toBeVisible();
-  await expect(page).toHaveTitle("মজুদ");
+  await expect(page).toHaveTitle("Chintaless");
   await expect(page.locator("html")).toHaveAttribute("lang", "bn");
 });
 
@@ -59,7 +59,7 @@ test("can be installed: the manifest, its icons and the service worker are serve
     display: string;
     icons: { src: string; sizes: string; purpose: string }[];
   };
-  expect(manifest).toMatchObject({ name: "মজুদ", display: "standalone" });
+  expect(manifest).toMatchObject({ name: "Chintaless", display: "standalone" });
   expect(manifest.icons.map((icon) => icon.sizes)).toEqual(expect.arrayContaining(["192x192", "512x512"]));
   expect(manifest.icons.some((icon) => icon.purpose === "maskable")).toBe(true);
   for (const icon of manifest.icons) {

@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
  */
 const bn = {
   title: "অ্যাডমিন",
-  brand: "মজুদ",
+  brand: "Chintaless",
   role: "প্ল্যাটফর্ম অ্যাডমিন",
   menu: "মেনু",
   backToApp: "অ্যাপে ফিরে যান",
@@ -241,7 +241,7 @@ const bn = {
 
 const en: typeof bn = {
   title: "Admin",
-  brand: "Mojud",
+  brand: "Chintaless",
   role: "Platform admin",
   menu: "Menu",
   backToApp: "Back to the app",

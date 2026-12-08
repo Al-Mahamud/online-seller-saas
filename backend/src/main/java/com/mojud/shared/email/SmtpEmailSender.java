@@ -52,7 +52,7 @@ class SmtpEmailSender implements EmailSender {
         try {
             InternetAddress[] parsed = InternetAddress.parse(required(environment, "mojud.email.from"), true);
             if (parsed.length != 1) {
-                throw new IllegalStateException("mojud.email.from must be one address, like: Mojud <no-reply@example.com>");
+                throw new IllegalStateException("mojud.email.from must be one address, like: Chintaless <no-reply@example.com>");
             }
             from = parsed[0];
         } catch (jakarta.mail.internet.AddressException e) {

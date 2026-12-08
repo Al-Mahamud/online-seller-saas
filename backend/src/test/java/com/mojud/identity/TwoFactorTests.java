@@ -59,7 +59,7 @@ class TwoFactorTests {
         String secret = setup.json("$.secret");
         assertThat(secret).matches("[A-Z2-7]{32}");
         assertThat(setup.<String>json("$.otpauthUri"))
-                .startsWith("otpauth://totp/Mojud%3A%2B880").contains("secret=" + secret).contains("issuer=Mojud");
+                .startsWith("otpauth://totp/Chintaless%3A%2B880").contains("secret=" + secret).contains("issuer=Chintaless");
         client.post("/api/v1/me/two-factor/enable", Map.of("code", wrong(secret))).expectError(400, "two_factor.invalid_code");
         assertThat(client.get("/api/v1/me").<Boolean>json("$.twoFactorEnabled")).isFalse();
 
@@ -72,7 +72,7 @@ class TwoFactorTests {
         assertThat(status.<Boolean>json("$.enabled")).isTrue();
         assertThat(status.<Integer>json("$.recoveryCodesLeft")).isEqualTo(10);
         otherDevice.get("/api/v1/me").expectStatus(401);
-        assertThat(lastEmail(account).subject()).isEqualTo("Two-step sign-in is on for your Mojud account");
+        assertThat(lastEmail(account).subject()).isEqualTo("Two-step sign-in is on for your Chintaless account");
         client.post("/api/v1/me/two-factor/setup", Map.of("password", account.password()))
                 .expectError(409, "two_factor.already_enabled");
         // The secret is stored sealed, never as the base32 the app was given.
@@ -161,7 +161,7 @@ class TwoFactorTests {
                 .expectStatus(204);
 
         assertThat(client.get("/api/v1/me").<Boolean>json("$.twoFactorEnabled")).isFalse();
-        assertThat(lastEmail(user.account()).subject()).isEqualTo("Two-step sign-in is off for your Mojud account");
+        assertThat(lastEmail(user.account()).subject()).isEqualTo("Two-step sign-in is off for your Chintaless account");
         signIn(user.account()).get("/api/v1/me").expectStatus(200);
         assertThat(systemDatabase.jdbc().sql("""
                         select count(*) from two_factor_recovery_codes c join users u on u.id = c.user_id where u.email = ?

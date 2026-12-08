@@ -83,7 +83,7 @@ class BillingFlowTests {
         // ৳400 × 20 ÷ 30 = ৳266.67, rounded up to ৳267.
         assertThat(upgrade.<Integer>json("$.amount")).isEqualTo(26700);
         String invoice = upgrade.json("$.invoiceId");
-        assertThat(gateway.session(gateway.tranIdOf(invoice))).containsEntry("product_name", "Mojud Pro upgrade");
+        assertThat(gateway.session(gateway.tranIdOf(invoice))).containsEntry("product_name", "Chintaless Pro upgrade");
         pay(invoice, "267.00");
 
         ApiResponse billing = owner.get("/api/v1/billing");
@@ -184,10 +184,10 @@ class BillingFlowTests {
         var page = owner.download("/api/v1/billing/invoices/" + invoice + "/print?lang=en");
         assertThat(page.headers().firstValue("Content-Security-Policy")).hasValue(InvoicePages.CONTENT_SECURITY_POLICY);
         String en = new String(page.body(), StandardCharsets.UTF_8);
-        assertThat(en).contains("<h2>Invoice</h2>", "Billing Shop", "Mojud Starter, 1 month", "<p class=\"status paid\">Paid</p>",
+        assertThat(en).contains("<h2>Invoice</h2>", "Billing Shop", "Chintaless Starter, 1 month", "<p class=\"status paid\">Paid</p>",
                 "<tr class=\"total\"><th>Total</th><td class=\"n\">৳499</td></tr>", "Paid on ");
         String bn = new String(owner.download("/api/v1/billing/invoices/" + invoice + "/print?lang=bn").body(), StandardCharsets.UTF_8);
-        assertThat(bn).contains("<h2>ইনভয়েস</h2>", "মজুদ স্টার্টার, ১ মাস", "পরিশোধিত", "৳৪৯৯");
+        assertThat(bn).contains("<h2>ইনভয়েস</h2>", "Chintaless স্টার্টার, ১ মাস", "পরিশোধিত", "৳৪৯৯");
     }
 
     /** The gateway's IPN for the invoice's attempt, paid in full. */

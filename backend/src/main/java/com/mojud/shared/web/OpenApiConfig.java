@@ -32,7 +32,7 @@ class OpenApiConfig {
     @Bean
     OpenAPI mojudOpenApi() {
         return new OpenAPI().info(new Info()
-                .title("Mojud API")
+                .title("Chintaless API")
                 .version("v1")
                 .description("Inventory, orders and billing for Bangladesh online sellers. "
                         + "Errors are RFC 9457 problem responses with a machine-readable `code`."));

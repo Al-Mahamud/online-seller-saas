@@ -33,7 +33,7 @@ class ImportTemplate {
     byte[] build(Locale locale) {
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         try {
-            Workbook workbook = new Workbook(out, "Mojud", "1.0");
+            Workbook workbook = new Workbook(out, "Chintaless", "1.0");
             Worksheet sheet = workbook.newWorksheet(messages.getMessage("import.template.sheet", null, locale));
             for (int column = 0; column < HEADERS.size(); column++) {
                 sheet.value(0, column, messages.getMessage("import.template." + HEADERS.get(column), null, locale));
