@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import type { APIRequestContext, Page } from "@playwright/test";
 import { joinAsStaff, newPhone, signUpWithBusiness } from "./support/accounts";
 import { expectAccessible } from "./support/axe";
+import { dhakaDaysAgo } from "./support/dates";
 import { switchLanguage } from "./support/shell";
 import { expect, test } from "./support/test";
 
@@ -322,7 +323,7 @@ test("a report compares with the days before, and a plan that can't reach them s
   const business = (await (await page.request.get("/api/v1/business")).json()) as { id: string };
   expect((await page.request.post(`/dev/plan?businessId=${business.id}&code=FREE`)).status()).toBe(204);
   // Twenty days are within Free's thirty; the twenty before them aren't.
-  const twentyAgo = new Date(Date.now() - 19 * 24 * 60 * 60_000).toISOString().slice(0, 10);
+  const twentyAgo = dhakaDaysAgo(19);
   await page.getByLabel("তারিখ থেকে", { exact: true }).fill(twentyAgo);
   await expect(period.getByText("২০ দিনের হিসাব")).toBeVisible();
   await expect(period).toContainText("৳৪,৫০০");
@@ -360,7 +361,7 @@ test("what the plan doesn't allow opens the upgrade dialog", async ({ page }) =>
   await expect(page.getByRole("dialog")).toContainText("আপনার প্ল্যানে ডাউনলোড নেই।");
   await page.getByRole("dialog").getByRole("button", { name: "বন্ধ করুন" }).first().click();
 
-  const longAgo = new Date(Date.now() - 60 * 24 * 60 * 60_000).toISOString().slice(0, 10);
+  const longAgo = dhakaDaysAgo(60);
   await page.getByLabel("তারিখ থেকে", { exact: true }).fill(longAgo);
   await expect(page.getByRole("dialog")).toContainText("গত ৩০ দিনের রিপোর্ট");
   await expect(page.getByRole("dialog").getByRole("link", { name: "প্ল্যান দেখুন" })).toBeVisible();
