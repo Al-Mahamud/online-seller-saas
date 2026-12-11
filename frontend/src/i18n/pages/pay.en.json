@@ -57,5 +57,15 @@
     "given": "We have TrxID {{trxId}}. We'll check it and turn the plan on.",
     "change": "Change it",
     "sent": "TrxID sent."
+  },
+  "invoice": {
+    "label": "Invoice",
+    "howTo": "Follow these steps. We check every payment and turn the plan on.",
+    "number": "{{wallet}} number",
+    "reference": "It helps us match your money quickly.",
+    "account": "Account details",
+    "trxIdLabel": "TrxID from {{wallet}}'s message",
+    "example": "Like 9A7B6C5D4E",
+    "bigQr": "Open the QR code larger"
   }
 }

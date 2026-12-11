@@ -17,6 +17,7 @@ import {
   payOptionsQuery,
   quoteQuery,
   usePlanName,
+  WALLET_MARK,
 } from "./api";
 import { MONTH_CHOICES, type Months, monthsPrice, periodEnd } from "./plans";
 
@@ -29,8 +30,6 @@ const WALLETS = ["bkash", "nagad"] as const;
 type Wallet = (typeof WALLETS)[number];
 type Way = Wallet | "other" | "bank";
 const OTHER_WAYS = ["rocket", "upay", "card", "netBanking"] as const;
-/** A letter on the wallet's colour, until the wallets' own logo files are in (docs/plans-and-payment.md). */
-const MARK: Record<Wallet, string> = { bkash: "bg-[#D6125F]", nagad: "bg-[#C2410C]" };
 
 const isWallet = (way: Way): way is Wallet => way === "bkash" || way === "nagad";
 
@@ -264,7 +263,7 @@ export function PayDialog({
                     aria-hidden="true"
                     className={cn(
                       "flex size-10 flex-none items-center justify-center rounded-xl text-[19px] leading-none font-bold text-white",
-                      MARK[one],
+                      WALLET_MARK[one],
                     )}
                   >
                     {loose(`pay.letter.${one}`)}

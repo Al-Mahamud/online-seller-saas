@@ -38,6 +38,9 @@ export const payOptionsQuery = queryOptions({
 });
 
 /** The QR code to scan to Send Money to Chintaless's bKash or Nagad. */
+/** A letter on the wallet's colour, until the wallets' own logo files are in (docs/plans-and-payment.md). */
+export const WALLET_MARK = { bkash: "bg-[#D6125F]", nagad: "bg-[#C2410C]" } as const;
+
 export function sendMoneyQrUrl(wallet: "BKASH" | "NAGAD"): string {
   return `/api/v1/billing/send-money/${wallet}/qr`;
 }
