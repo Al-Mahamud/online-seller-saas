@@ -135,6 +135,10 @@ public enum ErrorCode {
     BILLING_INVOICE_NOT_OPEN("billing.invoice_not_open", HttpStatus.CONFLICT),
     /** Extending a trial: the business is no longer on its trial plan. */
     BILLING_NOT_ON_TRIAL("billing.not_on_trial", HttpStatus.CONFLICT),
+    /** The TrxID was already given for another invoice: one payment pays one invoice. */
+    BILLING_TRX_ID_USED("billing.trx_id_used", HttpStatus.CONFLICT),
+    /** Send Money to that wallet is not set up (no number in the server's settings). */
+    BILLING_WALLET_UNAVAILABLE("billing.wallet_unavailable", HttpStatus.SERVICE_UNAVAILABLE),
 
     /** The owner already asked for this business to be deleted. */
     BUSINESS_DELETION_PENDING("business.deletion_pending", HttpStatus.CONFLICT),

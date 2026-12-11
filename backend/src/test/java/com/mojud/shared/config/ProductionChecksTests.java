@@ -12,6 +12,7 @@ class ProductionChecksTests {
     void aCompleteServerStarts() {
         assertThat(ProductionChecks.problems(complete())).isEmpty();
         assertThat(ProductionChecks.warnings(complete().withProperty("mojud.email.provider", "smtp")
+                .withProperty("mojud.billing.sslcommerz.enabled", "true")
                 .withProperty("mojud.billing.sslcommerz.store-id", "store")
                 .withProperty("mojud.billing.sslcommerz.base-url", "https://securepay.sslcommerz.com")
                 .withProperty("sentry.dsn", "https://k@sentry.io/1")
@@ -20,12 +21,19 @@ class ProductionChecksTests {
 
     @Test
     void aStoreOnTheSandboxIsAWarning() {
-        MockEnvironment sandbox = complete().withProperty("mojud.billing.sslcommerz.store-id", "testbox");
+        MockEnvironment sandbox = complete().withProperty("mojud.billing.sslcommerz.enabled", "true")
+                .withProperty("mojud.billing.sslcommerz.store-id", "testbox");
         assertThat(ProductionChecks.warnings(sandbox)).contains(
                 "SSLCOMMERZ_BASE_URL is the sandbox: card and bKash payments are tests, and no money arrives");
         assertThat(ProductionChecks.warnings(sandbox.withProperty("mojud.billing.sslcommerz.base-url",
                 "https://sandbox.sslcommerz.com"))).anyMatch(warning -> warning.contains("sandbox"));
         assertThat(ProductionChecks.problems(sandbox)).isEmpty();
+    }
+
+    @Test
+    void theGatewayTurnedOffIsAWarning() {
+        assertThat(ProductionChecks.warnings(complete().withProperty("mojud.billing.sslcommerz.store-id", "store")))
+                .anyMatch(warning -> warning.startsWith("SSLCOMMERZ_ENABLED is off"));
     }
 
     @Test

@@ -898,7 +898,9 @@
     },
     "how": {
       "SSLCOMMERZ": "অনলাইনে",
-      "BANK_TRANSFER": "ব্যাংক ট্রান্সফার"
+      "BANK_TRANSFER": "ব্যাংক ট্রান্সফার",
+      "BKASH": "বিকাশ",
+      "NAGAD": "নগদ"
     },
     "eachMonth": "মাসে {{amount}}",
     "everyMonth": "প্রতি মাসে",

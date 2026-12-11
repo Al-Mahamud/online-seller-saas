@@ -898,7 +898,9 @@
     },
     "how": {
       "SSLCOMMERZ": "Online",
-      "BANK_TRANSFER": "Bank transfer"
+      "BANK_TRANSFER": "Bank transfer",
+      "BKASH": "bKash",
+      "NAGAD": "Nagad"
     },
     "eachMonth": "{{amount}} a month",
     "everyMonth": "Every month",

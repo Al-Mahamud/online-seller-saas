@@ -79,7 +79,7 @@ public class BillingSystemQueries {
     public Waiting waitingTransfers() {
         return database.jdbc().sql("""
                         select count(*), coalesce(sum(amount), 0), min(created_at) from invoices
-                        where status = 'OPEN' and pay_by = 'BANK_TRANSFER'
+                        where status = 'OPEN' and pay_by in ('BANK_TRANSFER', 'BKASH', 'NAGAD')
                         """)
                 .query((rs, n) -> new Waiting(rs.getLong(1), rs.getLong(2), instant(rs.getTimestamp(3))))
                 .single();

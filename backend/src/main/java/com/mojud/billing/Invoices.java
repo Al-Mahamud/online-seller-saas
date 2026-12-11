@@ -17,6 +17,8 @@ import com.mojud.tenancy.BusinessRole;
 import com.mojud.tenancy.CurrentBusiness;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.security.SecureRandom;
 import java.sql.Timestamp;
 import java.time.Clock;
@@ -28,13 +30,16 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import java.util.regex.Pattern;
 import javax.sql.DataSource;
 import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.core.env.Environment;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.PlatformTransactionManager;
@@ -44,9 +49,10 @@ import tools.jackson.databind.json.JsonMapper;
 
 /**
  * Paying for a plan (implementation-plan.md 11a, 11b; backend-plan.md §9). An invoice is opened
- * (a plan for some months, or an upgrade for the rest of the period), then paid through the gateway
- * or by bank transfer. The browser's return proves nothing: only the gateway's validated answer, or
- * an admin who has seen the transfer arrive, marks an invoice paid, through one path
+ * (a plan for some months, or an upgrade for the rest of the period), then paid through the gateway,
+ * by bank transfer, or by Send Money to Chintaless's own bKash or Nagad number (the owner then gives
+ * the TrxID). The browser's return proves nothing: only the gateway's validated answer, or an admin
+ * who has seen the money arrive, marks an invoice paid, through one path
  * ({@link #markPaid}): once, with the subscription's change and a ledger row, in one transaction.
  */
 @Service
@@ -57,9 +63,35 @@ class Invoices implements PaymentConfirmations {
     private static final SecureRandom RANDOM = new SecureRandom();
     private static final Locale BANGLA = Locale.forLanguageTag("bn");
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("d MMM yyyy").withZone(DhakaTime.ZONE);
+    /** bKash's TrxIDs are 10 letters and digits, Nagad's 8; a little room either way. */
+    private static final Pattern TRX_ID = Pattern.compile("[A-Z0-9]{6,20}");
 
+    /**
+     * BKASH and NAGAD: Send Money to the number in {@code mojud.billing.send-money.*}, outside the
+     * gateway; like a bank transfer, an admin marks the invoice paid when the money arrives.
+     */
     enum PayBy {
-        SSLCOMMERZ, BANK_TRANSFER
+        SSLCOMMERZ, BANK_TRANSFER, BKASH, NAGAD;
+
+        boolean sendMoney() {
+            return this == BKASH || this == NAGAD;
+        }
+
+        String settingName() {
+            return name().toLowerCase(Locale.ROOT);
+        }
+    }
+
+    /** Where to send the money: {@code wallet} BKASH or NAGAD; {@code qr} whether a QR code can be shown. */
+    record SendMoney(String wallet, String number, boolean qr) {
+    }
+
+    /**
+     * The ways to pay this server takes now: {@code online} through the gateway (when its store is
+     * set), {@code bkash} and {@code nagad} by Send Money (when their numbers are set). Bank
+     * transfer is always taken.
+     */
+    record PayOptions(boolean online, boolean bkash, boolean nagad) {
     }
 
     /**
@@ -80,7 +112,8 @@ class Invoices implements PaymentConfirmations {
     /** Money in poisha. */
     record InvoiceView(UUID id, String number, String kind, String planCode, int months, long amount, long vatAmount,
             String status, String payBy, @Nullable Instant periodStart, @Nullable Instant periodEnd, Instant createdAt,
-            @Nullable Instant paidAt, @Nullable String bankTransfer) {
+            @Nullable Instant paidAt, @Nullable String bankTransfer, @Nullable SendMoney sendMoney,
+            @Nullable String trxId, @Nullable Instant trxIdAt) {
     }
 
     /** {@code gatewayUrl} for the gateway; {@code bankTransfer} (how to pay) for a bank transfer. */
@@ -160,7 +193,7 @@ class Invoices implements PaymentConfirmations {
         return open("SUBSCRIPTION", publicPlan(planCode), months, periodCharge(planCode, months), payBy, wallet);
     }
 
-    /** A wallet is a way through the gateway, never with a bank transfer. */
+    /** A wallet is a way through the gateway, never with a bank transfer or Send Money. */
     private static void requireWalletOnline(PayBy payBy, @Nullable Wallet wallet) {
         if (wallet != null && payBy != PayBy.SSLCOMMERZ) {
             throw ApiException.invalidField("wallet", "field.invalid_value");
@@ -239,8 +272,11 @@ class Invoices implements PaymentConfirmations {
      */
     private Checkout open(String kind, Plans.Plan plan, int months, long[] price, PayBy payBy, @Nullable Wallet wallet) {
         CurrentBusiness me = CurrentBusiness.require();
-        if (payBy == PayBy.SSLCOMMERZ && !gateway.configured()) {
+        if (payBy == PayBy.SSLCOMMERZ && !gateway.enabled()) {
             throw new ApiException(ErrorCode.BILLING_GATEWAY_UNAVAILABLE);
+        }
+        if (payBy.sendMoney() && sendMoneyNumber(payBy).isEmpty()) {
+            throw new ApiException(ErrorCode.BILLING_WALLET_UNAVAILABLE);
         }
         UUID invoiceId = Ids.newId();
         String tranId = payBy == PayBy.SSLCOMMERZ ? "MJ" + random(18) : null;
@@ -268,8 +304,9 @@ class Invoices implements PaymentConfirmations {
                     "wallet", wallet == null ? null : wallet.name());
             return invoiceNumber;
         });
-        if (payBy == PayBy.BANK_TRANSFER) {
-            return new Checkout(invoiceId, number, price[0], null, bankTransfer(number));
+        if (payBy != PayBy.SSLCOMMERZ) {
+            // The invoice's page says how to pay.
+            return new Checkout(invoiceId, number, price[0], null, payBy == PayBy.BANK_TRANSFER ? bankTransfer(number) : null);
         }
         SslCommerzClient.Session session;
         try {
@@ -287,6 +324,67 @@ class Invoices implements PaymentConfirmations {
 
     private String bankTransfer(String invoiceNumber) {
         return environment.getProperty("mojud.billing.bank-transfer.instructions", "") + " Reference: " + invoiceNumber;
+    }
+
+    PayOptions payOptions() {
+        return new PayOptions(gateway.enabled(), sendMoneyNumber(PayBy.BKASH).isPresent(),
+                sendMoneyNumber(PayBy.NAGAD).isPresent());
+    }
+
+    /** The number to Send Money to with {@code payBy}'s wallet, when one is set. */
+    private Optional<String> sendMoneyNumber(PayBy payBy) {
+        return Optional.ofNullable(environment.getProperty("mojud.billing.send-money." + payBy.settingName() + ".number"))
+                .map(String::strip).filter(number -> !number.isEmpty());
+    }
+
+    /** The image of the wallet's QR code (PNG or JPEG), when its file is set and readable. */
+    Optional<Path> sendMoneyQr(PayBy payBy) {
+        if (!payBy.sendMoney()) {
+            return Optional.empty();
+        }
+        return Optional.ofNullable(environment.getProperty("mojud.billing.send-money." + payBy.settingName() + ".qr-file"))
+                .map(String::strip).filter(file -> !file.isEmpty()).map(Path::of).filter(Files::isReadable);
+    }
+
+    private @Nullable SendMoney sendMoney(PayBy payBy) {
+        return sendMoneyNumber(payBy).map(number -> new SendMoney(payBy.name(), number, sendMoneyQr(payBy).isPresent()))
+                .orElse(null);
+    }
+
+    /**
+     * The owner says which payment pays an open Send Money invoice: the TrxID from the wallet's
+     * message, for the admin to find. It can be corrected while the invoice is open; a TrxID already
+     * given for another invoice is refused.
+     */
+    InvoiceView giveTrxId(UUID id, String given) {
+        String trxId = given.replaceAll("\\s", "").toUpperCase(Locale.ROOT);
+        if (!TRX_ID.matcher(trxId).matches()) {
+            throw ApiException.invalidField("trxId", "field.invalid_value");
+        }
+        CurrentBusiness me = CurrentBusiness.require();
+        transactions.executeWithoutResult(status -> {
+            Invoice invoice = jdbc.sql("""
+                            select id, number, kind, plan_code, months, amount, vat_amount, status, pay_by
+                            from invoices where id = ? and business_id = ? for update
+                            """)
+                    .params(id, me.businessId())
+                    .query((rs, n) -> new Invoice(rs.getObject(1, UUID.class), rs.getString(2), rs.getString(3),
+                            rs.getString(4), rs.getInt(5), rs.getLong(6), rs.getLong(7), rs.getString(8), rs.getString(9)))
+                    .optional()
+                    .orElseThrow(ApiException::notFound);
+            if (!invoice.status().equals("OPEN") || !PayBy.valueOf(invoice.payBy()).sendMoney()) {
+                throw new ApiException(ErrorCode.BILLING_INVOICE_NOT_OPEN);
+            }
+            try {
+                jdbc.sql("update invoices set trx_id = ?, trx_id_at = ? where id = ?")
+                        .params(trxId, Timestamp.from(clock.instant()), id).update();
+            } catch (DuplicateKeyException e) {
+                throw new ApiException(ErrorCode.BILLING_TRX_ID_USED);
+            }
+            audit.record(me.businessId(), me.userId(), "invoice.trx_id_given", "invoice", id, "number", invoice.number(),
+                    "payBy", invoice.payBy(), "trxId", trxId);
+        });
+        return get(id);
     }
 
     private Map<String, String> sessionFields(String kind, Plans.Plan plan, int months, long amount, String tranId,
@@ -352,22 +450,25 @@ class Invoices implements PaymentConfirmations {
     }
 
     @Override
-    public void markBankTransfer(UUID businessId, UUID invoiceId, String reference, UUID adminId) {
+    public void markArrived(UUID businessId, UUID invoiceId, String reference, UUID adminId) {
         TenantScope.run(businessId, () -> fresh.executeWithoutResult(status -> {
             Invoice invoice = lockedInvoice(invoiceId);
             if (!invoice.status().equals("OPEN")) {
                 throw new ApiException(ErrorCode.BILLING_INVOICE_NOT_OPEN);
             }
             Instant now = clock.instant();
+            // Sent to the bKash or Nagad number, or else (a gateway invoice included) by bank.
+            PayBy payBy = PayBy.valueOf(invoice.payBy());
+            String method = payBy.sendMoney() ? payBy.name() : PayBy.BANK_TRANSFER.name();
             jdbc.sql("""
                             insert into payment_attempts (id, business_id, invoice_id, gateway, tran_id, amount, status, created_at,
                                                           validated_at)
                             values (?, ?, ?, 'MANUAL', ?, ?, 'PAID', ?, ?)
                             """)
-                    .params(Ids.newId(), businessId, invoiceId, "BANK-" + random(16), invoice.amount(), Timestamp.from(now),
-                            Timestamp.from(now))
+                    .params(Ids.newId(), businessId, invoiceId, (payBy.sendMoney() ? payBy.name() : "BANK") + "-" + random(16),
+                            invoice.amount(), Timestamp.from(now), Timestamp.from(now))
                     .update();
-            markPaid(businessId, invoice, "BANK_TRANSFER", reference, adminId, now);
+            markPaid(businessId, invoice, method, reference, adminId, now);
         }));
     }
 
@@ -441,17 +542,22 @@ class Invoices implements PaymentConfirmations {
     private List<InvoiceView> views(String where, Object... params) {
         return jdbc.sql("""
                         select id, number, kind, plan_code, months, amount, vat_amount, status, pay_by, period_start, period_end,
-                               created_at, paid_at
+                               created_at, paid_at, trx_id, trx_id_at
                         from invoices
                         """ + where)
                 .params(params)
-                .query((rs, n) -> new InvoiceView(rs.getObject(1, UUID.class), rs.getString(2), rs.getString(3),
-                        rs.getString(4), rs.getInt(5), rs.getLong(6), rs.getLong(7), rs.getString(8), rs.getString(9),
-                        instant(rs.getTimestamp(10)), instant(rs.getTimestamp(11)), rs.getTimestamp(12).toInstant(),
-                        instant(rs.getTimestamp(13)),
-                        // Still to be paid by transfer: how, for whoever comes back to the invoice.
-                        rs.getString(8).equals("OPEN") && PayBy.BANK_TRANSFER.name().equals(rs.getString(9))
-                                ? bankTransfer(rs.getString(2)) : null))
+                .query((rs, n) -> {
+                    // Still to be paid by transfer or Send Money: how, for whoever comes back to the invoice.
+                    boolean open = rs.getString(8).equals("OPEN");
+                    PayBy payBy = PayBy.valueOf(rs.getString(9));
+                    return new InvoiceView(rs.getObject(1, UUID.class), rs.getString(2), rs.getString(3),
+                            rs.getString(4), rs.getInt(5), rs.getLong(6), rs.getLong(7), rs.getString(8), rs.getString(9),
+                            instant(rs.getTimestamp(10)), instant(rs.getTimestamp(11)), rs.getTimestamp(12).toInstant(),
+                            instant(rs.getTimestamp(13)),
+                            open && payBy == PayBy.BANK_TRANSFER ? bankTransfer(rs.getString(2)) : null,
+                            open && payBy.sendMoney() ? sendMoney(payBy) : null,
+                            rs.getString(14), instant(rs.getTimestamp(15)));
+                })
                 .list();
     }
 

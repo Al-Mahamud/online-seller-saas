@@ -61,14 +61,21 @@ services:
       S3_BUCKET: ${S3_BUCKET:-}
       S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-}
       S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-}
+      SSLCOMMERZ_ENABLED: ${SSLCOMMERZ_ENABLED:-false}
       SSLCOMMERZ_BASE_URL: ${SSLCOMMERZ_BASE_URL:-https://sandbox.sslcommerz.com}
       SSLCOMMERZ_STORE_ID: ${SSLCOMMERZ_STORE_ID:-}
       SSLCOMMERZ_STORE_PASSWORD: ${SSLCOMMERZ_STORE_PASSWORD:-}
+      BKASH_NUMBER: ${BKASH_NUMBER:-}
+      NAGAD_NUMBER: ${NAGAD_NUMBER:-}
+      # The QR images, from deploy/pay/ (kept on the server, not in git): bkash.png, nagad.png.
+      BKASH_QR_FILE: ${BKASH_QR_FILE:-}
+      NAGAD_QR_FILE: ${NAGAD_QR_FILE:-}
       SENTRY_DSN: ${SENTRY_DSN:-}
       SENTRY_ENVIRONMENT: ${SENTRY_ENVIRONMENT:-production}
     # The log, also in hourly files kept 14 days (docs/logging.md): mojud-2026111014-0.log.
     volumes:
       - app-logs:/data/logs
+      - ./pay:/data/pay:ro
     # Reached only through Caddy, on the internal network.
     expose:
       - "8080"

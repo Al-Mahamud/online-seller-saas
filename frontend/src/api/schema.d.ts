@@ -468,6 +468,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/billing/invoices/{id}/trx-id": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["giveTrxId"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/billing/pay-options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["payOptions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/billing/plan": {
         parameters: {
             query?: never;
@@ -492,6 +524,22 @@ export interface paths {
             cookie?: never;
         };
         get: operations["quote_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/billing/send-money/{payBy}/qr": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["sendMoneyQr"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2415,6 +2463,7 @@ export interface components {
             payBy: string;
             planCode: string;
             status: string;
+            trxId: string | null;
         };
         BillingAdminMarkPaidRequest: {
             reference: string;
@@ -2485,7 +2534,7 @@ export interface components {
             /** Format: int32 */
             months: number;
             /** @enum {string} */
-            payBy?: "SSLCOMMERZ" | "BANK_TRANSFER";
+            payBy?: "SSLCOMMERZ" | "BANK_TRANSFER" | "BKASH" | "NAGAD";
             planCode: string;
             /** @enum {string} */
             wallet?: "BKASH" | "NAGAD";
@@ -2515,9 +2564,12 @@ export interface components {
             /** Format: date-time */
             trialEndsAt: string | null;
         };
+        BillingTrxIdRequest: {
+            trxId: string;
+        };
         BillingUpgradeRequest: {
             /** @enum {string} */
-            payBy?: "SSLCOMMERZ" | "BANK_TRANSFER";
+            payBy?: "SSLCOMMERZ" | "BANK_TRANSFER" | "BKASH" | "NAGAD";
             planCode: string;
             /** @enum {string} */
             wallet?: "BKASH" | "NAGAD";
@@ -3103,15 +3155,29 @@ export interface components {
             /** Format: date-time */
             periodStart: string | null;
             planCode: string;
+            sendMoney: components["schemas"]["InvoicesSendMoney"] | null;
             status: string;
+            trxId: string | null;
+            /** Format: date-time */
+            trxIdAt: string | null;
             /** Format: int64 */
             vatAmount: number;
+        };
+        InvoicesPayOptions: {
+            bkash: boolean;
+            nagad: boolean;
+            online: boolean;
         };
         InvoicesQuote: {
             /** Format: int64 */
             amount: number;
             /** Format: int64 */
             vatAmount: number;
+        };
+        InvoicesSendMoney: {
+            number: string;
+            qr: boolean;
+            wallet: string;
         };
         LowStockItem: {
             /** Format: int32 */
@@ -4713,6 +4779,52 @@ export interface operations {
             };
         };
     };
+    giveTrxId: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BillingTrxIdRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvoicesInvoiceView"];
+                };
+            };
+        };
+    };
+    payOptions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvoicesPayOptions"];
+                };
+            };
+        };
+    };
     choose: {
         parameters: {
             query?: never;
@@ -4756,6 +4868,28 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["InvoicesQuote"];
+                };
+            };
+        };
+    };
+    sendMoneyQr: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                payBy: "SSLCOMMERZ" | "BANK_TRANSFER" | "BKASH" | "NAGAD";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string;
                 };
             };
         };

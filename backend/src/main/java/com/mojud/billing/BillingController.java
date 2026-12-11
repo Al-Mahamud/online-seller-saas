@@ -29,7 +29,14 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import java.util.Map;
 import org.springframework.transaction.annotation.Transactional;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+import java.nio.file.Path;
+import java.time.Duration;
+import java.util.Locale;
+import org.springframework.core.io.FileSystemResource;
+import org.springframework.core.io.Resource;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -138,7 +145,8 @@ class BillingController {
     }
 
     /**
-     * {@code payBy}: SSLCOMMERZ (default) or BANK_TRANSFER (paid when an admin sees it arrive).
+     * {@code payBy}: SSLCOMMERZ (default), BANK_TRANSFER, or BKASH or NAGAD (Send Money to
+     * Chintaless's number); all but SSLCOMMERZ are paid when an admin sees the money arrive.
      * {@code wallet} (BKASH or NAGAD, SSLCOMMERZ only): the gateway's page opens on that wallet.
      */
     record CheckoutRequest(@NotNull String planCode, @NotNull Integer months, Invoices.PayBy payBy,
@@ -168,6 +176,39 @@ class BillingController {
     @ResponseStatus(HttpStatus.CREATED)
     Invoices.Checkout upgrade(@Valid @RequestBody UpgradeRequest body) {
         return invoices.upgrade(body.planCode(), body.payBy() == null ? Invoices.PayBy.SSLCOMMERZ : body.payBy(), body.wallet());
+    }
+
+    /** The ways to pay this server takes now (bank transfer always). */
+    @GetMapping("/api/v1/billing/pay-options")
+    @RequiresRole(BusinessRole.OWNER)
+    Invoices.PayOptions payOptions() {
+        return invoices.payOptions();
+    }
+
+    /** The QR code to scan for Send Money to Chintaless's bKash or Nagad number; 404 when there is none. */
+    @GetMapping("/api/v1/billing/send-money/{payBy}/qr")
+    @RequiresRole(BusinessRole.STAFF)
+    @RequiresPermission(Permission.SETTINGS)
+    ResponseEntity<Resource> sendMoneyQr(@PathVariable Invoices.PayBy payBy) {
+        Path file = invoices.sendMoneyQr(payBy).orElseThrow(ApiException::notFound);
+        String name = file.getFileName().toString().toLowerCase(Locale.ROOT);
+        return ResponseEntity.ok()
+                .contentType(name.endsWith(".png") ? MediaType.IMAGE_PNG : MediaType.IMAGE_JPEG)
+                .cacheControl(CacheControl.maxAge(Duration.ofHours(1)).cachePrivate())
+                .body(new FileSystemResource(file));
+    }
+
+    record TrxIdRequest(@NotBlank @Size(max = 40) String trxId) {
+    }
+
+    /**
+     * The TrxID of the Send Money that pays this invoice (BKASH or NAGAD, still open), for the admin
+     * who checks it arrived; may be corrected while open. 409 billing.trx_id_used if another invoice has it.
+     */
+    @PostMapping("/api/v1/billing/invoices/{id}/trx-id")
+    @RequiresRole(BusinessRole.OWNER)
+    Invoices.InvoiceView giveTrxId(@PathVariable UUID id, @Valid @RequestBody TrxIdRequest body) {
+        return invoices.giveTrxId(id, body.trxId());
     }
 
     @GetMapping("/api/v1/billing/invoices")

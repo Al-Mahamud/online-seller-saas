@@ -1,6 +1,12 @@
 {
-  "wallet": { "bkash": "bKash", "nagad": "Nagad" },
-  "letter": { "bkash": "b", "nagad": "N" },
+  "wallet": {
+    "bkash": "bKash",
+    "nagad": "Nagad"
+  },
+  "letter": {
+    "bkash": "b",
+    "nagad": "N"
+  },
   "hint": {
     "bkash": "Straight to bKash: your number, a code, then your PIN.",
     "nagad": "Pick Nagad on SSLCommerz's page: your number, a code, then your PIN."
@@ -8,8 +14,16 @@
   "offNow": "Off right now",
   "other": "Card or another way",
   "otherHint": "Choose on SSLCommerz's secure page.",
-  "otherWays": { "rocket": "Rocket", "upay": "Upay", "card": "Visa / Mastercard", "netBanking": "Internet banking" },
-  "payWith": { "bkash": "Pay {{amount}} with bKash", "nagad": "Pay {{amount}} with Nagad" },
+  "otherWays": {
+    "rocket": "Rocket",
+    "upay": "Upay",
+    "card": "Visa / Mastercard",
+    "netBanking": "Internet banking"
+  },
+  "payWith": {
+    "bkash": "Pay {{amount}} with bKash",
+    "nagad": "Pay {{amount}} with Nagad"
+  },
   "next": {
     "bkash": "Finish on bKash's page and you'll come back here. Through SSLCommerz, securely.",
     "nagad": "Finish paying with Nagad and you'll come back here. Through SSLCommerz, securely."
@@ -17,5 +31,31 @@
   "off": {
     "bkash": "bKash isn't taking payments right now. Pay with Nagad or a card, or try bKash again in a little while.",
     "nagad": "Nagad isn't taking payments right now. Pay with bKash or a card, or try Nagad again in a little while."
+  },
+  "sendMoney": {
+    "hint": {
+      "bkash": "Send Money to our bKash number, then type the TrxID from bKash's message.",
+      "nagad": "Send Money to our Nagad number, then type the TrxID from Nagad's message."
+    },
+    "next": {
+      "bkash": "The invoice will show our bKash number. Send the money, then type the TrxID there.",
+      "nagad": "The invoice will show our Nagad number. Send the money, then type the TrxID there."
+    },
+    "wallet": {
+      "BKASH": "bKash",
+      "NAGAD": "Nagad"
+    },
+    "title": "Send {{amount}} by {{wallet}}",
+    "step1": "Send Money {{amount}} to this {{wallet}} number",
+    "scan": "Or scan this QR code in the {{wallet}} app.",
+    "qrAlt": "QR code for our {{wallet}} number",
+    "step2": "Type the TrxID",
+    "step2Hint": "It's in {{wallet}}'s message after you send, like 9A7B6C5D4E.",
+    "trxId": "TrxID",
+    "send": "Send TrxID",
+    "invalid": "Enter the TrxID as it is in the message: 6 to 20 letters and digits.",
+    "given": "We have TrxID {{trxId}}. We'll check it and turn the plan on.",
+    "change": "Change it",
+    "sent": "TrxID sent."
   }
 }

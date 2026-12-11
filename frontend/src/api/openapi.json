@@ -705,9 +705,12 @@
           },
           "status" : {
             "type" : "string"
+          },
+          "trxId" : {
+            "type" : [ "string", "null" ]
           }
         },
-        "required" : [ "amount", "businessId", "businessName", "createdAt", "id", "kind", "months", "number", "payBy", "planCode", "status" ],
+        "required" : [ "amount", "businessId", "businessName", "createdAt", "id", "kind", "months", "number", "payBy", "planCode", "status", "trxId" ],
         "type" : "object"
       },
       "BillingAdminMarkPaidRequest" : {
@@ -886,7 +889,7 @@
             "type" : "integer"
           },
           "payBy" : {
-            "enum" : [ "SSLCOMMERZ", "BANK_TRANSFER" ],
+            "enum" : [ "SSLCOMMERZ", "BANK_TRANSFER", "BKASH", "NAGAD" ],
             "type" : "string"
           },
           "planCode" : {
@@ -963,10 +966,21 @@
         "required" : [ "currentPeriodEnd", "graceEndsAt", "reportDays", "status", "trialEndsAt" ],
         "type" : "object"
       },
+      "BillingTrxIdRequest" : {
+        "properties" : {
+          "trxId" : {
+            "maxLength" : 40,
+            "minLength" : 0,
+            "type" : "string"
+          }
+        },
+        "required" : [ "trxId" ],
+        "type" : "object"
+      },
       "BillingUpgradeRequest" : {
         "properties" : {
           "payBy" : {
-            "enum" : [ "SSLCOMMERZ", "BANK_TRANSFER" ],
+            "enum" : [ "SSLCOMMERZ", "BANK_TRANSFER", "BKASH", "NAGAD" ],
             "type" : "string"
           },
           "planCode" : {
@@ -2565,15 +2579,44 @@
           "planCode" : {
             "type" : "string"
           },
+          "sendMoney" : {
+            "anyOf" : [ {
+              "$ref" : "#/components/schemas/InvoicesSendMoney"
+            }, {
+              "type" : "null"
+            } ]
+          },
           "status" : {
             "type" : "string"
+          },
+          "trxId" : {
+            "type" : [ "string", "null" ]
+          },
+          "trxIdAt" : {
+            "format" : "date-time",
+            "type" : [ "string", "null" ]
           },
           "vatAmount" : {
             "format" : "int64",
             "type" : "integer"
           }
         },
-        "required" : [ "amount", "bankTransfer", "createdAt", "id", "kind", "months", "number", "paidAt", "payBy", "periodEnd", "periodStart", "planCode", "status", "vatAmount" ],
+        "required" : [ "amount", "bankTransfer", "createdAt", "id", "kind", "months", "number", "paidAt", "payBy", "periodEnd", "periodStart", "planCode", "sendMoney", "status", "trxId", "trxIdAt", "vatAmount" ],
+        "type" : "object"
+      },
+      "InvoicesPayOptions" : {
+        "properties" : {
+          "bkash" : {
+            "type" : "boolean"
+          },
+          "nagad" : {
+            "type" : "boolean"
+          },
+          "online" : {
+            "type" : "boolean"
+          }
+        },
+        "required" : [ "bkash", "nagad", "online" ],
         "type" : "object"
       },
       "InvoicesQuote" : {
@@ -2588,6 +2631,21 @@
           }
         },
         "required" : [ "amount", "vatAmount" ],
+        "type" : "object"
+      },
+      "InvoicesSendMoney" : {
+        "properties" : {
+          "number" : {
+            "type" : "string"
+          },
+          "qr" : {
+            "type" : "boolean"
+          },
+          "wallet" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "number", "qr", "wallet" ],
         "type" : "object"
       },
       "LowStockItem" : {
@@ -5936,6 +5994,61 @@
         "tags" : [ "billing-controller" ]
       }
     },
+    "/api/v1/billing/invoices/{id}/trx-id" : {
+      "post" : {
+        "operationId" : "giveTrxId",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "uuid",
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/BillingTrxIdRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/InvoicesInvoiceView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "billing-controller" ]
+      }
+    },
+    "/api/v1/billing/pay-options" : {
+      "get" : {
+        "operationId" : "payOptions",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/InvoicesPayOptions"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "billing-controller" ]
+      }
+    },
     "/api/v1/billing/plan" : {
       "put" : {
         "operationId" : "choose",
@@ -5989,6 +6102,34 @@
               "application/json" : {
                 "schema" : {
                   "$ref" : "#/components/schemas/InvoicesQuote"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "billing-controller" ]
+      }
+    },
+    "/api/v1/billing/send-money/{payBy}/qr" : {
+      "get" : {
+        "operationId" : "sendMoneyQr",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "payBy",
+          "required" : true,
+          "schema" : {
+            "enum" : [ "SSLCOMMERZ", "BANK_TRANSFER", "BKASH", "NAGAD" ],
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "format" : "binary",
+                  "type" : "string"
                 }
               }
             },
