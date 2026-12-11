@@ -532,10 +532,17 @@ class Invoices implements PaymentConfirmations {
     }
 
     /** Newest first. */
+    /**
+     * The business's invoices, once the owner has paid or said they have: choosing a plan and leaving
+     * without paying adds no row. An open one shows only after its TrxID is given; a bank transfer's
+     * shows once an admin marks it paid. Each stays reachable by its own link meanwhile.
+     */
+    private static final String LISTED = "business_id = ? and (status <> 'OPEN' or trx_id is not null)";
+
     PagedResult<InvoiceView> list(PageQuery paging) {
         UUID business = CurrentBusiness.require().businessId();
-        long total = jdbc.sql("select count(*) from invoices where business_id = ?").param(business).query(Long.class).single();
-        return PagedResult.of(views("where business_id = ? order by created_at desc, id desc limit ? offset ?", business,
+        long total = jdbc.sql("select count(*) from invoices where " + LISTED).param(business).query(Long.class).single();
+        return PagedResult.of(views("where " + LISTED + " order by created_at desc, id desc limit ? offset ?", business,
                 paging.limit(), paging.offset()), paging, total);
     }
 

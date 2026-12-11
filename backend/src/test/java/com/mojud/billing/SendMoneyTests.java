@@ -76,6 +76,8 @@ class SendMoneyTests {
         assertThat(open.<String>json("$.sendMoney.number")).isEqualTo("01700000001");
         assertThat(open.<Boolean>json("$.sendMoney.qr")).isTrue();
         assertThat(open.<Object>json("$.trxId")).isNull();
+        // Not in the list of invoices until the owner says they've sent it.
+        assertThat(owner.get("/api/v1/billing/invoices").<List<String>>json("$.items[*].id")).doesNotContain(invoice);
 
         HttpResponse<byte[]> qr = owner.download("/api/v1/billing/send-money/BKASH/qr");
         assertThat(qr.statusCode()).isEqualTo(200);
@@ -90,6 +92,7 @@ class SendMoneyTests {
                 .expectStatus(200);
         assertThat(given.<String>json("$.trxId")).isEqualTo("9A7B6C5D4E");
         assertThat(given.<String>json("$.trxIdAt")).isNotNull();
+        assertThat(owner.get("/api/v1/billing/invoices").<List<String>>json("$.items[*].id")).containsExactly(invoice);
 
         ApiClient admin = admin();
         ApiResponse waiting = admin.get("/api/v1/admin/billing/invoices?status=OPEN&payBy=BANK_TRANSFER,BKASH,NAGAD");

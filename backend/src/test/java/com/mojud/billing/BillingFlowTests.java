@@ -179,7 +179,9 @@ class BillingFlowTests {
         pay(invoice, "499.00");
         owner.post("/api/v1/billing/checkout", Map.of("planCode", "STARTER", "months", 1)).expectStatus(201);
 
-        assertThat(owner.get("/api/v1/billing/invoices").<List<String>>json("$.items[*].status")).containsExactly("OPEN", "PAID");
+        // Choosing a plan and leaving without paying adds no row.
+        assertThat(owner.get("/api/v1/billing/invoices").<List<String>>json("$.items[*].status")).containsExactly("PAID");
+        assertThat(owner.get("/api/v1/billing/invoices").<Integer>json("$.totalItems")).isEqualTo(1);
 
         var page = owner.download("/api/v1/billing/invoices/" + invoice + "/print?lang=en");
         assertThat(page.headers().firstValue("Content-Security-Policy")).hasValue(InvoicePages.CONTENT_SECURITY_POLICY);

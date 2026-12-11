@@ -124,10 +124,10 @@ test("a failed or cancelled payment changes nothing, and says so", async ({ page
   await expect(page).toHaveURL(/result=cancel/);
   await expect(page.getByText("আপনি পেমেন্ট বাতিল করেছেন।", { exact: false })).toBeVisible();
 
+  // Neither adds a row to the invoices.
   await page.goto("/billing");
   await expect(page.getByText("সবসময় ফ্রি, কোনো মেয়াদ নেই")).toBeVisible();
-  await page.getByRole("link", { name: /^MJ-/ }).filter({ visible: true }).first().click();
-  await expect(page.getByText("এই পেমেন্ট সম্পন্ন হয়নি।", { exact: false })).toBeVisible();
+  await expect(page.getByText("এখনো কোনো ইনভয়েস নেই।")).toBeVisible();
 });
 
 test("a wallet the gateway refuses says so, and a card or another way is chosen on the gateway's page", async ({
@@ -168,7 +168,7 @@ test("a wallet the gateway refuses says so, and a card or another way is chosen 
   await expect(page.getByText("Opens on: every way")).toBeVisible();
 });
 
-test("a bank transfer gives the steps, and they're still there later", async ({ page }) => {
+test("a bank transfer gives the steps, and its page keeps them", async ({ page }) => {
   await signUpWithBusiness(page.request, { plan: "FREE" });
   await page.goto("/billing");
   const starter = await planCard(page, "STARTER");
@@ -185,9 +185,12 @@ test("a bank transfer gives the steps, and they're still there later", async ({ 
   await expect(page.getByText("রেফারেন্সে ইনভয়েস নম্বর লিখুন")).toBeVisible();
   await expectAccessible(page);
 
+  // Listed once it's paid, not before; its own link still leads back to the steps.
+  const url = page.url();
   await page.goto("/billing");
   await expect(page.getByText("সবসময় ফ্রি, কোনো মেয়াদ নেই")).toBeVisible();
-  await page.getByRole("link", { name: number }).filter({ visible: true }).click();
+  await expect(page.getByText("এখনো কোনো ইনভয়েস নেই।")).toBeVisible();
+  await page.goto(url);
   await expect(page.getByText(`Reference: ${number}`, { exact: false })).toBeVisible();
 });
 
