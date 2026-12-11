@@ -14,6 +14,7 @@ import org.springframework.boot.SpringApplication;
 public class TestMojudApplication {
 
     private static final String[] FAKE_GATEWAY = {
+        "--mojud.billing.sslcommerz.enabled=true",
         "--mojud.billing.sslcommerz.base-url=http://localhost:${server.port:8080}/api/v1/public/gateway/fake-sslcommerz",
         "--mojud.billing.sslcommerz.store-id=test-store",
         "--mojud.billing.sslcommerz.store-password=test-password",

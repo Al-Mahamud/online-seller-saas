@@ -52,11 +52,28 @@ The whole setup, backup and restore included, runs on every change in CI (`.gith
    ```
    **If the app stops at once,** its log lists every missing or unsafe setting (`Unsafe production settings: ...`). Fix `.env` and run `docker compose up -d` again.
 
-   **Warnings are expected until those accounts exist:** no email provider, no SSLCommerz, no Sentry.
+   **Warnings are expected until those accounts exist:** no email provider, SSLCommerz off, no Sentry.
 6. **Firewall:** allow only SSH, 80 and 443.
    ```sh
    ufw allow OpenSSH && ufw allow 80 && ufw allow 443 && ufw enable
    ```
+
+## Payments by bKash and Nagad (Send Money)
+
+Until SSLCommerz is approved (`SSLCOMMERZ_ENABLED=false`), owners pay by bank transfer or by Send
+Money to Chintaless's own bKash and Nagad numbers. Each wallet is offered only when its number is set.
+
+1. **The numbers,** in `.env`: `BKASH_NUMBER=017...` and `NAGAD_NUMBER=018...`.
+2. **The QR codes (optional):** save each wallet app's own QR image as `pay/bkash.png` and
+   `pay/nagad.png` next to `compose.yml` (PNG or JPEG; `chmod 644`, as the app does not run as root). They stay on the server: `deploy/pay/` is not
+   in git, and the repository is public. `.env` names them as the app sees them:
+   `BKASH_QR_FILE=/data/pay/bkash.png`, `NAGAD_QR_FILE=/data/pay/nagad.png`.
+3. `docker compose up -d` to pick the settings up.
+
+The owner sends the money and types the TrxID on the invoice. In the admin area, **Bank, bKash,
+Nagad** lists them with their TrxIDs: find the TrxID and amount in the wallet app, then **Mark paid**
+(the TrxID is filled in). Turning SSLCommerz on later is `SSLCOMMERZ_ENABLED=true` with the store's
+details; the bKash and Nagad tiles keep using Send Money while their numbers are set.
 
 ## Updating
 

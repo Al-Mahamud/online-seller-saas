@@ -9,10 +9,22 @@ import { LedgerDialog } from "@/components/layout/LedgerDialog";
 import { useLooseT } from "@/i18n/pages";
 import { useFormat } from "@/lib/format";
 import { cn } from "@/lib/utils";
-import { type Billing, billingChanged, type Plan, quoteQuery, usePlanName } from "./api";
+import {
+  type Billing,
+  billingChanged,
+  type PayOptions,
+  type Plan,
+  payOptionsQuery,
+  quoteQuery,
+  usePlanName,
+} from "./api";
 import { MONTH_CHOICES, type Months, monthsPrice, periodEnd } from "./plans";
 
-/** bKash and Nagad open on SSLCommerz's page for that wallet; "other" lets the seller choose there. */
+/**
+ * bKash and Nagad: Send Money to Chintaless's own number when the server has one for that wallet,
+ * otherwise SSLCommerz's page for it. "other" lets the seller choose on SSLCommerz's page; it and
+ * the wallets through SSLCommerz show only while the server takes payments there.
+ */
 const WALLETS = ["bkash", "nagad"] as const;
 type Wallet = (typeof WALLETS)[number];
 type Way = Wallet | "other" | "bank";
@@ -21,6 +33,18 @@ const OTHER_WAYS = ["rocket", "upay", "card", "netBanking"] as const;
 const MARK: Record<Wallet, string> = { bkash: "bg-[#D6125F]", nagad: "bg-[#C2410C]" };
 
 const isWallet = (way: Way): way is Wallet => way === "bkash" || way === "nagad";
+
+/** The ways on offer, best first; bank transfer always. */
+function waysOnOffer(options: PayOptions | undefined): Way[] {
+  if (!options) {
+    return [];
+  }
+  return [
+    ...WALLETS.filter((wallet) => options[wallet] || options.online),
+    ...(options.online ? (["other"] as const) : []),
+    "bank",
+  ];
+}
 
 /** A card that is a radio button, with what it means under its name. */
 function Option({
@@ -92,11 +116,17 @@ export function PayDialog({
   const queryClient = useQueryClient();
   const [months, setMonths] = useState<Months>(initialMonths);
   const loose = useLooseT();
-  const [way, setWay] = useState<Way>("bkash");
+  const options = useQuery(payOptionsQuery);
+  const ways = waysOnOffer(options.data);
+  const [chosen, setWay] = useState<Way>("bkash");
+  const way = ways.includes(chosen) ? chosen : (ways[0] ?? "bank");
   // A wallet the gateway just refused: marked on its tile until the dialog closes.
   const [off, setOff] = useState<Wallet>();
-  const payBy = way === "bank" ? "BANK_TRANSFER" : "SSLCOMMERZ";
-  const wallet = isWallet(way) ? (way.toUpperCase() as "BKASH" | "NAGAD") : undefined;
+  // Send Money to that wallet's number, rather than through the gateway.
+  const sendMoney = isWallet(way) && !!options.data?.[way];
+  const walletName = isWallet(way) ? (way.toUpperCase() as "BKASH" | "NAGAD") : undefined;
+  const payBy = way === "bank" ? "BANK_TRANSFER" : sendMoney && walletName ? walletName : "SSLCOMMERZ";
+  const wallet = sendMoney ? undefined : walletName;
   const quote = useQuery(quoteQuery(plan.code, upgrade ? undefined : months));
   const pay = useMutation({
     mutationFn: () =>
@@ -121,7 +151,7 @@ export function PayDialog({
       }
     },
   });
-  const problem = pay.error ?? quote.error;
+  const problem = pay.error ?? quote.error ?? options.error;
   // The gateway refusing a wallet says which, and what else will do.
   const problemText =
     pay.error && off && pay.error instanceof ApiError && pay.error.code === "billing.gateway_error"
@@ -159,7 +189,11 @@ export function PayDialog({
       ]}
       problem={problemText}
       summary={
-        isWallet(way) ? loose(`pay.next.${way}`) : way === "other" ? t("billing.onlineNext") : t("billing.bankNext")
+        isWallet(way)
+          ? loose(sendMoney ? `pay.sendMoney.next.${way}` : `pay.next.${way}`)
+          : way === "other"
+            ? t("billing.onlineNext")
+            : t("billing.bankNext")
       }
       action={
         way === "bank"
@@ -170,7 +204,7 @@ export function PayDialog({
               ? loose(`pay.payWith.${way}`, { amount: total })
               : t("billing.payAmount", { amount: total })
       }
-      pending={pay.isPending || !quote.data}
+      pending={pay.isPending || !quote.data || !options.data}
       onSubmit={() => pay.mutate()}
       onClose={onClose}
     >
@@ -216,7 +250,7 @@ export function PayDialog({
         <legend className="mb-2 font-bold">{t("billing.payHow")}</legend>
         <div className="flex flex-col gap-2">
           <div className="grid grid-cols-2 gap-2">
-            {WALLETS.map((one) => (
+            {WALLETS.filter((one) => ways.includes(one)).map((one) => (
               <Option
                 key={one}
                 name={`${id}-pay-by`}
@@ -237,21 +271,25 @@ export function PayDialog({
                   </span>
                   <span className="text-xl font-bold">{loose(`pay.wallet.${one}`)}</span>
                 </span>
-                <span className="mt-1.5 text-sm text-[#4A544E]">{loose(`pay.hint.${one}`)}</span>
+                <span className="mt-1.5 text-sm text-[#4A544E]">
+                  {loose(options.data?.[one] ? `pay.sendMoney.hint.${one}` : `pay.hint.${one}`)}
+                </span>
               </Option>
             ))}
           </div>
-          <Option name={`${id}-pay-by`} checked={way === "other"} onChange={() => setWay("other")}>
-            <span className="font-bold">{loose("pay.other")}</span>
-            <span className="text-sm text-muted-foreground">{loose("pay.otherHint")}</span>
-            <span className="mt-1.5 flex flex-wrap gap-1.5">
-              {OTHER_WAYS.map((other) => (
-                <span key={other} className="rounded-lg border bg-card px-2.5 text-[13px] font-bold text-[#3E4842]">
-                  {loose(`pay.otherWays.${other}`)}
-                </span>
-              ))}
-            </span>
-          </Option>
+          {ways.includes("other") && (
+            <Option name={`${id}-pay-by`} checked={way === "other"} onChange={() => setWay("other")}>
+              <span className="font-bold">{loose("pay.other")}</span>
+              <span className="text-sm text-muted-foreground">{loose("pay.otherHint")}</span>
+              <span className="mt-1.5 flex flex-wrap gap-1.5">
+                {OTHER_WAYS.map((other) => (
+                  <span key={other} className="rounded-lg border bg-card px-2.5 text-[13px] font-bold text-[#3E4842]">
+                    {loose(`pay.otherWays.${other}`)}
+                  </span>
+                ))}
+              </span>
+            </Option>
+          )}
           <Option name={`${id}-pay-by`} checked={way === "bank"} onChange={() => setWay("bank")}>
             <span className="font-bold">{t("billing.payBy.BANK_TRANSFER")}</span>
             <span className="text-sm text-muted-foreground">{t("billing.bankHint")}</span>

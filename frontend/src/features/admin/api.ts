@@ -52,7 +52,7 @@ export const transfersQuery = (status: "OPEN" | "PAID", paging: Paging) =>
   pagedQuery(["admin", "invoices", status, paging], () =>
     call(
       api.GET("/api/v1/admin/billing/invoices", {
-        params: { query: { status, payBy: "BANK_TRANSFER", ...paging } },
+        params: { query: { status, payBy: "BANK_TRANSFER,BKASH,NAGAD", ...paging } },
       }),
     ),
   );

@@ -61,6 +61,8 @@ await i18n.use(initReactI18next).init({
   lng: initial,
   fallbackLng: false,
   interpolation: { escapeValue: false },
+  // A page's own texts (./pages.ts) can arrive after a language switch: what is on screen then shows them.
+  react: { bindI18nStore: "added" },
 });
 
 export default i18n;

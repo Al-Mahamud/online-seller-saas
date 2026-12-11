@@ -20,8 +20,14 @@ mojud:
   web:
     api-base-url: http://localhost:${local.server.port}
   billing:
+    # Send Money to bKash is set up (with its QR code); Nagad is not.
+    send-money:
+      bkash:
+        number: "01700000001"
+        qr-file: src/test/resources/pay/bkash-test.png
     # The fake gateway in test sources (support/FakeSslCommerz), on the app's own port.
     sslcommerz:
+      enabled: true
       base-url: http://localhost:${local.server.port}/api/v1/public/gateway/fake-sslcommerz
       store-id: test-store
       store-password: test-password

@@ -191,7 +191,7 @@ test("marks a bank transfer paid, and the plan starts", async ({ page, browser }
   await page.goto("/admin");
   // The overview counts it among what needs an admin.
   await page.getByRole("link", { name: "মিলিয়ে দেখুন" }).click();
-  await expect(heading(page, "ব্যাংক ট্রান্সফার")).toBeVisible();
+  await expect(heading(page, "ব্যাংক, বিকাশ, নগদ")).toBeVisible();
   await expect(page.getByRole("link", { name: shop })).toBeVisible();
   await expectAccessible(page);
 

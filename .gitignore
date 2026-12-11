@@ -7,3 +7,6 @@ node_modules/
 *.env.local
 .DS_Store
 backend/storage/
+
+# Chintaless's own bKash and Nagad QR codes, kept on the server only.
+deploy/pay/

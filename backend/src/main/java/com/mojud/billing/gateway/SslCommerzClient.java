@@ -57,6 +57,14 @@ public class SslCommerzClient {
         return !storeId().isBlank() && !password().isBlank();
     }
 
+    /**
+     * Taking new payments: the store is set and {@code mojud.billing.sslcommerz.enabled} is on. While
+     * it is off, owners are not offered the gateway; answers about earlier payments are still checked.
+     */
+    public boolean enabled() {
+        return configured() && environment.getProperty("mojud.billing.sslcommerz.enabled", Boolean.class, false);
+    }
+
     /** Starts a hosted checkout; {@code fields} are the session API's (amount, tran_id, URLs, customer...). */
     public Session session(Map<String, String> fields) {
         MultiValueMap<String, String> form = new LinkedMultiValueMap<>();

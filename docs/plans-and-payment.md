@@ -27,7 +27,7 @@ Set in migration `V36__free_plan.sql`; an administrator can still edit plans.
 
 ## The page
 
-Plan band (name, state, dates, the one thing to do), usage (with "just you" for Free's members), the three plans with a 1 / 6 / 12 month switch, and invoices. The payment dialog picks months and how to pay (online or bank transfer) and shows the server's quote. The invoice page is a receipt; an unpaid bank transfer shows three steps. Banners on every page now include "near this month's order limit" for managers and owners.
+Plan band (name, state, dates, the one thing to do), usage (with "just you" for Free's members), the three plans with a 1 / 6 / 12 month switch, and invoices. The payment dialog picks months and how to pay (online, bKash or Nagad by Send Money, or bank transfer) and shows the server's quote. The invoice page is a receipt; an unpaid bank transfer shows three steps. Banners on every page now include "near this month's order limit" for managers and owners.
 
 ## bKash and Nagad in the pay dialog
 
@@ -49,6 +49,29 @@ The pay button and the note under it name the wallet: "বিকাশে ৳…
 - **A wallet the gateway refuses:** the dialog says "নগদে এখন দেওয়া যাচ্ছে না…" and the tile shows
   "এখন বন্ধ" until the dialog closes.
 - **Texts** load with the plan page (`src/i18n/pages/pay.*.json`), as the main file is at the size budget.
+
+## Send Money to Chintaless's own bKash and Nagad
+
+Added Dec 11, 2026, at Al Mahamud's request, while SSLCommerz is not ready: owners pay into
+Chintaless's own bKash and Nagad numbers and give the TrxID; an admin marks the invoice paid on arrival.
+
+- **SSLCommerz switch:** `mojud.billing.sslcommerz.enabled` (`SSLCOMMERZ_ENABLED`, default off). Off,
+  the dialog shows neither "card or another way" nor the wallets through SSLCommerz, and checkout
+  with SSLCOMMERZ is a 503. Answers about earlier gateway payments are still checked.
+- **Which ways:** `GET /billing/pay-options` (`online`, `bkash`, `nagad`). A wallet whose number is
+  set (`mojud.billing.send-money.{bkash,nagad}.number`) is paid by Send Money even with SSLCommerz on;
+  without a number it goes through SSLCommerz if that is on, or is not shown. Bank transfer always.
+- **Server:** `payBy` `BKASH` or `NAGAD`; the invoice has `sendMoney` (wallet, number, whether a QR
+  image is set) while open, and `trxId`. `POST /billing/invoices/{id}/trx-id` (owner, open Send Money
+  invoices; can be corrected): 6 to 20 letters and digits, spaces dropped, capitals kept. A TrxID
+  already on another invoice of that wallet, any business's, is 409 `billing.trx_id_used`. The QR is
+  `GET /billing/send-money/{BKASH|NAGAD}/qr`, a file on the server (`...qr-file`), never in git.
+- **Admin:** the invoices page lists bank transfers, bKash and Nagad together, with the TrxID; Mark
+  paid fills it in as the reference. The ledger's method is `BKASH` or `NAGAD`.
+- **Invoice page:** four steps: Send Money to the number (copy; QR when set), the invoice number as
+  the reference, the TrxID, then "we turn the plan on". Its texts load with it (`pay.*.json`).
+- **Personal accounts:** bKash and Nagad's terms are for personal use; many payments into one can
+  get it limited. A merchant account, or SSLCommerz, is the lasting way.
 
 ## Different from the drawing
 

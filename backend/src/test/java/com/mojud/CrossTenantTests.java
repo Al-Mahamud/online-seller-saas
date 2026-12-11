@@ -437,6 +437,15 @@ class CrossTenantTests {
         CASES.put("GET /api/v1/admin/billing/ledger.csv", (a, b) -> b.owner().get("/api/v1/admin/billing/ledger.csv").expectStatus(403));
         CASES.put("GET /api/v1/billing/invoices/{id}", (a, b) -> expectNotFound(
                 b.owner().get("/api/v1/billing/invoices/" + a.invoiceId())));
+        CASES.put("POST /api/v1/billing/invoices/{id}/trx-id", (a, b) -> {
+            expectNotFound(b.owner().post("/api/v1/billing/invoices/" + a.invoiceId() + "/trx-id",
+                    Map.of("trxId", "XTENANT001")));
+            assertThat(a.owner().get("/api/v1/billing/invoices/" + a.invoiceId()).<Object>json("$.trxId")).isNull();
+        });
+        // The server's own settings: the same for every business.
+        CASES.put("GET /api/v1/billing/pay-options", (a, b) -> expectNoLeak(b.owner().get("/api/v1/billing/pay-options"), a));
+        CASES.put("GET /api/v1/billing/send-money/{payBy}/qr", (a, b) -> assertThat(
+                b.owner().download("/api/v1/billing/send-money/BKASH/qr").statusCode()).isEqualTo(200));
         // Anyone can post to the IPN endpoint: a forged "VALID" for A's payment fails validation.
         CASES.put("POST /api/v1/public/gateway/sslcommerz/ipn", (a, b) -> {
             b.owner().postForm("/api/v1/public/gateway/sslcommerz/ipn", Map.of("status", "VALID", "tran_id", a.tranId(),

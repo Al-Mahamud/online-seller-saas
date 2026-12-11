@@ -20,7 +20,10 @@ const route = getRouteApi("/admin/invoices");
 
 const DAY = 24 * 60 * 60 * 1000;
 
-/** Bank transfers to be seen arriving (or already seen), and the month's ledger for the accountant. */
+/**
+ * Bank transfers and Send Money to bKash or Nagad, to be seen arriving (or already seen), and the
+ * month's ledger for the accountant.
+ */
 export function InvoicesPage() {
   const text = useAdminTexts();
   const format = useFormat();
@@ -119,6 +122,11 @@ export function InvoicesPage() {
                         {invoice.businessName}
                       </Link>
                       <span className="text-[15px] text-foreground/80">{what(invoice)}</span>
+                      <span className="text-sm text-muted-foreground">
+                        {text.invoice.payBy[invoice.payBy] ?? invoice.payBy}
+                        {invoice.payBy !== "BANK_TRANSFER" &&
+                          ` · ${invoice.trxId ? text.invoices.trxId(invoice.trxId) : text.invoices.noTrxId}`}
+                      </span>
                     </div>
                     <span className="text-[26px] font-bold">{format.taka(invoice.amount)}</span>
                     {!paid && (
@@ -169,7 +177,7 @@ function MarkPaidDialog({ invoice, what, onClose }: { invoice: AdminInvoice; wha
   const text = useAdminTexts();
   const format = useFormat();
   const queryClient = useQueryClient();
-  const [reference, setReference] = useState("");
+  const [reference, setReference] = useState(invoice.trxId ?? "");
   const [missing, setMissing] = useState(false);
   const mark = useMutation({
     mutationFn: (bank: string) =>
@@ -214,7 +222,7 @@ function MarkPaidDialog({ invoice, what, onClose }: { invoice: AdminInvoice; wha
       </dl>
       <p className="-mt-1 text-sm text-muted-foreground">{what}</p>
       <Field
-        label={text.invoices.reference}
+        label={invoice.payBy === "BANK_TRANSFER" ? text.invoices.reference : text.invoices.trxIdLabel}
         hint={text.invoices.referenceHint}
         autoComplete="off"
         maxLength={100}

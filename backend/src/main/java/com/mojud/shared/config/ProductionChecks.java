@@ -64,7 +64,9 @@ class ProductionChecks {
                 && "none".equals(environment.getProperty("mojud.sms.provider", "none"))) {
             warnings.add("No email or SMS provider (EMAIL_PROVIDER): sign-up and sign-in codes cannot be sent");
         }
-        if (blank(environment, "mojud.billing.sslcommerz.store-id")) {
+        if (!"true".equals(environment.getProperty("mojud.billing.sslcommerz.enabled"))) {
+            warnings.add("SSLCOMMERZ_ENABLED is off: plans are paid by bank transfer, or Send Money to BKASH_NUMBER or NAGAD_NUMBER");
+        } else if (blank(environment, "mojud.billing.sslcommerz.store-id")) {
             warnings.add("No SSLCommerz store (SSLCOMMERZ_STORE_ID): plans can only be paid by bank transfer");
         } else if (environment.getProperty("mojud.billing.sslcommerz.base-url", SANDBOX).contains("sandbox")) {
             warnings.add("SSLCOMMERZ_BASE_URL is the sandbox: card and bKash payments are tests, and no money arrives");

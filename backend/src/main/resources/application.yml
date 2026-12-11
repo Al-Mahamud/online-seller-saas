@@ -116,6 +116,8 @@ mojud:
     # VAT on invoices, as a fraction (0.05 is 5%); 0 until the accountant answers (backend-plan.md §9).
     vat-rate: 0
     sslcommerz:
+      # Off: owners are not offered paying through SSLCommerz (until the store is approved).
+      enabled: ${SSLCOMMERZ_ENABLED:false}
       # The sandbox until going live (https://securepay.sslcommerz.com).
       base-url: ${SSLCOMMERZ_BASE_URL:https://sandbox.sslcommerz.com}
       store-id: ${SSLCOMMERZ_STORE_ID:}
@@ -131,6 +133,16 @@ mojud:
       name: Chintaless
       address: Dhaka, Bangladesh
       bin: ""
+    # Send Money to Chintaless's own bKash and Nagad numbers: each is offered when its number is set.
+    # The owner gives the TrxID and an admin marks the invoice paid on arrival. qr-file: a PNG or
+    # JPEG of the wallet's QR code on this server's disk (optional).
+    send-money:
+      bkash:
+        number: ${BKASH_NUMBER:}
+        qr-file: ${BKASH_QR_FILE:}
+      nagad:
+        number: ${NAGAD_NUMBER:}
+        qr-file: ${NAGAD_QR_FILE:}
     bank-transfer:
       # Shown when an owner chooses to pay by bank transfer; an admin marks the invoice paid on arrival.
       instructions: "Pay by bank transfer to Chintaless (account details to be added). Write the invoice number as the reference."

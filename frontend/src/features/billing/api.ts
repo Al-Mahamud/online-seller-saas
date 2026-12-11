@@ -8,7 +8,8 @@ import { type Paging, pagedQuery } from "@/lib/paging";
 export type Billing = components["schemas"]["Billing"];
 export type Plan = components["schemas"]["BillingPlanView"];
 export type Invoice = components["schemas"]["InvoicesInvoiceView"];
-export type PayBy = "SSLCOMMERZ" | "BANK_TRANSFER";
+export type PayBy = "SSLCOMMERZ" | "BANK_TRANSFER" | "BKASH" | "NAGAD";
+export type PayOptions = components["schemas"]["InvoicesPayOptions"];
 
 export const billingQuery = queryOptions({
   queryKey: ["billing"],
@@ -28,6 +29,18 @@ export const invoiceQuery = (id: string) =>
     queryKey: ["invoice", id],
     queryFn: () => call(api.GET("/api/v1/billing/invoices/{id}", { params: { path: { id } } })),
   });
+
+/** The ways to pay the server takes now: the gateway, and Send Money to bKash or Nagad (bank transfer always). */
+export const payOptionsQuery = queryOptions({
+  queryKey: ["pay-options"],
+  queryFn: () => call(api.GET("/api/v1/billing/pay-options")),
+  staleTime: 5 * 60 * 1000,
+});
+
+/** The QR code to scan to Send Money to Chintaless's bKash or Nagad. */
+export function sendMoneyQrUrl(wallet: "BKASH" | "NAGAD"): string {
+  return `/api/v1/billing/send-money/${wallet}/qr`;
+}
 
 /** `months` left out: an upgrade for the rest of the running period. */
 export const quoteQuery = (planCode: string, months: number | undefined) =>
