@@ -5,6 +5,11 @@ services:
     tmpfs:
       - /data/storage:mode=1777
   backup:
+    environment:
+      # The drill makes its own backup and expects to find exactly one file. The nightly backup
+      # (schedule.sh, at BACKUP_AT) must not add another if a run crosses 20:30 UTC, so its time
+      # here is one the clock never shows.
+      BACKUP_AT: "off"
     volumes:
       - ${CI_BACKUPS:?}:/backups
       - ${CI_BACKUP_KEY:?}:/run/backup-key.txt:ro
