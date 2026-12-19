@@ -130,7 +130,7 @@ function Totals({ summary, canSeeMoney }: { summary: DamageSummary; canSeeMoney:
     >
       <div className="max-md:col-span-2">
         <dt className="text-body font-semibold text-ledger-text">{t("damages.damaged")}</dt>
-        <dd className="text-figure leading-tight font-bold text-marigold-text md:text-figure">
+        <dd className="text-display-lg leading-tight font-bold text-marigold-text md:text-figure">
           {t("damages.items", { count: format.number(summary.quantity) })}
         </dd>
         <dd className="text-body text-ledger-text">{compared}</dd>

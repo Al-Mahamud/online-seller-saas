@@ -4,6 +4,7 @@ import { latinDigits } from "./digits";
 import { parseCount, parseTaka, takaInput } from "./money";
 import { safeRedirect } from "./redirect";
 import { searchText } from "./search";
+import { cn } from "./utils";
 
 describe("latinDigits", () => {
   it("turns Bangla digits into Latin ones and leaves the rest", () => {
@@ -83,5 +84,18 @@ describe("days", () => {
     expect(dayText("2026-10-31")).toBe("2026-10-31");
     expect(dayText("yesterday")).toBeUndefined();
     expect(dayText(20261031)).toBeUndefined();
+  });
+});
+
+describe("cn", () => {
+  it("keeps a size from the scale next to a text colour", () => {
+    expect(cn("text-meta font-semibold", "text-foreground")).toBe("text-meta font-semibold text-foreground");
+    expect(cn("text-display md:text-display-lg", "text-white")).toBe("text-display md:text-display-lg text-white");
+  });
+
+  it("lets a later size or shadow win, as with Tailwind's own", () => {
+    expect(cn("text-body", "text-meta")).toBe("text-meta");
+    expect(cn("text-sm", "text-figure")).toBe("text-figure");
+    expect(cn("shadow-sm", "shadow-float")).toBe("shadow-float");
   });
 });

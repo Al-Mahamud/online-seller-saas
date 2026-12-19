@@ -138,7 +138,7 @@ export function ReportsPage() {
             >
               <div className="max-md:col-span-2">
                 <dt className="text-body font-semibold text-ledger-text">{t("reports.revenue")}</dt>
-                <dd className="text-figure leading-tight font-bold text-marigold-text md:text-figure">
+                <dd className="text-display-lg leading-tight font-bold text-marigold-text md:text-figure">
                   {format.taka(days.data.value)}
                 </dd>
                 <dd className="text-body text-ledger-text">{compared}</dd>

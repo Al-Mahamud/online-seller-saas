@@ -58,7 +58,7 @@ export function CodPage() {
             <dl className="flex flex-col gap-2.5 md:grid md:grid-cols-2 md:gap-6">
               <div>
                 <dt className="text-body font-semibold text-ledger-text">{t("cod.owed")}</dt>
-                <dd className="text-figure leading-tight font-bold text-marigold-text md:text-figure">
+                <dd className="text-display-lg leading-tight font-bold text-marigold-text md:text-figure">
                   {format.taka(summary.data.owedAmount)}
                 </dd>
                 <dd className="text-body text-ledger-text">
