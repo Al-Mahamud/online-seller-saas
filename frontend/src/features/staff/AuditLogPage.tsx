@@ -134,20 +134,20 @@ export function AuditLogPage() {
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="[&_a]:text-marigold-text">
             <BackToMore />
-            <h1 className="text-[27px] leading-tight font-bold md:text-[32px]">{t("audit.title")}</h1>
-            <p className="text-[15px] text-ledger-text">{t("activity.subtitle")}</p>
+            <h1 className="text-display leading-tight font-semibold md:text-display-lg">{t("audit.title")}</h1>
+            <p className="text-body text-ledger-text">{t("activity.subtitle")}</p>
           </div>
           {summary && (
             <dl className="flex gap-5.5">
               <div>
                 <dt className="text-sm font-semibold text-ledger-text">{t("activity.today")}</dt>
-                <dd className="text-2xl font-bold text-marigold-text">
+                <dd className="text-title font-bold text-marigold-text">
                   {t("activity.todayCount", { count: format.number(summary.today) })}
                 </dd>
               </div>
               <div>
                 <dt className="text-sm font-semibold text-ledger-text">{t("activity.week")}</dt>
-                <dd className="text-2xl font-bold">{count(summary.lastSevenDays)}</dd>
+                <dd className="text-title font-bold">{count(summary.lastSevenDays)}</dd>
               </div>
             </dl>
           )}
@@ -177,7 +177,7 @@ export function AuditLogPage() {
             </label>
             <select
               id={`${id}-who`}
-              className="h-11.5 min-w-0 flex-[0_1_210px] rounded-xl bg-card px-2.5 text-[15px] text-foreground"
+              className="h-11.5 min-w-0 flex-[0_1_210px] rounded-xl bg-card px-2.5 text-body text-foreground"
               value={filters.actor ?? ""}
               onChange={(event) => go({ actor: event.target.value || undefined })}
             >
@@ -243,9 +243,9 @@ export function AuditLogPage() {
             </p>
             {days.map(([day, items]) => (
               <div key={day}>
-                <h2 className="mt-2 mb-1 flex items-baseline gap-2 font-bold">
+                <h2 className="mt-2 mb-1 flex items-baseline gap-2 font-semibold">
                   {dayLabel(day)}
-                  <span className="text-[13px] font-semibold text-muted-foreground">{count(items.length)}</span>
+                  <span className="text-meta font-semibold text-muted-foreground">{count(items.length)}</span>
                 </h2>
                 <ol>
                   {items.map((entry) => (
@@ -261,10 +261,10 @@ export function AuditLogPage() {
                 </span>
                 {filtered || period !== "all" ? (
                   <>
-                    <p className="text-[17px] font-bold">{t("activity.none")}</p>
+                    <p className="text-lead font-bold">{t("activity.none")}</p>
                     <button
                       type="button"
-                      className="min-h-11 cursor-pointer rounded-[10px] border-[1.5px] border-primary px-4 text-[15px] font-bold text-primary hover:bg-accent"
+                      className="min-h-11 cursor-pointer rounded-[10px] border-[1.5px] border-primary px-4 text-body font-bold text-primary hover:bg-accent"
                       onClick={() => void navigate({ search: { period: "all" }, replace: true })}
                     >
                       {t("activity.seeAll")}
@@ -272,7 +272,7 @@ export function AuditLogPage() {
                   </>
                 ) : (
                   <>
-                    <p className="text-[17px] font-bold">{t("activity.empty")}</p>
+                    <p className="text-lead font-bold">{t("activity.empty")}</p>
                     <p className="max-w-sm text-sm text-muted-foreground">{t("activity.emptyHint")}</p>
                   </>
                 )}
@@ -286,7 +286,7 @@ export function AuditLogPage() {
             aria-labelledby={`${id}-people`}
             className="flex flex-col gap-3.5 rounded-2xl border bg-card p-4.5 max-md:hidden"
           >
-            <h2 id={`${id}-people`} className="text-lg font-bold">
+            <h2 id={`${id}-people`} className="text-lead font-semibold">
               {t("activity.people")}
             </h2>
             <ul className="flex flex-col gap-1.5">
@@ -317,7 +317,7 @@ export function AuditLogPage() {
                 </li>
               ))}
             </ul>
-            <h2 className="mt-1 text-lg font-bold">{t("activity.byKind")}</h2>
+            <h2 className="mt-1 text-lead font-semibold">{t("activity.byKind")}</h2>
             <ul className="flex flex-col gap-0.5">
               {summary.kinds.map((item) => (
                 <li key={item.kind}>
@@ -333,7 +333,7 @@ export function AuditLogPage() {
                 </li>
               ))}
             </ul>
-            <p className="text-[13px] text-muted-foreground">{t("activity.panelHint")}</p>
+            <p className="text-meta text-muted-foreground">{t("activity.panelHint")}</p>
           </aside>
         )}
       </div>
@@ -384,23 +384,25 @@ function Row({ entry, myId }: { entry: Entry; myId: string }) {
         .join("");
   return (
     <li className="flex gap-3 border-t py-2.5">
-      <span className="w-14.5 flex-none pt-0.5 text-[13px] font-semibold text-muted-foreground md:w-18">
+      <span className="w-14.5 flex-none pt-0.5 text-meta font-semibold text-muted-foreground md:w-18">
         {format.time(entry.at)}
       </span>
       <span
         aria-hidden="true"
         className={cn(
-          "flex size-8.5 flex-none items-center justify-center rounded-[10px] text-[13px] font-bold",
+          "flex size-8.5 flex-none items-center justify-center rounded-[10px] text-meta font-bold",
           !actor ? "bg-muted text-[#3E4842]" : actor.id === myId ? "bg-marigold-text text-ledger" : TAG[entry.kind],
         )}
       >
         {initials}
       </span>
       <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <p className="text-[15px] leading-normal break-words">
+        <p className="text-body leading-normal break-words">
           <strong>{who}</strong>{" "}
           {actor && !actor.member && (
-            <span className="rounded-full bg-muted px-1.75 text-xs font-bold text-[#3E4842]">{t("activity.left")}</span>
+            <span className="rounded-full bg-muted px-1.75 text-meta font-bold text-[#3E4842]">
+              {t("activity.left")}
+            </span>
           )}{" "}
           {verb}{" "}
           {subject &&
@@ -412,7 +414,7 @@ function Row({ entry, myId }: { entry: Entry; myId: string }) {
               <strong>{subject.text}</strong>
             ))}
         </p>
-        <p className="flex flex-wrap gap-x-2.5 gap-y-1 text-[13px] text-muted-foreground">
+        <p className="flex flex-wrap gap-x-2.5 gap-y-1 text-meta text-muted-foreground">
           <span className={cn("rounded-full px-2 font-bold", TAG[entry.kind])}>{t(`activity.kind.${entry.kind}`)}</span>
           {meta && <span>{meta}</span>}
         </p>

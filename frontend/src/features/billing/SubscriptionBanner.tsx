@@ -15,7 +15,7 @@ const NEAR_LIMIT = 0.9;
 const LOOK = {
   mint: {
     box: "border-mint-line bg-accent text-accent-foreground",
-    button: "bg-primary text-primary-foreground hover:bg-[#0a5c44]",
+    button: "bg-primary text-primary-foreground hover:bg-primary-hover",
   },
   amber: {
     box: "border-[#F2D3B0] bg-warning text-[#7A3F08]",
@@ -94,12 +94,12 @@ export function SubscriptionBanner() {
         <span aria-hidden="true" className="flex size-8.5 flex-none items-center justify-center rounded-[10px] bg-card">
           <Icon className="size-4.5" strokeWidth={2.2} />
         </span>
-        <p className="min-w-0 flex-[1_1_320px] text-[15px] font-semibold">{banner.text}</p>
+        <p className="min-w-0 flex-[1_1_320px] text-body font-semibold">{banner.text}</p>
         {canSeeBilling && banner.action && (
           <Link
             to="/billing"
             className={cn(
-              "flex h-10 flex-none items-center rounded-[10px] px-4 text-[15px] font-bold no-underline hover:text-white",
+              "flex h-10 flex-none items-center rounded-[10px] px-4 text-body font-bold no-underline hover:text-white",
               look.button,
             )}
           >

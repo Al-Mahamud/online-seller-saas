@@ -88,8 +88,8 @@ class CrossTenantTests {
         CASES.put("PATCH /api/v1/business", (a, b) -> expectNoLeak(b.owner().patch("/api/v1/business", Map.of()), a));
         CASES.put("GET /api/v1/business/settings", (a, b) -> expectNoLeak(b.owner().get("/api/v1/business/settings"), a));
         CASES.put("PUT /api/v1/business/search-theme", (a, b) -> {
-            expectNoLeak(b.owner().put("/api/v1/business/search-theme", Map.of("searchTheme", "MINT")), a);
-            assertThat(a.owner().get("/api/v1/business/settings").<String>json("$.searchTheme")).isEqualTo("LEDGER");
+            expectNoLeak(b.owner().put("/api/v1/business/search-theme", Map.of("searchTheme", "LEDGER")), a);
+            assertThat(a.owner().get("/api/v1/business/settings").<String>json("$.searchTheme")).isEqualTo("MINT");
         });
         CASES.put("PATCH /api/v1/business/settings",
                 (a, b) -> expectNoLeak(b.owner().patch("/api/v1/business/settings", Map.of()), a));

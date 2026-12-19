@@ -161,7 +161,7 @@ function ContactRow({
         {value && (
           <span
             className={cn(
-              "mt-1 inline-block rounded-full px-2 text-xs font-semibold",
+              "mt-1 inline-block rounded-full px-2 text-meta font-semibold",
               verified ? "bg-accent text-accent-foreground" : "bg-warning text-warning-foreground",
             )}
           >

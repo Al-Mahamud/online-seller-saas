@@ -51,7 +51,7 @@ export function SignInPage() {
       {notice === "password-changed" && (
         <Alert role="status" className="rounded-[10px] border-0 bg-accent px-3.5 py-3 text-accent-foreground">
           <Check aria-hidden="true" strokeWidth={2.5} />
-          <AlertDescription className="text-[15px] font-semibold text-accent-foreground">
+          <AlertDescription className="text-body font-semibold text-accent-foreground">
             {t("auth.forgot.done")}
           </AlertDescription>
         </Alert>
@@ -63,8 +63,8 @@ export function SignInPage() {
       )}
       <PasswordForm initialUserId={knownUserId ?? ""} onDone={finish} />
       <div className="mt-auto flex flex-col items-start gap-0.5 border-t pt-4 min-[880px]:mt-2.5 min-[880px]:pt-5">
-        <p className="text-[15px] leading-normal text-[#2B342F]">{t("auth.signIn.newHere")}</p>
-        <Button variant="link" className="px-0 text-[17px] font-semibold" asChild>
+        <p className="text-body leading-normal text-[#2B342F]">{t("auth.signIn.newHere")}</p>
+        <Button variant="link" className="px-0 text-lead font-semibold" asChild>
           <Link to="/sign-up" search={{ redirect }}>
             {t("auth.signIn.createAccount")}
             <ArrowRight aria-hidden="true" />

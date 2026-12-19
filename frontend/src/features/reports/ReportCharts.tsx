@@ -137,7 +137,7 @@ export function DayChart({ heading, rows }: { heading: ReactNode; rows: DayRow[]
           {/* Over the columns, so a tall one can't hide it. */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute top-0.5 left-0 z-10 text-[13px] text-muted-foreground"
+            className="pointer-events-none absolute top-0.5 left-0 z-10 text-meta text-muted-foreground"
           >
             {format.taka(highest)}
           </span>
@@ -150,7 +150,7 @@ export function DayChart({ heading, rows }: { heading: ReactNode; rows: DayRow[]
             </div>
           ))}
         </div>
-        <div aria-hidden="true" className="flex justify-between text-[13px] text-muted-foreground">
+        <div aria-hidden="true" className="flex justify-between text-meta text-muted-foreground">
           <span>{columns[0] && format.dayMonth(columns[0].first)}</span>
           <span>{columns[last] && format.dayMonth(columns[last].last)}</span>
         </div>

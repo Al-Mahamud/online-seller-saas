@@ -40,7 +40,7 @@ export function ConfirmDialog({
         {problem && (
           <p
             role="alert"
-            className="rounded-[10px] bg-danger-soft px-3.5 py-2.75 text-[15px] font-semibold text-danger-ink"
+            className="rounded-[10px] bg-danger-soft px-3.5 py-2.75 text-body font-semibold text-danger-ink"
           >
             {problem}
           </p>

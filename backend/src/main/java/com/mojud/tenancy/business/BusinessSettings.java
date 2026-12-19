@@ -44,7 +44,7 @@ class BusinessSettings {
         settings.lowStockDefault = 5;
         settings.orderNumberPrefix = "";
         settings.invoiceFooter = "";
-        settings.searchTheme = SearchTheme.LEDGER;
+        settings.searchTheme = SearchTheme.MINT;
         settings.updatedAt = now;
         return settings;
     }

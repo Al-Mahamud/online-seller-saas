@@ -36,7 +36,7 @@ export function BusinessesPage() {
         title={text.nav.businesses}
         subtitle={text.businesses.subtitle}
         aside={
-          metrics && <p className="text-2xl font-bold">{text.businesses.total(format.number(metrics.businesses))}</p>
+          metrics && <p className="text-title font-bold">{text.businesses.total(format.number(metrics.businesses))}</p>
         }
       >
         <div className="flex flex-col gap-2.5 rounded-2xl bg-white/7 p-3">
@@ -96,7 +96,7 @@ export function BusinessesPage() {
 
       {data?.items.length === 0 && (
         <div className="flex flex-col items-center gap-3 rounded-2xl border bg-card px-4 py-9 text-center">
-          <p className="text-[17px] font-bold">{text.businesses.none}</p>
+          <p className="text-lead font-bold">{text.businesses.none}</p>
           {(filters.q || filters.plan || filters.state) && (
             <button
               type="button"
@@ -112,7 +112,7 @@ export function BusinessesPage() {
       {!!data?.items.length && (
         <>
           <div className="hidden overflow-x-auto rounded-2xl border bg-card py-1.5 md:block">
-            <table className="w-full min-w-190 border-collapse text-[15px]">
+            <table className="w-full min-w-190 border-collapse text-body">
               <thead>
                 <tr className="text-left text-sm text-muted-foreground">
                   <th scope="col" className="px-5 py-2.5 font-semibold">
@@ -146,13 +146,13 @@ export function BusinessesPage() {
                       >
                         {row.business.name}
                       </Link>
-                      <span className="text-[13px] text-muted-foreground">
+                      <span className="text-meta text-muted-foreground">
                         {text.businesses.opened(format.date(row.business.createdAt))}
                       </span>
                     </td>
                     <td className="px-3 py-2.75">
                       <span className="block">{row.business.owner?.name ?? text.businesses.noOwner}</span>
-                      <span className="text-[13px] text-muted-foreground">{contact(row.business.owner)}</span>
+                      <span className="text-meta text-muted-foreground">{contact(row.business.owner)}</span>
                     </td>
                     <td className="px-3 py-2.75">
                       {row.subscription && <PlanBadge code={row.subscription.planCode} />}

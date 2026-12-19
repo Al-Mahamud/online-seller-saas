@@ -38,7 +38,7 @@ export function PaymentReturnPage() {
   const slow = Date.now() - started.current > SAY_SLOW_AFTER;
   return (
     <div className="flex max-w-xl flex-col gap-4">
-      <h1 className="text-2xl font-bold tracking-tight md:text-3xl">{t("billing.return.title")}</h1>
+      <h1 className="text-display leading-tight font-semibold md:text-display-lg">{t("billing.return.title")}</h1>
       {paid && invoice && (
         <Alert>
           <AlertDescription>

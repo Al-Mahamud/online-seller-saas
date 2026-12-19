@@ -21,7 +21,7 @@ import { useInstallApp } from "@/lib/install";
 // With the form libraries it brings, this is only needed when creating one.
 const NewBusinessDialog = lazy(() => import("./NewBusinessDialog"));
 
-const LINK_ITEM = "min-h-11 text-[15px] text-foreground no-underline hover:text-foreground";
+const LINK_ITEM = "min-h-11 text-body text-foreground no-underline hover:text-foreground";
 
 /** The person's account and the businesses to choose from, opened by the switcher's own button (`children`, with its look in `className`). */
 export default function BusinessMenu({ className, children }: { className: string; children: ReactNode }) {
@@ -83,7 +83,7 @@ export default function BusinessMenu({ className, children }: { className: strin
             </DropdownMenuItem>
           )}
           {install && (
-            <DropdownMenuItem className="min-h-11 text-[15px]" onSelect={install}>
+            <DropdownMenuItem className="min-h-11 text-body" onSelect={install}>
               <Download aria-hidden="true" />
               {t("account.install")}
             </DropdownMenuItem>
@@ -103,7 +103,7 @@ export default function BusinessMenu({ className, children }: { className: strin
             >
               <span className="flex min-w-0 flex-1 flex-col">
                 <span className="truncate font-medium">{item.name}</span>
-                <span className="text-xs text-muted-foreground">{t(`business.role.${item.role}`)}</span>
+                <span className="text-meta text-muted-foreground">{t(`business.role.${item.role}`)}</span>
               </span>
               {item.selected && <Check aria-hidden="true" className="size-4" />}
             </DropdownMenuItem>
@@ -119,7 +119,7 @@ export default function BusinessMenu({ className, children }: { className: strin
           )}
           <DropdownMenuSeparator />
           <DropdownMenuItem
-            className="min-h-11 text-[15px]"
+            className="min-h-11 text-body"
             disabled={signOut.isPending}
             onSelect={() => signOut.mutate()}
           >

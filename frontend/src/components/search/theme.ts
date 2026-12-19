@@ -3,12 +3,13 @@ import { settingsQuery } from "@/api/business";
 import type { components } from "@/api/schema";
 
 export type SearchTheme = components["schemas"]["SettingsResponse"]["searchTheme"];
-export const SEARCH_THEMES: SearchTheme[] = ["LEDGER", "MINT"];
+/** The default first. */
+export const SEARCH_THEMES: SearchTheme[] = ["MINT", "LEDGER"];
 
-/** The owner's choice for the whole business; the ledger look until it's known. */
+/** The owner's choice for the whole business; the mint look, the default, until it's known. */
 export function useSearchTheme(): SearchTheme {
   const { data } = useQuery({ ...settingsQuery, staleTime: 5 * 60_000 });
-  return data?.searchTheme ?? "LEDGER";
+  return data?.searchTheme ?? "MINT";
 }
 
 /**
@@ -39,14 +40,14 @@ export const SEARCH_LOOK = {
     phoneCard: "max-md:rounded-2xl max-md:bg-accent max-md:p-3 max-md:text-accent-foreground",
     line: "bg-primary",
     focus: "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ledger",
-    ring: "shadow-[0_8px_22px_rgba(11,107,79,0.16)] has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-primary",
-    button: "bg-ledger text-white hover:bg-[#0b4d3a]",
-    chip: "border-mint-chip bg-card text-accent-foreground hover:bg-[#f3f9f6]",
+    ring: "shadow-[0_1px_2px_rgba(0,0,0,0.06)] has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-primary",
+    button: "bg-ledger text-white hover:bg-ledger-hover",
+    chip: "border-mint-chip bg-card text-accent-foreground hover:bg-mint-hover",
     chipKind: "text-mint-sub",
     reset: "text-ledger hover:bg-white/70",
     sub: "text-mint-sub",
     strong: "text-accent-foreground",
-    filter: "border-mint-chip bg-card text-ledger hover:bg-[#f3f9f6]",
+    filter: "border-mint-chip bg-card text-ledger hover:bg-mint-hover",
     badge: "border-accent bg-ledger text-white",
     pillOn: "border-ledger bg-ledger text-white",
   },

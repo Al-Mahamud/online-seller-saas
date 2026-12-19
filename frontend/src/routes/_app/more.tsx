@@ -24,7 +24,7 @@ function More() {
     <div className="flex w-full flex-col gap-4">
       <div className="relative -mx-4 -mt-4 bg-ledger pt-3 pr-4.5 pb-10.5 pl-6.5 text-white">
         <div aria-hidden="true" className="absolute inset-y-0 left-2.5 w-0.5 bg-marigold" />
-        <h1 className="text-[28px] leading-tight font-bold">{t("nav.more")}</h1>
+        <h1 className="text-display leading-tight font-semibold">{t("nav.more")}</h1>
       </div>
       <div className="relative -mx-4 -mt-11.5 flex flex-col gap-3 rounded-t-3xl bg-background px-3.5 pt-3.5">
         <MoreLinks label={t("nav.work")} links={work} />

@@ -55,7 +55,7 @@ export function TextField<T extends FieldValues>({
   const error = fieldMessage(form.getFieldState(name, form.formState).error?.message);
   const describedBy = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(" ") || undefined;
   const labelled = (
-    <Label htmlFor={id} className={cn("text-[15px] leading-normal font-semibold", labelHidden && "sr-only")}>
+    <Label htmlFor={id} className={cn("text-body leading-normal font-semibold", labelHidden && "sr-only")}>
       {label}
     </Label>
   );
@@ -112,7 +112,7 @@ export function SelectField<T extends FieldValues>({
   const id = useId();
   return (
     <div className="flex flex-col gap-1.5">
-      <Label htmlFor={id} className="text-[15px] leading-normal font-semibold">
+      <Label htmlFor={id} className="text-body leading-normal font-semibold">
         {label}
       </Label>
       <select
@@ -143,7 +143,7 @@ export function TextAreaField<T extends FieldValues>({
   const describedBy = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(" ") || undefined;
   return (
     <div className="flex flex-col gap-1.5">
-      <Label htmlFor={id} className="text-[15px] leading-normal font-semibold">
+      <Label htmlFor={id} className="text-body leading-normal font-semibold">
         {label}
       </Label>
       <Textarea
@@ -205,7 +205,7 @@ export function FormError<T extends FieldValues>({ form, strong = false }: { for
   return strong ? (
     <Alert variant="destructive" className="rounded-[10px] border-0 bg-danger-soft px-3.5 py-3 text-danger-ink">
       <X aria-hidden="true" strokeWidth={2.5} />
-      <AlertDescription className="text-[15px] font-semibold text-danger-ink">{message}</AlertDescription>
+      <AlertDescription className="text-body font-semibold text-danger-ink">{message}</AlertDescription>
     </Alert>
   ) : (
     <Alert variant="destructive">

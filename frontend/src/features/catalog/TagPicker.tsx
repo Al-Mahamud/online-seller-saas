@@ -27,7 +27,7 @@ export function TagPicker({ selected, onChange }: { selected: string[]; onChange
   });
   return (
     <fieldset className="flex flex-col gap-2">
-      <legend className="mb-1 text-[15px] font-semibold">{t("products.tags")}</legend>
+      <legend className="mb-1 text-body font-semibold">{t("products.tags")}</legend>
       {!!tags?.length && (
         <div className="flex flex-wrap gap-2">
           {tags.map((tag) => {

@@ -24,7 +24,7 @@ export function EditOrderPage() {
         <ChevronLeft aria-hidden="true" className="size-5" />
         {order ? format.orderNumber(order.numberLabel) : t("nav.orders")}
       </Link>
-      <h1 className="text-[28px] leading-tight font-bold md:text-[32px]">{t("orders.edit")}</h1>
+      <h1 className="text-display leading-tight font-semibold md:text-display-lg">{t("orders.edit")}</h1>
     </>
   );
   return order ? <OrderForm key={order.id} order={order} heading={heading} /> : heading;

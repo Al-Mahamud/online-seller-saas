@@ -48,7 +48,7 @@ export function FirstPasswordPage() {
     <SimpleFrame>
       <AuthHeading title={t("firstLogin.title", { name: me.name })}>{t("firstLogin.subtitle")}</AuthHeading>
       {business && (
-        <p role="status" className="rounded-[12px] bg-accent px-3.5 py-3 text-[15px] text-accent-foreground">
+        <p role="status" className="rounded-[12px] bg-accent px-3.5 py-3 text-body text-accent-foreground">
           {t("firstLogin.added", { business: business.name, role: t(`business.role.${business.role}`) })}
         </p>
       )}

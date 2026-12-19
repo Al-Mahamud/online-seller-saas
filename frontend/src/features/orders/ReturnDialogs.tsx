@@ -55,7 +55,7 @@ function CountStepper({
   const stepClass = "size-11 flex-none rounded-[10px] border-[1.5px] aria-disabled:opacity-50";
   return (
     <fieldset className="min-w-0 flex-none">
-      <legend className="mb-0.75 text-[13px] font-semibold text-muted-foreground">{label}</legend>
+      <legend className="mb-0.75 text-meta font-semibold text-muted-foreground">{label}</legend>
       <div className="flex gap-1">
         <Button
           type="button"
@@ -99,7 +99,7 @@ function DispositionChoice({ value, onChange }: { value: Disposition; onChange: 
         <Label
           key={option}
           className={cn(
-            "relative flex min-h-11 cursor-pointer items-center rounded-[10px] border-[1.5px] px-3 text-[15px] font-semibold has-focus-visible:ring-3 has-focus-visible:ring-ring/50",
+            "relative flex min-h-11 cursor-pointer items-center rounded-[10px] border-[1.5px] px-3 text-body font-semibold has-focus-visible:ring-3 has-focus-visible:ring-ring/50",
             value === option ? "border-primary bg-accent" : "border-input bg-card",
           )}
         >
@@ -172,7 +172,7 @@ function ItemsBack({
 
 function MoneyRow({ label, amount, strong }: { label: string; amount: string; strong?: boolean }) {
   return (
-    <p className={cn("flex justify-between gap-3", strong ? "font-bold" : "text-[15px]")}>
+    <p className={cn("flex justify-between gap-3", strong ? "font-bold" : "text-body")}>
       <span>{label}</span>
       <span className="flex-none">{amount}</span>
     </p>
@@ -184,7 +184,7 @@ function MoneyBox({ children }: { children: React.ReactNode }) {
   const id = useId();
   return (
     <section aria-labelledby={id} className="flex flex-col gap-2.5 rounded-xl bg-muted px-3.5 pt-3 pb-3.5">
-      <h2 id={id} className="text-[15px] font-semibold">
+      <h2 id={id} className="text-body font-semibold">
         {t("orders.moneyTitle")}
       </h2>
       {children}
@@ -192,7 +192,7 @@ function MoneyBox({ children }: { children: React.ReactNode }) {
   );
 }
 
-const moneyInput = "h-13 rounded-[10px] border-[1.5px] bg-card text-xl font-bold md:h-13 md:text-xl";
+const moneyInput = "h-13 rounded-[10px] border-[1.5px] bg-card text-heading font-bold md:h-13 md:text-heading";
 
 export function DeliverDialog({ order, onClose }: { order: Order; onClose: () => void }) {
   const { t } = useTranslation();
@@ -273,7 +273,7 @@ export function DeliverDialog({ order, onClose }: { order: Order; onClose: () =>
       onClose={onClose}
     >
       <fieldset className="min-w-0">
-        <legend className="mb-2 text-[15px] font-semibold">{t("orders.tookAll")}</legend>
+        <legend className="mb-2 text-body font-semibold">{t("orders.tookAll")}</legend>
         <div className="grid gap-2.5 md:grid-cols-2">
           {choices.map((choice) => (
             <Label
@@ -442,7 +442,7 @@ export function ReturnDialog({
       onClose={onClose}
     >
       <section>
-        <h2 className="mb-1 text-[15px] font-semibold">{t(failed ? "orders.whichFate" : "orders.whichBack")}</h2>
+        <h2 className="mb-1 text-body font-semibold">{t(failed ? "orders.whichFate" : "orders.whichBack")}</h2>
         <ItemsBack
           items={order.items}
           most={most}

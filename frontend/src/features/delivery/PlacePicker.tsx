@@ -48,7 +48,7 @@ function PickField({
   const id = useId();
   return (
     <div className="flex flex-col gap-1.5">
-      <span id={id} className="text-[15px] leading-normal font-semibold">
+      <span id={id} className="text-body leading-normal font-semibold">
         {label}
       </span>
       <div className="flex gap-2">

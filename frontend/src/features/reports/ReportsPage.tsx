@@ -83,7 +83,7 @@ export function ReportsPage() {
         <div aria-hidden="true" className="absolute inset-y-0 left-2.5 w-0.5 bg-marigold md:hidden" />
         <div className="max-md:[&_a]:text-marigold-text">
           <BackToMore />
-          <h1 className="text-[28px] leading-tight font-bold md:text-[32px]">{t("reports.title")}</h1>
+          <h1 className="text-display leading-tight font-semibold md:text-display-lg">{t("reports.title")}</h1>
         </div>
         <section
           aria-label={t("reports.period")}
@@ -100,7 +100,7 @@ export function ReportsPage() {
                     type="button"
                     aria-pressed={active}
                     className={cn(
-                      "h-11.5 cursor-pointer rounded-[10px] border-[1.5px] px-1 text-[15px] font-bold whitespace-nowrap focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-marigold-text",
+                      "h-11.5 cursor-pointer rounded-[10px] border-[1.5px] px-1 text-body font-bold whitespace-nowrap focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-marigold-text",
                       active
                         ? "border-marigold-text bg-marigold-text text-ledger"
                         : "border-ledger-text text-white hover:bg-white/10",
@@ -112,7 +112,7 @@ export function ReportsPage() {
                 );
               })}
             </div>
-            <div className="grid min-w-0 flex-[1_1_100%] grid-cols-2 gap-2.5 md:flex-[1_1_340px] [&_input]:h-11.5 [&_input]:rounded-[10px] [&_input]:border-0 [&_input]:bg-card [&_input]:px-2 [&_input]:text-[15px] [&_input]:text-foreground [&_label]:text-sm [&_label]:text-ledger-text">
+            <div className="grid min-w-0 flex-[1_1_100%] grid-cols-2 gap-2.5 md:flex-[1_1_340px] [&_input]:h-11.5 [&_input]:rounded-[10px] [&_input]:border-0 [&_input]:bg-card [&_input]:px-2 [&_input]:text-body [&_input]:text-foreground [&_label]:text-sm [&_label]:text-ledger-text">
               <Field
                 label={t("orders.from")}
                 type="date"
@@ -137,27 +137,27 @@ export function ReportsPage() {
               )}
             >
               <div className="max-md:col-span-2">
-                <dt className="text-[15px] font-semibold text-ledger-text">{t("reports.revenue")}</dt>
-                <dd className="text-4xl leading-tight font-bold text-marigold-text md:text-[38px]">
+                <dt className="text-body font-semibold text-ledger-text">{t("reports.revenue")}</dt>
+                <dd className="text-display-lg leading-tight font-bold text-marigold-text md:text-figure">
                   {format.taka(days.data.value)}
                 </dd>
-                <dd className="text-[15px] text-ledger-text">{compared}</dd>
+                <dd className="text-body text-ledger-text">{compared}</dd>
               </div>
               {canSeeProfit && net !== undefined && (
                 <div>
-                  <dt className="text-[15px] font-semibold text-ledger-text">
+                  <dt className="text-body font-semibold text-ledger-text">
                     {t(net < 0 ? "reports.netLoss" : "reports.netProfit")}
                   </dt>
-                  <dd className="text-2xl font-bold">{signed(net, format.taka)}</dd>
+                  <dd className="text-title font-bold">{signed(net, format.taka)}</dd>
                 </div>
               )}
               <div>
-                <dt className="text-[15px] font-semibold text-ledger-text">{t("reports.column.orders")}</dt>
-                <dd className="text-2xl font-bold">{t("reports.count", { count: format.number(orders) })}</dd>
+                <dt className="text-body font-semibold text-ledger-text">{t("reports.column.orders")}</dt>
+                <dd className="text-title font-bold">{t("reports.count", { count: format.number(orders) })}</dd>
               </div>
               <div>
-                <dt className="text-[15px] font-semibold text-ledger-text">{t("reports.itemsSold")}</dt>
-                <dd className="text-2xl font-bold">
+                <dt className="text-body font-semibold text-ledger-text">{t("reports.itemsSold")}</dt>
+                <dd className="text-title font-bold">
                   {t("reports.count", { count: format.number(days.data.quantity) })}
                 </dd>
               </div>
@@ -224,7 +224,7 @@ function SalesShare({
     <section aria-labelledby="sales-share" className={cn(CARD, "px-3.5 pt-3 pb-2 md:px-5 md:pt-3.5")}>
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <div className="min-w-0">
-          <h2 id="sales-share" className="text-[21px] font-bold">
+          <h2 id="sales-share" className="text-title font-semibold">
             {t("reports.shareTitle")}
           </h2>
           <p aria-live="polite" className="min-h-5.5 text-sm text-muted-foreground">
@@ -290,8 +290,8 @@ function SalesShare({
                     className="size-3.5 flex-none rounded-[4px]"
                     style={{ background: slice.color }}
                   />
-                  <span className="min-w-0 flex-1 text-[15px] font-semibold break-words">{slice.name}</span>
-                  <span className="flex-none text-[15px] font-bold">{percent(slice)}</span>
+                  <span className="min-w-0 flex-1 text-body font-semibold break-words">{slice.name}</span>
+                  <span className="flex-none text-body font-bold">{percent(slice)}</span>
                   <span className="w-20 flex-none text-right text-sm whitespace-nowrap text-muted-foreground">
                     {format.taka(slice.value)}
                   </span>
@@ -333,7 +333,7 @@ function Sales({ from, to, by, onBy }: { from: string; to: string; by: GroupBy; 
       delivery: format.taka(charged),
     });
   const heading = (
-    <h2 id="sales-title" className="text-[21px] font-bold">
+    <h2 id="sales-title" className="text-title font-semibold">
       {t("reports.sales")}
     </h2>
   );
@@ -349,13 +349,13 @@ function Sales({ from, to, by, onBy }: { from: string; to: string; by: GroupBy; 
       {error && (
         <p
           role="alert"
-          className="mx-3.5 mb-4 rounded-[10px] bg-danger-soft px-3.5 py-2.75 text-[15px] font-semibold text-danger-ink md:mx-5"
+          className="mx-3.5 mb-4 rounded-[10px] bg-danger-soft px-3.5 py-2.75 text-body font-semibold text-danger-ink md:mx-5"
         >
           {reportError(error, (limit) => t("planLimit.reportDays", { limit: format.number(limit) }))}
         </p>
       )}
       {data && rows.length === 0 && (
-        <p className="border-t px-4 pt-7 pb-9 text-center text-[17px] font-bold">{t("reports.none")}</p>
+        <p className="border-t px-4 pt-7 pb-9 text-center text-lead font-bold">{t("reports.none")}</p>
       )}
       {data && rows.length > 0 && (
         <>
@@ -371,7 +371,7 @@ function Sales({ from, to, by, onBy }: { from: string; to: string; by: GroupBy; 
               </Choice>
             ))}
           </div>
-          <table className="w-full border-collapse text-[15px]">
+          <table className="w-full border-collapse text-body">
             <thead>
               <tr className="bg-muted text-left text-sm text-muted-foreground">
                 <th scope="col" className="py-2 pr-2.5 pl-3.5 font-semibold md:pl-5">
@@ -511,7 +511,7 @@ function Profit({ from, to }: { from: string; to: string }) {
   const loss = profit.netProfit < 0;
   return (
     <section aria-labelledby="profit-title" className={cn(CARD, "px-4.5 pt-3.5 pb-4")}>
-      <h2 id="profit-title" className="text-[21px] font-bold">
+      <h2 id="profit-title" className="text-title font-semibold">
         {t("reports.profit")}
       </h2>
       {split.length > 0 && (
@@ -527,7 +527,7 @@ function Profit({ from, to }: { from: string; to: string }) {
           />
         </div>
       )}
-      <dl className="flex flex-col gap-1.5 text-[15px] max-lg:mt-2 lg:mt-1">
+      <dl className="flex flex-col gap-1.5 text-body max-lg:mt-2 lg:mt-1">
         <ProfitLine label={t("reports.revenue")} value={format.taka(profit.revenue)} />
         <ProfitLine label={t("reports.costOfGoods")} value={`−${format.taka(profit.costOfGoods)}`} color={COST_COLOR} />
         <ProfitLine
@@ -551,7 +551,7 @@ function Profit({ from, to }: { from: string; to: string }) {
           )}
         >
           <dt>{t(loss ? "reports.netLoss" : "reports.netProfit")}</dt>
-          <dd className="text-[21px]">{signed(profit.netProfit, format.taka)}</dd>
+          <dd className="text-title">{signed(profit.netProfit, format.taka)}</dd>
         </div>
       </dl>
       {profit.itemsWithoutCost > 0 && (
@@ -589,7 +589,7 @@ function Downloads({ from, to }: { from: string; to: string }) {
   }
   return (
     <section aria-labelledby="downloads-title" className={cn(CARD, "overflow-hidden")}>
-      <h2 id="downloads-title" className="px-4.5 py-3.25 text-[21px] font-bold">
+      <h2 id="downloads-title" className="px-4.5 py-3.25 text-title font-semibold">
         {t("reports.downloads")}
       </h2>
       <ul>
@@ -602,7 +602,7 @@ function Downloads({ from, to }: { from: string; to: string }) {
               onClick={() => save.mutate(item.what)}
             >
               <span className="min-w-0">
-                <span className="block text-[15px] font-semibold">{item.label}</span>
+                <span className="block text-body font-semibold">{item.label}</span>
                 {item.hint && <span className="block text-sm text-muted-foreground">{item.hint}</span>}
               </span>
               <DownloadIcon aria-hidden="true" className="size-5 flex-none text-primary" />

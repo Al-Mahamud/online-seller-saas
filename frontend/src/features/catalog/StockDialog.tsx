@@ -130,13 +130,13 @@ export function StockDialog({ product, onClose }: { product: Product; onClose: (
       onClose={onClose}
     >
       <fieldset className="min-w-0">
-        <legend className="mb-2 text-[15px] font-semibold">{t("stock.what")}</legend>
+        <legend className="mb-2 text-body font-semibold">{t("stock.what")}</legend>
         <div className="grid gap-2 md:grid-cols-3 md:gap-2.5">
           {KINDS.map((option) => (
             <Label
               key={option}
               className={cn(
-                "relative flex min-h-13.5 cursor-pointer items-center gap-2.5 rounded-xl border-[1.5px] px-3 py-1.5 text-base leading-snug font-semibold has-focus-visible:ring-3 has-focus-visible:ring-ring/50 md:min-h-15 md:text-[15px]",
+                "relative flex min-h-13.5 cursor-pointer items-center gap-2.5 rounded-xl border-[1.5px] px-3 py-1.5 text-base leading-snug font-semibold has-focus-visible:ring-3 has-focus-visible:ring-ring/50 md:min-h-15 md:text-body",
                 kind === option ? "border-primary bg-accent" : "border-input bg-card",
               )}
             >
@@ -150,7 +150,7 @@ export function StockDialog({ product, onClose }: { product: Product; onClose: (
               <span
                 aria-hidden="true"
                 className={cn(
-                  "flex size-8.5 flex-none items-center justify-center rounded-[9px] text-xl leading-none font-bold",
+                  "flex size-8.5 flex-none items-center justify-center rounded-[9px] text-heading leading-none font-bold",
                   kind === option ? "bg-primary text-primary-foreground" : "bg-muted text-[#2B342F]",
                 )}
               >
@@ -166,7 +166,7 @@ export function StockDialog({ product, onClose }: { product: Product; onClose: (
       <div>
         <div
           aria-hidden="true"
-          className="hidden grid-cols-[minmax(0,1fr)_130px_92px] gap-3 border-b pb-1.5 text-[13px] font-semibold text-muted-foreground md:grid"
+          className="hidden grid-cols-[minmax(0,1fr)_130px_92px] gap-3 border-b pb-1.5 text-meta font-semibold text-muted-foreground md:grid"
         >
           <span>{t("products.variants")}</span>
           <span>{t(`stock.amount.${kind}`)}</span>
@@ -198,7 +198,7 @@ export function StockDialog({ product, onClose }: { product: Product; onClose: (
                 <div className="relative">
                   <span
                     aria-hidden="true"
-                    className="absolute top-1/2 left-3 -translate-y-1/2 text-[17px] font-bold text-muted-foreground"
+                    className="absolute top-1/2 left-3 -translate-y-1/2 text-lead font-bold text-muted-foreground"
                   >
                     {SIGNS[kind]}
                   </span>
@@ -216,10 +216,10 @@ export function StockDialog({ product, onClose }: { product: Product; onClose: (
                   />
                 </div>
                 <p className="text-right">
-                  <span className="block text-[13px] text-muted-foreground md:sr-only">{t("stock.afterColumn")}</span>
+                  <span className="block text-meta text-muted-foreground md:sr-only">{t("stock.afterColumn")}</span>
                   <span
                     className={cn(
-                      "block text-lg leading-tight font-bold",
+                      "block text-lead leading-tight font-bold",
                       line.state === "ok" ? "text-primary" : "text-muted-foreground",
                     )}
                   >
@@ -243,7 +243,7 @@ export function StockDialog({ product, onClose }: { product: Product; onClose: (
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor={`${id}-note`} className="text-[15px] leading-normal font-semibold">
+        <Label htmlFor={`${id}-note`} className="text-body leading-normal font-semibold">
           {t("stock.note")}
         </Label>
         <Input

@@ -46,31 +46,31 @@ export function CodPage() {
         <div aria-hidden="true" className="absolute inset-y-0 left-2.5 w-0.5 bg-marigold md:hidden" />
         <div className="max-md:[&_a]:text-marigold-text">
           <BackToMore />
-          <h1 className="text-[28px] leading-tight font-bold md:text-[32px]">{t("cod.title")}</h1>
+          <h1 className="text-display leading-tight font-semibold md:text-display-lg">{t("cod.title")}</h1>
         </div>
         <section
           aria-label={t("cod.totals")}
           className="md:relative md:overflow-hidden md:rounded-2xl md:bg-ledger md:pt-4.5 md:pr-6 md:pb-5 md:pl-14 md:text-white"
         >
           <div aria-hidden="true" className="absolute inset-y-0 left-7 hidden w-0.5 bg-marigold md:block" />
-          {nothing && <p className="text-[17px] font-bold">{t("cod.none")}</p>}
+          {nothing && <p className="text-lead font-bold">{t("cod.none")}</p>}
           {summary.data && !nothing && (
             <dl className="flex flex-col gap-2.5 md:grid md:grid-cols-2 md:gap-6">
               <div>
-                <dt className="text-[15px] font-semibold text-ledger-text">{t("cod.owed")}</dt>
-                <dd className="text-4xl leading-tight font-bold text-marigold-text md:text-[38px]">
+                <dt className="text-body font-semibold text-ledger-text">{t("cod.owed")}</dt>
+                <dd className="text-display-lg leading-tight font-bold text-marigold-text md:text-figure">
                   {format.taka(summary.data.owedAmount)}
                 </dd>
-                <dd className="text-[15px] text-ledger-text">
+                <dd className="text-body text-ledger-text">
                   {t("cod.parcels", { count: format.number(summary.data.owedParcels) })}
                 </dd>
               </div>
               <div className="flex items-baseline justify-between gap-2.5 border-t border-ledger-outline pt-2.5 md:block md:border-t-0 md:border-l md:pt-0 md:pl-6">
-                <dt className="text-[15px] font-semibold text-ledger-text">{t("cod.inTransit")}</dt>
-                <dd className="text-xl font-bold md:text-[38px] md:leading-tight">
+                <dt className="text-body font-semibold text-ledger-text">{t("cod.inTransit")}</dt>
+                <dd className="text-heading font-bold md:text-figure md:leading-tight">
                   {format.taka(summary.data.inTransitAmount)}
                 </dd>
-                <dd className="text-[15px] text-ledger-text max-md:hidden">{t("cod.transitHint")}</dd>
+                <dd className="text-body text-ledger-text max-md:hidden">{t("cod.transitHint")}</dd>
               </div>
             </dl>
           )}
@@ -97,7 +97,7 @@ export function CodPage() {
       <div className="flex flex-col gap-3.5 max-md:relative max-md:-mx-4 max-md:-mt-7.5 max-md:rounded-t-3xl max-md:bg-background max-md:px-3.5 max-md:pt-3.5">
         {summary.isSuccess && filtered && couriers.length === 0 && (
           <div className="flex flex-col items-center gap-2.5 rounded-[14px] border bg-card px-4 py-8 text-center">
-            <p className="text-[17px] font-bold">{t("cod.noMatch")}</p>
+            <p className="text-lead font-bold">{t("cod.noMatch")}</p>
             <Button variant="outline" className="h-11.5 rounded-[10px] border-[1.5px] px-4.5" onClick={resetSearch}>
               {t("cod.showAll")}
             </Button>
@@ -181,7 +181,7 @@ function CourierBoard({ couriers, filtered }: { couriers: CodCourier[]; filtered
                 onClick={() => open(courier)}
                 onKeyDown={(event) => move(event, index)}
               >
-                <span className="block font-bold md:text-[17px]">{courier.name}</span>
+                <span className="block font-bold md:text-lead">{courier.name}</span>
                 <span className="block text-sm font-semibold md:text-muted-foreground">
                   {courier.matchedParcels > 0
                     ? format.taka(courier.matchedAmount)
@@ -344,8 +344,8 @@ function CourierPanel({
     >
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5 px-3.5 py-3 md:px-5 md:py-3.5">
         <div className="min-w-0 flex-[1_1_260px]">
-          <h2 className="text-xl font-bold md:text-[21px]">{courier.name}</h2>
-          <p className="text-[15px] font-bold">
+          <h2 className="text-heading font-semibold md:text-title">{courier.name}</h2>
+          <p className="text-body font-bold">
             {found.parcels === 0
               ? t("cod.noneOwed")
               : t(filtered ? "cod.foundOwes" : "cod.courierOwes", {
@@ -372,7 +372,7 @@ function CourierPanel({
           <div className="flex flex-col gap-0.75 max-md:w-full">
             <Button
               disabled={chosen.parcels === 0}
-              className="h-12.5 rounded-[10px] px-5 text-[17px] font-bold md:h-11.5 md:text-base"
+              className="h-12.5 rounded-[10px] px-5 text-lead font-bold md:h-11.5 md:text-base"
               onClick={() => {
                 setProblem(undefined);
                 setConfirming(true);

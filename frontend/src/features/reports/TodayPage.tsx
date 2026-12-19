@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { can, useBusiness } from "@/api/business";
 import { errorMessages } from "@/api/query";
-import { Field } from "@/components/form/Field";
+import { DateField } from "@/components/form/DateField";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { useCanWrite } from "@/features/billing/status";
@@ -45,7 +45,7 @@ export function TodayPage() {
         <div aria-hidden="true" className="absolute inset-y-0 left-2.5 w-0.5 bg-marigold md:hidden" />
         <div className="flex flex-wrap items-end justify-between gap-3.5">
           <div>
-            <h1 className="text-[30px] leading-tight font-bold md:text-[32px]">
+            <h1 className="text-display leading-tight font-semibold md:text-display-lg">
               {isToday ? t("nav.today") : format.fullDate(day)}
             </h1>
             <p className="max-md:text-ledger-text md:text-muted-foreground">
@@ -60,15 +60,13 @@ export function TodayPage() {
           </div>
           <div className="flex flex-wrap items-end gap-2.5">
             {!isNew && (
-              <div className="w-44 [&_input]:bg-card [&_input]:text-foreground">
-                <Field
-                  label={t("today.pickDay")}
-                  type="date"
-                  max={today}
-                  value={day}
-                  onChange={(event) => choose(event.target.value)}
-                />
-              </div>
+              <DateField
+                className="w-44"
+                label={t("today.pickDay")}
+                max={today}
+                value={day}
+                onChange={(event) => choose(event.target.value)}
+              />
             )}
             {canWrite && (
               <Button asChild className="h-11 rounded-[10px] text-base font-semibold max-md:hidden">
@@ -91,7 +89,7 @@ export function TodayPage() {
         )}
         {isNew && overview && <GetStarted overview={overview} />}
         {!isNew && (
-          <div className="flex flex-wrap items-stretch gap-4.5">
+          <div className="flex flex-wrap items-start gap-4.5">
             {data && overview && <Attention data={data} overview={overview} />}
             <Business data={data} isToday={isToday}>
               <SalesChart today={today} chosen={day} onChoose={choose} />
@@ -148,10 +146,10 @@ function Stage({
           : "min-h-14.5 md:border-ledger-outline",
       )}
     >
-      <span className="text-base font-semibold md:text-[15px]">{label}</span>
+      <span className="text-base font-semibold md:text-body">{label}</span>
       <span
         className={cn(
-          "col-start-2 row-span-2 row-start-1 text-[30px] leading-tight font-bold md:text-[38px]",
+          "col-start-2 row-span-2 row-start-1 text-display leading-tight font-bold md:text-figure",
           count === 0 && "text-ledger-text",
         )}
       >
@@ -175,7 +173,7 @@ function Journey({ data, isToday, isNew }: { data: Today; isToday: boolean; isNe
         className="flex flex-col gap-3.5 md:relative md:overflow-hidden md:rounded-2xl md:bg-ledger md:py-5 md:pr-7 md:pl-15 md:text-white"
       >
         <div aria-hidden="true" className="absolute inset-y-0 left-8 hidden w-0.5 bg-marigold md:block" />
-        <h2 id="journey" className="text-xl font-bold max-md:sr-only">
+        <h2 id="journey" className="text-heading font-semibold max-md:sr-only">
           {t("today.journey")}
         </h2>
         <div className="flex flex-col gap-1.5">
@@ -184,7 +182,7 @@ function Journey({ data, isToday, isNew }: { data: Today; isToday: boolean; isNe
             {OPEN_STATUSES.map((status) => (
               <div key={status} className="border-t-2 border-ledger-outline pt-1.5">
                 <p className="text-sm font-semibold">{t(`orderStatus.${status}`)}</p>
-                <p className="text-[26px] leading-tight font-bold text-ledger-text">{format.number(0)}</p>
+                <p className="text-display leading-tight font-bold text-ledger-text">{format.number(0)}</p>
               </div>
             ))}
           </div>
@@ -198,7 +196,7 @@ function Journey({ data, isToday, isNew }: { data: Today; isToday: boolean; isNe
       className="flex flex-col gap-3.5 md:relative md:overflow-hidden md:rounded-2xl md:bg-ledger md:py-5 md:pr-7 md:pl-15 md:text-white"
     >
       <div aria-hidden="true" className="absolute inset-y-0 left-8 hidden w-0.5 bg-marigold md:block" />
-      <h2 id="journey" className="text-xl font-bold max-md:sr-only">
+      <h2 id="journey" className="text-heading font-semibold max-md:sr-only">
         {t("today.journey")}
       </h2>
       <div className="flex flex-wrap gap-x-7 gap-y-3.5">
@@ -293,8 +291,8 @@ function Attention({ data, overview }: { data: Today; overview: Overview }) {
   const { lateParcels, stuckCod } = overview;
   const clear = lateParcels === 0 && stuckCod.length === 0 && data.lowStock === 0;
   return (
-    <section aria-labelledby="attention" className={cn(CARD, "flex-[5_1_320px] gap-1.5 px-3 md:px-3")}>
-      <h2 id="attention" className="mx-2 text-[19px] font-bold">
+    <section aria-labelledby="attention" className={cn(CARD, "flex-[1_1_280px] gap-1.5 px-3 md:px-3")}>
+      <h2 id="attention" className="mx-2 text-heading font-semibold">
         {t("today.attention")}
       </h2>
       {clear ? (
@@ -346,7 +344,7 @@ function Figure({ label, value, note }: { label: string; value: string; note?: s
   return (
     <>
       <span className="block text-sm text-muted-foreground">{label}</span>
-      <span className="block text-[25px] leading-snug font-bold md:text-[28px]">{value}</span>
+      <span className="block text-display leading-snug font-bold">{value}</span>
       {note && <span className="block text-sm text-muted-foreground">{note}</span>}
     </>
   );
@@ -367,8 +365,8 @@ function Business({
   const format = useFormat();
   const profit = data?.profit;
   return (
-    <section aria-labelledby="business" className={cn(CARD, "flex-[7_1_420px]")}>
-      <h2 id="business" className="text-[19px] font-bold">
+    <section aria-labelledby="business" className={cn(CARD, "flex-[2_1_560px]")}>
+      <h2 id="business" className="text-heading font-semibold">
         {t("today.business")}
       </h2>
       {data && (
@@ -437,7 +435,7 @@ function Deliveries({ overview }: { overview: Overview }) {
   return (
     <section aria-labelledby="delivery" className={cn(CARD, "flex-[7_1_420px]")}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
-        <h2 id="delivery" className="text-[19px] font-bold">
+        <h2 id="delivery" className="text-heading font-semibold">
           {t("today.delivery")}
         </h2>
         <p className="text-sm text-muted-foreground">
@@ -452,12 +450,12 @@ function Deliveries({ overview }: { overview: Overview }) {
       {parcels > 0 && (
         <div className="flex flex-col gap-2">
           <div className="flex flex-wrap justify-between gap-x-4 gap-y-0.5">
-            <p className="text-[15px]">
-              <span className="text-2xl font-bold text-primary">{format.percent((delivered / parcels) * 100)}</span>{" "}
+            <p className="text-body">
+              <span className="text-title font-bold text-primary">{format.percent((delivered / parcels) * 100)}</span>{" "}
               {t("today.deliveredShare")}
             </p>
-            <p className="text-[15px]">
-              <span className="text-2xl font-bold text-warning-foreground">
+            <p className="text-body">
+              <span className="text-title font-bold text-warning-foreground">
                 {format.percent((returned / parcels) * 100)}
               </span>{" "}
               {t("today.returnedShare")}
@@ -471,9 +469,9 @@ function Deliveries({ overview }: { overview: Overview }) {
       )}
       {couriers.length > 0 && (
         <div className="overflow-x-auto">
-          <table className="w-full border-collapse text-right text-[15px]">
+          <table className="w-full border-collapse text-right text-body">
             <thead>
-              <tr className="text-[13px] text-muted-foreground">
+              <tr className="text-meta text-muted-foreground">
                 <th scope="col" className="py-1.5 text-left font-semibold">
                   {t("today.courier")}
                 </th>
@@ -505,7 +503,7 @@ function Deliveries({ overview }: { overview: Overview }) {
                     <td
                       className={cn(
                         "py-2.25 pl-1 md:pl-2",
-                        highest > 0 && rates[index] === highest && "font-bold text-warning-foreground",
+                        highest > 0 && rates[index] === highest && "font-semibold text-warning-foreground",
                       )}
                     >
                       {rate === undefined ? "–" : format.percent(rate)}
@@ -519,7 +517,7 @@ function Deliveries({ overview }: { overview: Overview }) {
       )}
       {reasons.length > 0 && (
         <div className="flex flex-col gap-1 border-t pt-3 text-sm">
-          <h3 className="text-[15px] font-semibold">{t("today.whyBack")}</h3>
+          <h3 className="text-body font-semibold">{t("today.whyBack")}</h3>
           {reasons.map((kind) => (
             <p key={kind} className="flex justify-between gap-3">
               <span className="text-[#2B342F]">{t(`orders.returnKind.${kind}`)}</span>
@@ -540,28 +538,28 @@ function Products({ data, isToday }: { data: Today; isToday: boolean }) {
   const items = lowStock?.items;
   return (
     <section aria-labelledby="products" className={cn(CARD, "flex-[5_1_320px]")}>
-      <h2 id="products" className="text-[19px] font-bold">
+      <h2 id="products" className="text-heading font-semibold">
         {t("nav.products")}
       </h2>
       <div className="flex flex-col">
-        <h3 className="pb-1.5 text-[15px] font-semibold">{isToday ? t("today.bestToday") : t("today.topProducts")}</h3>
+        <h3 className="pb-1.5 text-body font-semibold">{isToday ? t("today.bestToday") : t("today.topProducts")}</h3>
         {data.topProducts.length === 0 && <p className="text-muted-foreground">{t("today.noSales")}</p>}
         <ul className="flex flex-col">
           {data.topProducts.slice(0, SHOWN).map((product) => (
             <li key={product.productName} className="flex items-center justify-between gap-3 border-t py-2">
               <span className="min-w-0">
-                <span className="block truncate text-[15px] font-semibold">{product.productName}</span>
+                <span className="block truncate text-body font-semibold">{product.productName}</span>
                 <span className="block text-sm text-muted-foreground">
                   {t("today.sold", { count: format.number(product.quantity) })}
                 </span>
               </span>
-              <span className="flex-none text-[15px] font-semibold">{format.taka(product.value)}</span>
+              <span className="flex-none text-body font-semibold">{format.taka(product.value)}</span>
             </li>
           ))}
         </ul>
       </div>
       <div className="flex flex-col">
-        <h3 className="pb-1.5 text-[15px] font-semibold">{t("today.runningLow")}</h3>
+        <h3 className="pb-1.5 text-body font-semibold">{t("today.runningLow")}</h3>
         {isSuccess && items?.length === 0 && <p className="text-muted-foreground">{t("products.lowStockNone")}</p>}
         <ul className="flex flex-col">
           {items?.map((item) => (
@@ -572,10 +570,10 @@ function Products({ data, isToday }: { data: Today; isToday: boolean }) {
                 className="flex items-center justify-between gap-3 py-2 text-foreground no-underline hover:text-foreground"
               >
                 <span className="min-w-0">
-                  <span className="block truncate text-[15px] font-semibold">{item.productName}</span>
+                  <span className="block truncate text-body font-semibold">{item.productName}</span>
                   <span className="block text-sm text-muted-foreground">{item.label || item.sku}</span>
                 </span>
-                <span className="flex-none text-[15px] font-bold text-warning-foreground">
+                <span className="flex-none text-body font-semibold text-warning-foreground">
                   {t("products.available", { count: format.number(item.available) })}
                 </span>
               </Link>
@@ -610,7 +608,7 @@ function Step({
       <span
         aria-hidden="true"
         className={cn(
-          "flex size-8.5 flex-none items-center justify-center rounded-full font-bold",
+          "flex size-8.5 flex-none items-center justify-center rounded-full font-semibold",
           done && "bg-accent text-primary",
           current && "bg-primary text-primary-foreground",
           !done && !current && "border-[1.5px] border-input text-muted-foreground",
@@ -652,10 +650,10 @@ function GetStarted({ overview }: { overview: Overview }) {
   }
   return (
     <section aria-labelledby="start" className={cn(CARD, "gap-1")}>
-      <h2 id="start" className="text-xl font-bold">
+      <h2 id="start" className="text-heading font-semibold">
         {t("today.start")}
       </h2>
-      <p className="mb-2 text-[15px] text-muted-foreground">{t("today.startNote")}</p>
+      <p className="mb-2 text-body text-muted-foreground">{t("today.startNote")}</p>
       <ol className="flex flex-col">
         <Step mark={format.number(1)} done title={t("today.stepBusiness")} note={t("today.stepDone")} />
         <Step

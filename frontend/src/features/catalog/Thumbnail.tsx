@@ -10,7 +10,7 @@ export function Thumbnail({ src, className }: { src: string | null; className: s
     <span
       aria-hidden="true"
       className={cn(
-        "flex flex-none items-center justify-center rounded-lg bg-muted text-xs text-muted-foreground",
+        "flex flex-none items-center justify-center rounded-lg bg-muted text-meta text-muted-foreground",
         className,
       )}
     >

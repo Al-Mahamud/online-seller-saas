@@ -60,7 +60,7 @@ export default function PlacesDialog({
         <header className="relative flex flex-none items-start justify-between gap-2.5 bg-ledger py-3.5 pr-3.5 pl-10 text-white">
           <div aria-hidden="true" className="absolute inset-y-0 left-5 w-0.5 bg-marigold" />
           <div className="min-w-0">
-            <DialogTitle className="text-[22px] font-bold">{t("delivery.page.pickTitle")}</DialogTitle>
+            <DialogTitle className="text-title font-semibold">{t("delivery.page.pickTitle")}</DialogTitle>
             <DialogDescription className="text-sm text-ledger-text">
               {t("delivery.page.pickHint", { zone })}
             </DialogDescription>
@@ -87,7 +87,7 @@ export default function PlacesDialog({
                 type="button"
                 aria-pressed={kind === option}
                 className={cn(
-                  "h-10 cursor-pointer rounded-[9px] text-[15px] font-bold",
+                  "h-10 cursor-pointer rounded-[9px] text-body font-bold",
                   kind === option && "bg-card shadow-[0_2px_6px_rgba(7,26,20,0.12)]",
                 )}
                 onClick={() => {
@@ -106,7 +106,7 @@ export default function PlacesDialog({
               </label>
               <select
                 id={`${id}-district`}
-                className="h-11 rounded-[10px] border-[1.5px] border-input bg-card px-2 text-[15px]"
+                className="h-11 rounded-[10px] border-[1.5px] border-input bg-card px-2 text-body"
                 value={districtId ?? ""}
                 onChange={(event) => setDistrictId(event.target.value ? Number(event.target.value) : undefined)}
               >
@@ -143,7 +143,7 @@ export default function PlacesDialog({
           {shown.map((group) => (
             <fieldset key={group.name ?? "all"}>
               {group.name && (
-                <legend className="px-2 pt-2.5 pb-1 text-[13px] font-bold text-muted-foreground">{group.name}</legend>
+                <legend className="px-2 pt-2.5 pb-1 text-meta font-semibold text-muted-foreground">{group.name}</legend>
               )}
               {group.places.map((place) => {
                 const owner = owners.get(placeKey(kind, place.id));
@@ -154,7 +154,7 @@ export default function PlacesDialog({
                     key={place.id}
                     className={cn(
                       "flex min-h-12 cursor-pointer items-center gap-2.5 rounded-[10px] px-2 py-1 has-focus-visible:ring-3 has-focus-visible:ring-ring/50",
-                      isPicked(place) ? "bg-[#F3F9F6]" : "hover:bg-muted",
+                      isPicked(place) ? "bg-mint-hover" : "hover:bg-muted",
                       here && "cursor-default hover:bg-transparent",
                     )}
                   >
@@ -166,14 +166,12 @@ export default function PlacesDialog({
                       onChange={() => toggle(place)}
                     />
                     <span className="min-w-0 flex-1">
-                      <span className={cn("block text-[15px] font-bold", here && "text-muted-foreground")}>
+                      <span className={cn("block text-body font-bold", here && "text-muted-foreground")}>
                         {placeName(place)}
                       </span>
-                      {here && (
-                        <span className="block text-[13px] text-muted-foreground">{t("delivery.page.here")}</span>
-                      )}
+                      {here && <span className="block text-meta text-muted-foreground">{t("delivery.page.here")}</span>}
                       {owner && (
-                        <span className="block text-[13px] text-warning-foreground">
+                        <span className="block text-meta text-warning-foreground">
                           {t("delivery.page.elsewhere", { zone: owner })}
                         </span>
                       )}
@@ -185,7 +183,7 @@ export default function PlacesDialog({
           ))}
         </div>
         <footer className="flex flex-none flex-wrap items-center justify-between gap-2.5 border-t bg-background px-4 pt-3 pb-3.5">
-          <p role="status" className="text-[15px] font-semibold text-[#3E4842]">
+          <p role="status" className="text-body font-semibold text-[#3E4842]">
             {picked.length
               ? t("delivery.page.picked", { count: format.number(picked.length) })
               : t("delivery.page.nonePicked")}
@@ -193,7 +191,7 @@ export default function PlacesDialog({
           <div className="flex gap-2">
             <button
               type="button"
-              className="h-11 cursor-pointer rounded-xl border-[1.5px] border-input bg-card px-4 text-[15px] font-bold hover:bg-muted"
+              className="h-11 cursor-pointer rounded-xl border-[1.5px] border-input bg-card px-4 text-body font-bold hover:bg-muted"
               onClick={onClose}
             >
               {t("delivery.page.cancel")}
@@ -201,7 +199,7 @@ export default function PlacesDialog({
             <button
               type="button"
               disabled={picked.length === 0}
-              className="h-11 cursor-pointer rounded-xl bg-primary px-4.5 text-[15px] font-bold text-primary-foreground hover:bg-[#0a5c44] disabled:cursor-default disabled:bg-[#9AA19C]"
+              className="h-11 cursor-pointer rounded-xl bg-primary px-4.5 text-body font-bold text-primary-foreground hover:bg-primary-hover disabled:cursor-default disabled:bg-[#9AA19C]"
               onClick={() => onAdd(picked)}
             >
               {picked.length

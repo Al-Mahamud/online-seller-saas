@@ -61,7 +61,7 @@ export function ProductImages({ product, canEdit }: { product: Product; canEdit:
       className="flex min-w-0 flex-[4_1_300px] flex-col gap-3 rounded-[14px] border bg-card p-4 md:px-5 md:py-4.5"
     >
       <div className="flex items-baseline justify-between gap-3">
-        <h2 id="photos" className="text-[19px] font-bold">
+        <h2 id="photos" className="text-heading font-semibold">
           {t("products.images.title")}
         </h2>
         <p className="text-sm text-muted-foreground">
@@ -130,7 +130,7 @@ export function ProductImages({ product, canEdit }: { product: Product; canEdit:
               <span className="sr-only">{t("products.images.show", { number: format.number(index + 1) })}</span>
               <img src={image.small} alt="" loading="lazy" className="aspect-square w-full object-cover" />
               {index === 0 && (
-                <span className="absolute inset-x-0 bottom-0 bg-foreground/75 text-center text-xs text-background">
+                <span className="absolute inset-x-0 bottom-0 bg-foreground/75 text-center text-meta text-background">
                   {t("products.images.main")}
                 </span>
               )}
@@ -193,7 +193,7 @@ function ImageDialog({ product, image, onClose }: { product: Product; image: Ima
         </DialogHeader>
         <img src={image.small} alt="" className="mx-auto size-40 rounded-lg object-cover" />
         <div className="flex flex-col gap-1.5">
-          <Label htmlFor="image-shown-for" className="text-[15px] leading-normal font-semibold">
+          <Label htmlFor="image-shown-for" className="text-body leading-normal font-semibold">
             {t("products.images.showFor")}
           </Label>
           <select

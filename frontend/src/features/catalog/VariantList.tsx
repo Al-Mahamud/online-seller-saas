@@ -49,7 +49,7 @@ export function VariantList({ product, canEdit }: { product: Product; canEdit: b
     <button
       type="button"
       onClick={() => setAdding(true)}
-      className="flex min-h-11 w-full cursor-pointer items-center justify-center gap-1.5 rounded-[10px] border-[1.5px] border-dashed border-primary bg-card px-3.5 text-[15px] font-semibold text-primary hover:bg-accent min-[1120px]:w-auto"
+      className="flex min-h-11 w-full cursor-pointer items-center justify-center gap-1.5 rounded-[10px] border-[1.5px] border-dashed border-primary bg-card px-3.5 text-body font-semibold text-primary hover:bg-accent min-[1120px]:w-auto"
     >
       <Plus aria-hidden="true" className="size-4.5" strokeWidth={2.5} />
       {t("products.variantRows.addShort")}
@@ -59,7 +59,7 @@ export function VariantList({ product, canEdit }: { product: Product; canEdit: b
   return (
     <section aria-labelledby="variants" className="overflow-hidden rounded-[14px] border bg-card">
       <div className="flex items-center justify-between gap-5 border-b px-4 py-3 min-[1120px]:px-5 min-[1120px]:py-3.5">
-        <h2 id="variants" className="min-h-11 content-center text-[19px] font-bold">
+        <h2 id="variants" className="min-h-11 content-center text-heading font-semibold">
           {t("products.variants")}
         </h2>
         {canAdd && <div className="max-[1119px]:hidden">{addButton}</div>}
@@ -67,7 +67,7 @@ export function VariantList({ product, canEdit }: { product: Product; canEdit: b
       <div
         aria-hidden="true"
         className={cn(
-          "hidden items-end gap-2.5 border-b py-2 pr-5 text-[13px] font-semibold text-muted-foreground min-[1120px]:grid",
+          "hidden items-end gap-2.5 border-b py-2 pr-5 text-meta font-semibold text-muted-foreground min-[1120px]:grid",
           columns,
         )}
       >
@@ -112,10 +112,8 @@ export function VariantList({ product, canEdit }: { product: Product; canEdit: b
 function Count({ label, value, className }: { label: string; value: string; className?: string }) {
   return (
     <p className="min-[1120px]:text-right">
-      <span className="block text-[13px] text-muted-foreground min-[1120px]:sr-only">{label}</span>
-      <span
-        className={cn("block text-[17px] font-semibold min-[1120px]:text-base min-[1120px]:font-normal", className)}
-      >
+      <span className="block text-meta text-muted-foreground min-[1120px]:sr-only">{label}</span>
+      <span className={cn("block text-lead font-semibold min-[1120px]:text-base min-[1120px]:font-normal", className)}>
         {value}
       </span>
     </p>
@@ -151,32 +149,32 @@ function VariantRow({
     >
       <span
         aria-hidden="true"
-        className="hidden text-center text-[15px] font-bold text-warning-foreground min-[1120px]:block"
+        className="hidden text-center text-body font-bold text-warning-foreground min-[1120px]:block"
       >
         {format.number(number)}
       </span>
       <div className="col-span-4 row-span-2 min-w-0 min-[1120px]:col-span-1 min-[1120px]:row-span-1 min-[1120px]:pl-2">
         <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-          <span className="text-[17px] font-bold min-[1120px]:text-base min-[1120px]:font-semibold">{name}</span>
+          <span className="text-lead font-bold min-[1120px]:text-base min-[1120px]:font-semibold">{name}</span>
           {variant.lowStock && (
-            <span className="rounded-full bg-warning px-2 text-[13px] font-semibold text-warning-foreground">
+            <span className="rounded-full bg-warning px-2 text-meta font-semibold text-warning-foreground">
               {t("products.lowStock")}
             </span>
           )}
           {archived && (
-            <span className="rounded-full bg-background px-2 text-[13px] font-semibold text-[#2B342F]">
+            <span className="rounded-full bg-background px-2 text-meta font-semibold text-[#2B342F]">
               {t("products.status.ARCHIVED")}
             </span>
           )}
         </p>
-        <p className="text-[13px] break-all text-muted-foreground">{variant.sku}</p>
+        <p className="text-meta break-all text-muted-foreground">{variant.sku}</p>
       </div>
-      <p className="col-span-2 text-right text-[17px] font-bold min-[1120px]:col-span-1 min-[1120px]:text-base">
+      <p className="col-span-2 text-right text-lead font-bold min-[1120px]:col-span-1 min-[1120px]:text-base">
         <span className="sr-only">{t("products.detail.sellColumn")} </span>
         {format.taka(variant.price)}
       </p>
       {canEdit && (
-        <p className="col-span-2 text-right text-[13px] text-muted-foreground min-[1120px]:col-span-1 min-[1120px]:text-base">
+        <p className="col-span-2 text-right text-meta text-muted-foreground min-[1120px]:col-span-1 min-[1120px]:text-base">
           <span className="min-[1120px]:sr-only">{t("products.detail.costColumn")} </span>
           {variant.costPrice === undefined ? "–" : format.taka(variant.costPrice)}
         </p>
