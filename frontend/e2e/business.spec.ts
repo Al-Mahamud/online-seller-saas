@@ -128,27 +128,24 @@ test("changes the order and stock settings", async ({ page }) => {
 
 test("the owner picks the search panel's colours for every list", async ({ page }) => {
   await signUpWithBusiness(page.request);
+  // Soft mint until the owner picks another look: its search button is ledger green.
   await page.goto("/orders");
   const button = page.getByRole("search", { name: "অর্ডার খুঁজুন" }).getByRole("button", { name: "খুঁজুন" });
-  await expect(button).toHaveCSS("background-color", "rgb(240, 185, 79)");
+  await expect(button).toHaveCSS("background-color", "rgb(7, 57, 43)");
 
   await page.goto("/settings/business");
   const colours = page.getByRole("group", { name: "খোঁজার প্যানেলের রং" });
-  await expect(colours.getByRole("radio", { name: /লেজার সবুজ/ })).toBeChecked();
+  await expect(colours.getByRole("radio", { name: /পুদিনা সবুজ/ })).toBeChecked();
   await expectAccessible(page);
-  await colours.getByRole("radio", { name: /পুদিনা সবুজ/ }).check();
+  await colours.getByRole("radio", { name: /লেজার সবুজ/ }).check();
   await page.getByRole("button", { name: "সংরক্ষণ করুন" }).click();
   await expect(page.getByText("সংরক্ষণ হয়েছে।")).toBeVisible();
 
+  // The ledger look's button is marigold, on every list, and stays so after a reload.
+  const customers = () => page.getByRole("search", { name: "গ্রাহক খুঁজুন" }).getByRole("button", { name: "খুঁজুন" });
   await page.goto("/customers");
-  await expect(page.getByRole("search", { name: "গ্রাহক খুঁজুন" }).getByRole("button", { name: "খুঁজুন" })).toHaveCSS(
-    "background-color",
-    "rgb(7, 57, 43)",
-  );
+  await expect(customers()).toHaveCSS("background-color", "rgb(240, 185, 79)");
   await expectAccessible(page);
   await page.reload();
-  await expect(page.getByRole("search", { name: "গ্রাহক খুঁজুন" }).getByRole("button", { name: "খুঁজুন" })).toHaveCSS(
-    "background-color",
-    "rgb(7, 57, 43)",
-  );
+  await expect(customers()).toHaveCSS("background-color", "rgb(240, 185, 79)");
 });
