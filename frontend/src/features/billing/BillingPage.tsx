@@ -56,7 +56,7 @@ export function BillingPage() {
         <div aria-hidden="true" className="absolute inset-y-0 left-2.5 w-0.5 bg-marigold md:hidden" />
         <div className="max-md:[&_a]:text-marigold-text">
           <BackToMore />
-          <h1 className="text-[28px] leading-tight font-bold md:text-[32px]">{t("billing.title")}</h1>
+          <h1 className="text-display leading-tight font-semibold md:text-display-lg">{t("billing.title")}</h1>
         </div>
         {billing && (
           <PlanBand
@@ -167,9 +167,9 @@ function PlanBand({
       <div aria-hidden="true" className="absolute inset-y-0 left-7 hidden w-0.5 bg-marigold md:block" />
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
         <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-1.5">
-          <p className="text-[15px] font-semibold text-ledger-text">{t("billing.yourPlan")}</p>
+          <p className="text-body font-semibold text-ledger-text">{t("billing.yourPlan")}</p>
           <p className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <span className="text-[34px] leading-tight font-bold text-marigold-text md:text-[40px]">
+            <span className="text-display-lg leading-tight font-bold text-marigold-text md:text-figure">
               {planName(billing.plan)}
             </span>
             <span className={cn("rounded-full px-3 py-0.5 text-sm font-bold", pill)}>
@@ -197,7 +197,7 @@ function PlanBand({
               <button
                 type="button"
                 className={cn(
-                  "h-12.5 cursor-pointer rounded-xl bg-marigold-text px-5.5 text-[17px] font-bold text-ledger hover:bg-marigold",
+                  "h-12.5 cursor-pointer rounded-xl bg-marigold-text px-5.5 text-lead font-bold text-ledger hover:bg-marigold",
                   ON_DARK_FOCUS,
                 )}
                 onClick={() => action.plan && onPay(action.plan)}
@@ -208,7 +208,7 @@ function PlanBand({
               <a
                 href="#plans"
                 className={cn(
-                  "flex h-12.5 items-center justify-center rounded-xl bg-marigold-text px-5.5 text-[17px] font-bold text-ledger no-underline hover:bg-marigold hover:text-ledger",
+                  "flex h-12.5 items-center justify-center rounded-xl bg-marigold-text px-5.5 text-lead font-bold text-ledger no-underline hover:bg-marigold hover:text-ledger",
                   ON_DARK_FOCUS,
                 )}
               >
@@ -220,8 +220,8 @@ function PlanBand({
         )}
       </div>
       {pending && billing.currentPeriodEnd && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-ledger-outline bg-[#0B4D3A] px-3.5 py-3">
-          <p className="text-[15px]">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-ledger-outline bg-ledger-hover px-3.5 py-3">
+          <p className="text-body">
             {t("billing.pendingLine", {
               date: format.date(billing.currentPeriodEnd),
               plan: planName(pending),
@@ -247,7 +247,7 @@ function PlanBand({
         <p
           role="status"
           className={cn(
-            "flex items-start gap-2.5 rounded-xl px-3.5 py-3 text-[15px] font-semibold",
+            "flex items-start gap-2.5 rounded-xl px-3.5 py-3 text-body font-semibold",
             status === "GRACE" ? "bg-warning text-warning-foreground" : "bg-danger-soft text-danger-ink",
           )}
         >
@@ -257,7 +257,7 @@ function PlanBand({
             : t("billing.readOnlyAlert")}
         </p>
       )}
-      {!canPay && status !== "SUSPENDED" && <p className="text-[15px] text-ledger-text">{t("billing.ownerPays")}</p>}
+      {!canPay && status !== "SUSPENDED" && <p className="text-body text-ledger-text">{t("billing.ownerPays")}</p>}
     </section>
   );
 }
@@ -269,7 +269,7 @@ function Usage({ billing }: { billing: Billing }) {
   return (
     <section aria-labelledby="usage-title" className={cn(CARD, "p-3.5 md:px-5 md:py-4.5")}>
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-        <h2 id="usage-title" className="text-[21px] font-bold">
+        <h2 id="usage-title" className="text-title font-semibold">
           {t("billing.usageTitle")}
         </h2>
         <p className="text-sm text-muted-foreground">{t("billing.usageNote", { plan: planName(billing.plan) })}</p>
@@ -303,13 +303,13 @@ function Usage({ billing }: { billing: Billing }) {
                 near ? "border-[#EBC79A] bg-[#FDF8F1]" : "bg-card",
               )}
             >
-              <span className="text-[15px] font-semibold text-[#3E4842]">{t(`billing.usage.${metric}`)}</span>
+              <span className="text-body font-semibold text-[#3E4842]">{t(`billing.usage.${metric}`)}</span>
               {ownerAlone ? (
-                <strong className="text-[26px] leading-tight">{t("billing.ownerOnly")}</strong>
+                <strong className="text-display leading-tight">{t("billing.ownerOnly")}</strong>
               ) : (
                 <span>
-                  <strong className="text-[26px] leading-tight">{format.number(used)}</strong>{" "}
-                  <span className="text-[15px] text-muted-foreground">
+                  <strong className="text-display leading-tight">{format.number(used)}</strong>{" "}
+                  <span className="text-body text-muted-foreground">
                     {limit === null ? t("billing.noLimit") : t("billing.ofLimit", { limit: format.number(limit) })}
                   </span>
                 </span>
@@ -325,7 +325,7 @@ function Usage({ billing }: { billing: Billing }) {
                   />
                 </span>
               )}
-              <span className={cn("text-[13px]", near ? "font-bold text-warning-foreground" : "text-muted-foreground")}>
+              <span className={cn("text-meta", near ? "font-bold text-warning-foreground" : "text-muted-foreground")}>
                 {note}
               </span>
             </li>
@@ -374,7 +374,7 @@ function PlanFeatures({ plan }: { plan: Plan }) {
     [plan.exports, plan.exports ? t("billing.exportsAll") : t("billing.limit.noExports")],
   ];
   return (
-    <ul className="flex flex-col gap-2 text-[15px]">
+    <ul className="flex flex-col gap-2 text-body">
       {lines.map(([yes, text]) => (
         <li key={text} className={cn("flex items-start gap-2", !yes && "text-muted-foreground")}>
           {yes ? (
@@ -474,7 +474,7 @@ function Plans({
     <section id="plans" aria-labelledby="plans-title" className={cn(CARD, "scroll-mt-4 p-3.5 md:px-5 md:py-4.5")}>
       <div className="mb-3.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5">
         <div>
-          <h2 id="plans-title" className="text-[21px] font-bold">
+          <h2 id="plans-title" className="text-title font-semibold">
             {t("billing.choosePlan")}
           </h2>
           <p className="text-sm text-muted-foreground">{t("billing.plansHint")}</p>
@@ -487,14 +487,14 @@ function Plans({
               type="button"
               aria-pressed={months === choice}
               className={cn(
-                "flex min-h-11 cursor-pointer items-center gap-1.5 rounded-[9px] px-3 text-[15px] font-semibold focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-ring",
+                "flex min-h-11 cursor-pointer items-center gap-1.5 rounded-[9px] px-3 text-body font-semibold focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-ring",
                 months === choice ? "bg-card shadow-sm" : "hover:bg-card/60",
               )}
               onClick={() => onMonths(choice)}
             >
               {t(`billing.monthsShort.${choice}`)}
               {choice === 12 && (
-                <span className="rounded-full bg-primary px-1.75 text-xs font-bold text-primary-foreground">
+                <span className="rounded-full bg-primary px-1.75 text-meta font-bold text-primary-foreground">
                   {t("billing.twoFree")}
                 </span>
               )}
@@ -517,11 +517,11 @@ function Plans({
               )}
             >
               <div className="flex items-center justify-between gap-2">
-                <h3 id={`plan-${plan.code}`} className="text-[22px] font-bold">
+                <h3 id={`plan-${plan.code}`} className="text-title font-semibold">
                   {planName(plan)}
                 </h3>
                 {current && (
-                  <span className="rounded-full bg-accent px-2.5 py-0.5 text-[13px] font-bold text-accent-foreground">
+                  <span className="rounded-full bg-accent px-2.5 py-0.5 text-meta font-bold text-accent-foreground">
                     {t("billing.yourPlan")}
                   </span>
                 )}
@@ -530,10 +530,10 @@ function Plans({
                 {t(`billing.blurb.${plan.code}` as "billing.blurb.FREE", { defaultValue: "" })}
               </p>
               <div>
-                <span className="text-[34px] leading-none font-bold">
+                <span className="text-display-lg leading-none font-bold">
                   {free ? t("billing.freePrice") : format.taka(plan.priceMonthly)}
                 </span>
-                {!free && <span className="text-[15px] text-muted-foreground">{t("billing.perMonthShort")}</span>}
+                {!free && <span className="text-body text-muted-foreground">{t("billing.perMonthShort")}</span>}
                 <p className="mt-1 min-h-5.5 text-sm font-semibold text-primary">
                   {free
                     ? t("billing.freeTotal")
@@ -554,14 +554,14 @@ function Plans({
                   chosen.kind === "none"
                     ? "border-muted bg-muted text-muted-foreground"
                     : chosen.primary
-                      ? "border-primary bg-primary text-primary-foreground hover:bg-[#0a5c44]"
+                      ? "border-primary bg-primary text-primary-foreground hover:bg-primary-hover"
                       : "border-primary bg-card text-primary hover:bg-accent",
                 )}
                 onClick={() => run(plan, chosen)}
               >
                 {chosen.label}
               </button>
-              {chosen.hint && <p className="-mt-1.5 text-center text-[13px] text-muted-foreground">{chosen.hint}</p>}
+              {chosen.hint && <p className="-mt-1.5 text-center text-meta text-muted-foreground">{chosen.hint}</p>}
             </article>
           );
         })}
@@ -614,7 +614,7 @@ function Invoices() {
   return (
     <section ref={top} aria-labelledby="invoices-title" className={cn(CARD, "scroll-mt-4 overflow-hidden")}>
       <div className="flex items-baseline justify-between gap-3 px-3.5 pt-3.5 pb-2.5 md:px-5 md:pt-4 md:pb-3">
-        <h2 id="invoices-title" className="text-[21px] font-bold">
+        <h2 id="invoices-title" className="text-title font-semibold">
           {t("billing.invoices")}
         </h2>
         {!!invoices?.totalItems && (
@@ -628,7 +628,7 @@ function Invoices() {
       )}
       {items.length > 0 && (
         <>
-          <table className="w-full border-collapse text-[15px] max-md:hidden">
+          <table className="w-full border-collapse text-body max-md:hidden">
             <thead>
               <tr className="bg-muted text-left text-sm text-muted-foreground">
                 <th scope="col" className="py-2 pr-2.5 pl-5 font-semibold">
@@ -655,14 +655,14 @@ function Invoices() {
                     <Link to="/billing/invoices/$invoiceId" params={{ invoiceId: invoice.id }}>
                       {invoice.number}
                     </Link>
-                    <span className="block text-[13px] font-normal text-muted-foreground">
+                    <span className="block text-meta font-normal text-muted-foreground">
                       {format.date(invoice.createdAt)}
                     </span>
                   </th>
                   <td className="px-2.5 py-2.75">
                     {what(invoice)}
                     {invoice.periodStart && invoice.periodEnd && (
-                      <span className="block text-[13px] text-muted-foreground">
+                      <span className="block text-meta text-muted-foreground">
                         {t("billing.periodRange", {
                           from: format.dayMonth(invoice.periodStart),
                           to: format.date(invoice.periodEnd),
@@ -695,13 +695,13 @@ function Invoices() {
                 >
                   <span className="min-w-0">
                     <span className="block font-bold">{invoice.number}</span>
-                    <span className="block text-[13px] text-muted-foreground">
+                    <span className="block text-meta text-muted-foreground">
                       {what(invoice)} · {format.date(invoice.createdAt)}
                     </span>
                   </span>
                   <span className="flex-none text-right">
                     <span className="block font-bold">{format.taka(invoice.amount)}</span>
-                    <span className={cn("mt-0.5 inline-block rounded-full px-2 text-[13px] font-bold", badge(invoice))}>
+                    <span className={cn("mt-0.5 inline-block rounded-full px-2 text-meta font-bold", badge(invoice))}>
                       {statusText(invoice)}
                     </span>
                   </span>

@@ -65,7 +65,7 @@ function Option({
     <label
       className={cn(
         "relative flex cursor-pointer flex-col gap-0.5 rounded-2xl py-3 pr-3 pl-10 has-focus-visible:ring-3 has-focus-visible:ring-ring/50",
-        checked ? "border-2 border-primary bg-[#F3F9F6]" : "border-[1.5px] border-input bg-card hover:bg-muted",
+        checked ? "border-2 border-primary bg-mint-hover" : "border-[1.5px] border-input bg-card hover:bg-muted",
       )}
     >
       <input
@@ -79,7 +79,7 @@ function Option({
       {badge && (
         <span
           className={cn(
-            "absolute -top-2.5 right-2.5 rounded-full px-2 text-xs font-bold",
+            "absolute -top-2.5 right-2.5 rounded-full px-2 text-meta font-bold",
             badgeTone === "danger" ? "bg-danger-ink text-white" : "bg-primary text-primary-foreground",
           )}
         >
@@ -208,9 +208,9 @@ export function PayDialog({
       onClose={onClose}
     >
       {upgrade ? (
-        <div className="rounded-2xl border border-mint-line bg-[#F3F9F6] p-3.5">
+        <div className="rounded-2xl border border-mint-line bg-mint-hover p-3.5">
           <p className="mb-1.5 font-bold">{t("billing.upgradeOnly")}</p>
-          <p className="text-[15px] text-[#3E4842]">
+          <p className="text-body text-[#3E4842]">
             {t("billing.upgradeExplain", {
               plan: planName(plan),
               date: billing?.currentPeriodEnd ? format.date(billing.currentPeriodEnd) : "",
@@ -219,7 +219,7 @@ export function PayDialog({
         </div>
       ) : (
         <fieldset className="min-w-0">
-          <legend className="mb-2 font-bold">{t("billing.forHowLong")}</legend>
+          <legend className="mb-2 font-semibold">{t("billing.forHowLong")}</legend>
           <div className="grid gap-2 md:grid-cols-3">
             {MONTH_CHOICES.map((choice) => {
               const price = monthsPrice(plan.priceMonthly, choice);
@@ -232,8 +232,8 @@ export function PayDialog({
                   badge={choice === 12 ? t("billing.twoFree") : undefined}
                 >
                   <span className="font-bold">{t(`billing.monthsShort.${choice}`)}</span>
-                  <span className="text-lg font-bold">{format.taka(price)}</span>
-                  <span className="text-[13px] text-muted-foreground">
+                  <span className="text-lead font-bold">{format.taka(price)}</span>
+                  <span className="text-meta text-muted-foreground">
                     {choice === 1
                       ? t("billing.everyMonth")
                       : t("billing.eachMonth", { amount: format.taka(Math.round(price / choice / 100) * 100) })}
@@ -246,7 +246,7 @@ export function PayDialog({
       )}
 
       <fieldset className="min-w-0">
-        <legend className="mb-2 font-bold">{t("billing.payHow")}</legend>
+        <legend className="mb-2 font-semibold">{t("billing.payHow")}</legend>
         <div className="flex flex-col gap-2">
           <div className="grid grid-cols-2 gap-2">
             {WALLETS.filter((one) => ways.includes(one)).map((one) => (
@@ -262,13 +262,13 @@ export function PayDialog({
                   <span
                     aria-hidden="true"
                     className={cn(
-                      "flex size-10 flex-none items-center justify-center rounded-xl text-[19px] leading-none font-bold text-white",
+                      "flex size-10 flex-none items-center justify-center rounded-xl text-heading leading-none font-bold text-white",
                       WALLET_MARK[one],
                     )}
                   >
                     {loose(`pay.letter.${one}`)}
                   </span>
-                  <span className="text-xl font-bold">{loose(`pay.wallet.${one}`)}</span>
+                  <span className="text-heading font-bold">{loose(`pay.wallet.${one}`)}</span>
                 </span>
                 <span className="mt-1.5 text-sm text-[#4A544E]">
                   {loose(options.data?.[one] ? `pay.sendMoney.hint.${one}` : `pay.hint.${one}`)}
@@ -282,7 +282,7 @@ export function PayDialog({
               <span className="text-sm text-muted-foreground">{loose("pay.otherHint")}</span>
               <span className="mt-1.5 flex flex-wrap gap-1.5">
                 {OTHER_WAYS.map((other) => (
-                  <span key={other} className="rounded-lg border bg-card px-2.5 text-[13px] font-bold text-[#3E4842]">
+                  <span key={other} className="rounded-lg border bg-card px-2.5 text-meta font-bold text-[#3E4842]">
                     {loose(`pay.otherWays.${other}`)}
                   </span>
                 ))}
@@ -298,7 +298,7 @@ export function PayDialog({
 
       {quote.data && (
         <div role="status">
-          <dl className="flex flex-col gap-1.5 rounded-2xl bg-background p-3.5 text-[15px]">
+          <dl className="flex flex-col gap-1.5 rounded-2xl bg-background p-3.5 text-body">
             {!upgrade && (
               <div className="flex justify-between gap-3">
                 <dt>{t("billing.lineMonths", { plan: planName(plan), months: format.number(months) })}</dt>
@@ -317,12 +317,12 @@ export function PayDialog({
                 <dd className="whitespace-nowrap">{format.taka(quote.data.vatAmount)}</dd>
               </div>
             )}
-            <div className="flex justify-between gap-3 border-t pt-2 text-lg font-bold">
+            <div className="flex justify-between gap-3 border-t pt-2 text-lead font-bold">
               <dt>{t("billing.total")}</dt>
               <dd className="whitespace-nowrap">{total}</dd>
             </div>
           </dl>
-          <p className="mt-1.5 px-1 text-[13px] text-muted-foreground">{t("billing.receiptNote")}</p>
+          <p className="mt-1.5 px-1 text-meta text-muted-foreground">{t("billing.receiptNote")}</p>
         </div>
       )}
     </LedgerDialog>

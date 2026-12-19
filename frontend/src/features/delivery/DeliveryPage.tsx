@@ -250,8 +250,8 @@ export function DeliveryPage() {
         <div aria-hidden="true" className="absolute inset-y-0 left-2.5 w-0.5 bg-marigold md:left-7" />
         <div className="[&_a]:text-marigold-text">
           <BackToMore />
-          <h1 className="text-[28px] leading-tight font-bold md:text-[32px]">{t("delivery.title")}</h1>
-          <p className="text-[15px] text-ledger-text">{t("delivery.page.subtitle")}</p>
+          <h1 className="text-display leading-tight font-semibold md:text-display-lg">{t("delivery.title")}</h1>
+          <p className="text-body text-ledger-text">{t("delivery.page.subtitle")}</p>
         </div>
         <ol aria-label={t("delivery.page.how")} className="grid gap-2 md:grid-cols-3">
           {(["1", "2", "3"] as const).map((step, index) => (
@@ -263,7 +263,7 @@ export function DeliveryPage() {
                 {["১", "২", "৩"][index]}
               </span>
               <span className="text-sm leading-snug">
-                <strong className="block text-[15px]">{t(`delivery.page.step${step}`)}</strong>
+                <strong className="block text-body">{t(`delivery.page.step${step}`)}</strong>
                 <span className="text-ledger-text">{t(`delivery.page.step${step}Hint`)}</span>
               </span>
             </li>
@@ -287,7 +287,7 @@ export function DeliveryPage() {
           ))}
           <button
             type="button"
-            className="flex min-h-13 cursor-pointer items-center justify-center gap-2 rounded-2xl border-[1.5px] border-dashed border-[#9FC7B6] bg-card text-[15px] font-bold text-primary hover:bg-accent"
+            className="flex min-h-13 cursor-pointer items-center justify-center gap-2 rounded-2xl border-[1.5px] border-dashed border-[#9FC7B6] bg-card text-body font-bold text-primary hover:bg-accent"
             onClick={() =>
               setEdited((all) => {
                 const zonesNow = all ?? [];
@@ -325,7 +325,7 @@ export function DeliveryPage() {
             >
               <p
                 role={problem || fieldCount ? "alert" : "status"}
-                className="flex min-w-0 items-center gap-2 text-[15px] font-bold"
+                className="flex min-w-0 items-center gap-2 text-body font-bold"
               >
                 <span
                   aria-hidden="true"
@@ -342,7 +342,7 @@ export function DeliveryPage() {
               <div className="flex gap-2 max-md:w-full">
                 <button
                   type="button"
-                  className="h-11 flex-1 cursor-pointer rounded-xl border-[1.5px] border-[#5E8B7C] px-4 text-[15px] font-bold whitespace-nowrap hover:bg-white/10"
+                  className="h-11 flex-1 cursor-pointer rounded-xl border-[1.5px] border-[#5E8B7C] px-4 text-body font-bold whitespace-nowrap hover:bg-white/10"
                   onClick={() => {
                     if (zones) {
                       setEdited(drafts(zones));
@@ -356,7 +356,7 @@ export function DeliveryPage() {
                 <button
                   type="button"
                   disabled={save.isPending}
-                  className="h-11 flex-1 cursor-pointer rounded-xl bg-marigold px-4.5 text-[15px] font-bold whitespace-nowrap text-ledger hover:bg-marigold-text disabled:opacity-70"
+                  className="h-11 flex-1 cursor-pointer rounded-xl bg-marigold px-4.5 text-body font-bold whitespace-nowrap text-ledger hover:bg-marigold-text disabled:opacity-70"
                   onClick={submit}
                 >
                   {t("delivery.page.save")}
@@ -388,7 +388,7 @@ function Charge({
   const step = (by: number) => onChange(takaInput(Math.max(0, (parseTaka(value) ?? 0) + by)));
   return (
     <div className="flex flex-none flex-col gap-1">
-      <label htmlFor={id} className="text-[13px] font-semibold text-muted-foreground">
+      <label htmlFor={id} className="text-meta font-semibold text-muted-foreground">
         {t("delivery.page.charge")}
       </label>
       <div className="flex items-center gap-1">
@@ -406,7 +406,7 @@ function Charge({
             error ? "border-destructive" : "border-input",
           )}
         >
-          <span aria-hidden="true" className="text-[17px] font-bold text-muted-foreground">
+          <span aria-hidden="true" className="text-lead font-bold text-muted-foreground">
             ৳
           </span>
           <input
@@ -414,7 +414,7 @@ function Charge({
             inputMode="decimal"
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? `${id}-error` : undefined}
-            className="w-14 bg-transparent text-center text-lg font-bold outline-none"
+            className="w-14 bg-transparent text-center text-lead font-bold outline-none"
             value={value}
             onChange={(event) => onChange(event.target.value)}
           />
@@ -484,14 +484,14 @@ function ZoneCard({
         <span
           aria-hidden="true"
           className={cn(
-            "flex size-8 flex-none items-center justify-center self-center rounded-[10px] text-[15px] font-bold",
+            "flex size-8 flex-none items-center justify-center self-center rounded-[10px] text-body font-bold",
             tint.chip,
           )}
         >
           {format.number(index + 1)}
         </span>
         <div className="flex min-w-0 flex-[1_1_180px] flex-col gap-1">
-          <label htmlFor={`${id}-name`} className="text-[13px] font-semibold text-muted-foreground">
+          <label htmlFor={`${id}-name`} className="text-meta font-semibold text-muted-foreground">
             {t("delivery.page.zoneName")}
           </label>
           <input
@@ -545,7 +545,7 @@ function ZoneCard({
                   kind === "district" ? "border-mint-line" : "border-[#C9D6EE]",
                 )}
               >
-                <span className={cn("text-xs font-bold", kind === "district" ? "text-primary" : "text-[#24427A]")}>
+                <span className={cn("text-meta font-bold", kind === "district" ? "text-primary" : "text-[#24427A]")}>
                   {t(kind === "district" ? "delivery.page.district" : "delivery.page.area")}
                 </span>
                 <span className="font-bold">{placeName(place)}</span>
@@ -630,7 +630,7 @@ function RestCard({
         <Globe className="size-4.5" />
       </span>
       <div className="flex min-w-0 flex-[1_1_200px] flex-col gap-1">
-        <label htmlFor={`${id}-name`} className="text-[13px] font-semibold text-muted-foreground">
+        <label htmlFor={`${id}-name`} className="text-meta font-semibold text-muted-foreground">
           {t("delivery.page.restName")}
         </label>
         <input
@@ -642,7 +642,7 @@ function RestCard({
           value={zone.name}
           onChange={(event) => onChange({ name: event.target.value })}
         />
-        <p className="text-[13px] text-[#6B4A10]">{t("delivery.page.restHint")}</p>
+        <p className="text-meta text-[#6B4A10]">{t("delivery.page.restHint")}</p>
         {problems?.name && (
           <p id={`${id}-name-error`} className="text-sm text-destructive">
             {t(problems.name)}
@@ -689,7 +689,7 @@ function QuoteCheck({ zones, dirty }: { zones: Zone[]; dirty: boolean }) {
       className="flex flex-col gap-3 rounded-2xl border bg-card p-3.5 max-md:order-first md:sticky md:top-6 md:p-4.5"
     >
       <div>
-        <h2 id={`${id}-title`} className="text-[19px] font-bold">
+        <h2 id={`${id}-title`} className="text-heading font-semibold">
           {t("delivery.page.check")}
         </h2>
         <p className="text-sm text-muted-foreground">{t("delivery.page.checkHint")}</p>
@@ -701,7 +701,7 @@ function QuoteCheck({ zones, dirty }: { zones: Zone[]; dirty: boolean }) {
           </label>
           <select
             id={`${id}-district`}
-            className="h-11.5 min-w-0 rounded-[10px] border-[1.5px] border-input bg-card px-2 text-[15px]"
+            className="h-11.5 min-w-0 rounded-[10px] border-[1.5px] border-input bg-card px-2 text-body"
             value={districtId ?? ""}
             onChange={(event) => {
               setDistrictId(event.target.value ? Number(event.target.value) : undefined);
@@ -727,7 +727,7 @@ function QuoteCheck({ zones, dirty }: { zones: Zone[]; dirty: boolean }) {
           <select
             id={`${id}-area`}
             disabled={districtId === undefined}
-            className="h-11.5 min-w-0 rounded-[10px] border-[1.5px] border-input bg-card px-2 text-[15px] disabled:opacity-60"
+            className="h-11.5 min-w-0 rounded-[10px] border-[1.5px] border-input bg-card px-2 text-body disabled:opacity-60"
             value={areaId ?? ""}
             onChange={(event) => setAreaId(event.target.value ? Number(event.target.value) : undefined)}
           >
@@ -742,14 +742,14 @@ function QuoteCheck({ zones, dirty }: { zones: Zone[]; dirty: boolean }) {
       </div>
       {quote && districtId !== undefined && (
         <div role="status" className="flex items-center gap-3.5 rounded-[14px] bg-ledger p-3.5 text-white">
-          <span className="text-[32px] leading-none font-bold text-marigold-text">{format.taka(quote.charge)}</span>
+          <span className="text-display-lg leading-none font-bold text-marigold-text">{format.taka(quote.charge)}</span>
           <span className="min-w-0">
             <span className="block font-bold break-words">{quote.zoneName}</span>
-            <span className="block text-[13px] text-ledger-text">{t(`delivery.page.by${quote.matchedBy}`)}</span>
+            <span className="block text-meta text-ledger-text">{t(`delivery.page.by${quote.matchedBy}`)}</span>
           </span>
         </div>
       )}
-      {dirty && <p className="text-[13px] text-warning-foreground">{t("delivery.page.checkUnsaved")}</p>}
+      {dirty && <p className="text-meta text-warning-foreground">{t("delivery.page.checkUnsaved")}</p>}
       {ordered.length > 0 && (
         <div className="flex flex-col gap-1.5 border-t pt-2.5">
           <p className="text-sm font-bold">{t("delivery.page.glance")}</p>

@@ -46,9 +46,9 @@ export function CustomersPage() {
           <BackToMore />
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="min-w-0">
-              <h1 className="text-[28px] leading-tight font-bold md:text-[32px]">{t("customers.title")}</h1>
+              <h1 className="text-display leading-tight font-semibold md:text-display-lg">{t("customers.title")}</h1>
               {!q && total > 0 && (
-                <p className="text-[15px] max-md:text-ledger-text md:text-muted-foreground">
+                <p className="text-body max-md:text-ledger-text md:text-muted-foreground">
                   {t("customers.total", { count: total, total: format.number(total) })}
                 </p>
               )}
@@ -70,7 +70,7 @@ export function CustomersPage() {
       <div className="flex flex-col gap-3.5 max-md:relative max-md:-mx-4 max-md:-mt-7.5 max-md:rounded-t-3xl max-md:bg-background max-md:px-3.5 max-md:pt-3.5">
         {customers.isSuccess && items.length === 0 && (
           <div className="flex flex-col items-center gap-2.5 rounded-[14px] border bg-card px-4 py-8 text-center">
-            <p className="text-[17px] font-bold">{q ? t("customers.noMatch") : t("customers.none")}</p>
+            <p className="text-lead font-bold">{q ? t("customers.noMatch") : t("customers.none")}</p>
             {q ? (
               <Button
                 variant="outline"
@@ -81,7 +81,7 @@ export function CustomersPage() {
               </Button>
             ) : (
               <>
-                <p className="text-[15px] text-muted-foreground">{t("customers.noneHint")}</p>
+                <p className="text-body text-muted-foreground">{t("customers.noneHint")}</p>
                 {addButton("h-11.5 rounded-[10px] px-4.5 text-base font-bold")}
               </>
             )}

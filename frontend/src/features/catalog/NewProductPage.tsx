@@ -134,7 +134,7 @@ export function NewProductPage() {
         <div className="max-md:[&_a]:text-marigold-text">
           <BackToProducts />
         </div>
-        <h1 className="text-[30px] leading-tight font-bold md:text-[32px]">{t("products.new")}</h1>
+        <h1 className="text-display leading-tight font-semibold md:text-display-lg">{t("products.new")}</h1>
       </div>
 
       <div className="flex flex-col gap-4.5 max-md:relative max-md:-mx-4 max-md:-mt-8 max-md:rounded-t-3xl max-md:bg-background max-md:px-3.5 max-md:pt-4">
@@ -142,7 +142,7 @@ export function NewProductPage() {
           aria-labelledby="details"
           className="flex flex-col gap-3.5 rounded-[14px] border bg-card p-4 md:px-5 md:pt-4.5 md:pb-5"
         >
-          <h2 id="details" className="text-[19px] font-bold">
+          <h2 id="details" className="text-heading font-semibold">
             {t("products.details")}
           </h2>
           <div className="grid gap-x-6 gap-y-3.5 lg:grid-cols-2">
@@ -167,12 +167,12 @@ export function NewProductPage() {
         <section aria-labelledby="variants" className="overflow-hidden rounded-[14px] border bg-card">
           <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-1 bg-ledger px-4 py-3.5 text-white md:px-5 md:py-4">
             <div>
-              <h2 id="variants" className="text-[19px] font-bold">
+              <h2 id="variants" className="text-heading font-semibold">
                 {t("products.variants")}
               </h2>
               <p className="text-sm text-ledger-text">{t("products.variantRows.subtitle")}</p>
             </div>
-            <p role="status" className="text-[15px] font-semibold text-marigold-text">
+            <p role="status" className="text-body font-semibold text-marigold-text">
               {t("products.variantRows.summary", {
                 count: rows.length,
                 variants: format.number(rows.length),
@@ -184,7 +184,7 @@ export function NewProductPage() {
           <div
             aria-hidden="true"
             className={cn(
-              "hidden gap-2.5 border-b pt-2.5 pr-2 pb-2 text-[13px] font-semibold text-muted-foreground md:grid",
+              "hidden gap-2.5 border-b pt-2.5 pr-2 pb-2 text-meta font-semibold text-muted-foreground md:grid",
               ROW_COLUMNS,
             )}
           >
@@ -234,7 +234,7 @@ export function NewProductPage() {
                       ROW_COLUMNS,
                     )}
                   >
-                    <p className="col-span-6 flex min-h-8 items-center text-[15px] font-bold text-warning-foreground md:col-span-1 md:justify-center">
+                    <p className="col-span-6 flex min-h-8 items-center text-body font-bold text-warning-foreground md:col-span-1 md:justify-center">
                       <span className="md:hidden">{t("products.variantRows.number", { number })}</span>
                       <span className="max-md:hidden">{number}</span>
                     </p>
@@ -315,7 +315,7 @@ export function NewProductPage() {
         {showFix && (
           <p
             role="alert"
-            className="flex items-start gap-2 rounded-[10px] bg-danger-soft px-3.5 py-3 text-[15px] font-semibold text-danger-ink"
+            className="flex items-start gap-2 rounded-[10px] bg-danger-soft px-3.5 py-3 text-body font-semibold text-danger-ink"
           >
             <X aria-hidden="true" className="mt-0.5 size-4.5 flex-none" strokeWidth={2.5} />
             {t("products.variantRows.fix")}

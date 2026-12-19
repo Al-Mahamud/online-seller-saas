@@ -32,10 +32,10 @@ export interface DateFilter {
 }
 
 const PILL =
-  "flex h-11 flex-none cursor-pointer items-center gap-2 rounded-xl border-[1.5px] px-3 text-[15px] font-semibold whitespace-nowrap md:h-12";
+  "flex h-11 flex-none cursor-pointer items-center gap-2 rounded-xl border-[1.5px] px-3 text-body font-semibold whitespace-nowrap md:h-12";
 const PILL_OFF = "border-border bg-background text-foreground hover:bg-muted";
 const CHOICE =
-  "min-h-11 cursor-pointer rounded-[10px] border-[1.5px] px-2 text-[15px] font-semibold focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring";
+  "min-h-11 cursor-pointer rounded-[10px] border-[1.5px] px-2 text-body font-semibold focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring";
 const CHOICE_ON = "border-primary bg-primary text-primary-foreground";
 const CHOICE_OFF = "border-input bg-card text-foreground hover:bg-muted";
 
@@ -202,7 +202,7 @@ export function ListSearch({
             placeholder={hint}
             autoComplete="off"
             enterKeyHint="search"
-            className="h-11 min-w-0 flex-1 bg-card px-1 text-base outline-none placeholder:text-[#6b746e] md:h-12 md:text-[17px] [&::-webkit-search-cancel-button]:hidden"
+            className="h-11 min-w-0 flex-1 bg-card px-1 text-base outline-none placeholder:text-[#6b746e] md:h-12 md:text-lead [&::-webkit-search-cancel-button]:hidden"
             value={draft}
             onChange={(event) => setDraft(event.target.value)}
             onKeyDown={(event) => {
@@ -265,7 +265,7 @@ export function ListSearch({
           <button
             type="submit"
             className={cn(
-              "flex h-11 flex-none cursor-pointer items-center gap-2 rounded-xl px-3 text-base font-bold md:ml-1 md:h-12 md:px-5",
+              "flex h-11 flex-none cursor-pointer items-center gap-2 rounded-xl px-3 text-base font-semibold md:ml-1 md:h-12 md:px-5",
               look.button,
               look.focus,
             )}
@@ -274,8 +274,8 @@ export function ListSearch({
             <span className="max-md:sr-only">{t("search.button")}</span>
           </button>
           {suggest && (
-            <div className="absolute inset-x-0 top-full z-20 mt-2 rounded-2xl bg-popover p-2 text-popover-foreground shadow-[0_18px_40px_rgba(7,57,43,0.28)] md:right-auto md:w-[min(520px,100%)]">
-              <p id={`${id}-recent`} className="mx-2 mt-0.5 mb-1 text-[13px] font-bold text-muted-foreground">
+            <div className="absolute inset-x-0 top-full z-20 mt-2 rounded-2xl bg-popover p-2 text-popover-foreground shadow-float md:right-auto md:w-[min(520px,100%)]">
+              <p id={`${id}-recent`} className="mx-2 mt-0.5 mb-1 text-meta font-semibold text-muted-foreground">
                 {t("search.recent")}
               </p>
               <ul aria-labelledby={`${id}-recent`}>
@@ -334,7 +334,7 @@ export function ListSearch({
               <span
                 aria-hidden="true"
                 className={cn(
-                  "absolute -top-1.5 -right-1.5 flex h-5.5 min-w-5.5 items-center justify-center rounded-full border-2 px-1 text-xs font-bold",
+                  "absolute -top-1.5 -right-1.5 flex h-5.5 min-w-5.5 items-center justify-center rounded-full border-2 px-1 text-meta font-semibold",
                   look.badge,
                 )}
               >
@@ -367,7 +367,7 @@ export function ListSearch({
             <button
               type="button"
               className={cn(
-                "flex min-h-9 flex-none cursor-pointer items-center gap-1.5 rounded-full px-3 text-sm font-bold",
+                "flex min-h-9 flex-none cursor-pointer items-center gap-1.5 rounded-full px-3 text-sm font-semibold",
                 look.reset,
                 look.focus,
               )}
@@ -380,7 +380,7 @@ export function ListSearch({
             <div className="ml-auto flex flex-none items-center gap-3">
               {aside}
               {count && (
-                <p aria-live="polite" className={cn("text-[15px] whitespace-nowrap", look.sub)}>
+                <p aria-live="polite" className={cn("text-body whitespace-nowrap", look.sub)}>
                   {count}
                 </p>
               )}
@@ -508,7 +508,7 @@ function DatePill({
         </button>
       </PopoverTrigger>
       <PopoverContent aria-label={t("search.when")} className="w-95">
-        <p className="mb-2.5 font-bold">{t("search.when")}</p>
+        <p className="mb-2.5 font-semibold">{t("search.when")}</p>
         <DateChoices
           from={from}
           to={to}
@@ -523,7 +523,7 @@ function DatePill({
         <div className="mt-3.5 flex justify-between gap-2 border-t pt-3">
           <button
             type="button"
-            className="h-11 cursor-pointer rounded-[10px] px-3 text-[15px] font-bold text-primary hover:bg-muted"
+            className="h-11 cursor-pointer rounded-[10px] px-3 text-body font-semibold text-primary hover:bg-muted"
             onClick={() => {
               setOpen(false);
               onPick(undefined, undefined);
@@ -533,7 +533,7 @@ function DatePill({
           </button>
           <button
             type="button"
-            className="h-11 cursor-pointer rounded-[10px] bg-primary px-4.5 text-[15px] font-bold text-primary-foreground hover:bg-[#0a5c44]"
+            className="h-11 cursor-pointer rounded-[10px] bg-primary px-4.5 text-body font-semibold text-primary-foreground hover:bg-primary-hover"
             onClick={() => {
               setOpen(false);
               onPick(from || undefined, to || undefined);
@@ -575,7 +575,7 @@ function ChoicePill({
         </button>
       </PopoverTrigger>
       <PopoverContent aria-label={choice.label} className="max-h-96 w-75 overflow-y-auto p-2">
-        <p className="mx-2 mt-1 mb-1.5 font-bold">{choice.label}</p>
+        <p className="mx-2 mt-1 mb-1.5 font-semibold">{choice.label}</p>
         <ul>
           {options.map((option) => {
             const picked = (current ?? "") === option.value;
@@ -585,8 +585,8 @@ function ChoicePill({
                   type="button"
                   aria-pressed={picked}
                   className={cn(
-                    "flex min-h-11 w-full cursor-pointer items-center justify-between gap-2.5 rounded-[10px] px-2.5 text-left text-[15px] hover:bg-muted",
-                    picked && "bg-accent font-bold",
+                    "flex min-h-11 w-full cursor-pointer items-center justify-between gap-2.5 rounded-[10px] px-2.5 text-left text-body hover:bg-muted",
+                    picked && "bg-accent font-semibold",
                   )}
                   onClick={() => {
                     setOpen(false);
@@ -634,7 +634,7 @@ function FilterSheet({
       >
         <div aria-hidden="true" className="mx-auto mt-2 h-1.25 w-11 flex-none rounded-full bg-input" />
         <div className="flex flex-none items-center justify-between py-1 pr-2 pl-4.5">
-          <DialogTitle className="text-[21px] font-bold">{t("search.filters")}</DialogTitle>
+          <DialogTitle className="text-title font-semibold">{t("search.filters")}</DialogTitle>
           <button
             type="button"
             aria-label={t("search.close")}
@@ -648,7 +648,7 @@ function FilterSheet({
         <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-4.5 pt-1.5 pb-4">
           {dates && (
             <fieldset className="min-w-0">
-              <legend className="mb-2 font-bold">{t("search.when")}</legend>
+              <legend className="mb-2 font-semibold">{t("search.when")}</legend>
               <DateChoices
                 from={draft.from ?? ""}
                 to={draft.to ?? ""}
@@ -667,7 +667,7 @@ function FilterSheet({
             const current = draft[choice.key] || (choice.allLabel ? "" : choice.defaultValue);
             return (
               <fieldset key={choice.key} className="min-w-0">
-                <legend className="mb-2 font-bold">{choice.label}</legend>
+                <legend className="mb-2 font-semibold">{choice.label}</legend>
                 <div className="flex flex-wrap gap-1.5">
                   {options.map((option) => (
                     <button
@@ -688,7 +688,7 @@ function FilterSheet({
         <div className="grid flex-none grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-2.5 border-t bg-background px-4.5 pt-3 pb-4.5">
           <button
             type="button"
-            className="h-13 cursor-pointer rounded-xl border-[1.5px] border-input bg-card text-base font-bold hover:bg-muted"
+            className="h-13 cursor-pointer rounded-xl border-[1.5px] border-input bg-card text-base font-semibold hover:bg-muted"
             onClick={() =>
               setDraft({ from: "", to: "", ...Object.fromEntries(choices.map((choice) => [choice.key, ""])) })
             }
@@ -697,7 +697,7 @@ function FilterSheet({
           </button>
           <button
             type="button"
-            className="h-13 cursor-pointer rounded-xl bg-primary text-[17px] font-bold text-primary-foreground hover:bg-[#0a5c44]"
+            className="h-13 cursor-pointer rounded-xl bg-primary text-lead font-semibold text-primary-foreground hover:bg-primary-hover"
             onClick={() => onApply(clean(draft))}
           >
             {t("search.showResults")}

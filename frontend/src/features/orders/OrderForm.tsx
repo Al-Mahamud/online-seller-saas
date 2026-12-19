@@ -405,17 +405,17 @@ export function OrderForm({
           className="flex flex-col gap-2.5 md:relative md:overflow-hidden md:rounded-2xl md:bg-ledger md:pt-4.5 md:pr-6 md:pb-5 md:pl-14 md:text-white"
         >
           <div aria-hidden="true" className="absolute inset-y-0 left-7 hidden w-0.5 bg-marigold md:block" />
-          <h2 id="order-form-customer" className="text-[17px] font-bold md:text-[19px]">
+          <h2 id="order-form-customer" className="text-lead font-semibold md:text-heading">
             {t("orders.customer")}
           </h2>
           {customerFixed && order ? (
             <div className={KNOWN_CUSTOMER}>
-              <span className="text-[17px] font-bold">{order.customer.name}</span>
-              <span className="text-[15px] text-ledger-text">{format.phone(order.customer.phone)}</span>
+              <span className="text-lead font-bold">{order.customer.name}</span>
+              <span className="text-body text-ledger-text">{format.phone(order.customer.phone)}</span>
             </div>
           ) : (
             <div className="flex flex-col gap-2.5 md:flex-row md:items-start md:gap-4">
-              <div className={cn(ON_DARK_FIELD, "md:flex-[1_1_0%] [&_input]:text-lg [&_input]:font-semibold")}>
+              <div className={cn(ON_DARK_FIELD, "md:flex-[1_1_0%] [&_input]:text-lead [&_input]:font-semibold")}>
                 <Field
                   label={t("customers.phone")}
                   type="tel"
@@ -433,15 +433,15 @@ export function OrderForm({
               {found && (
                 <div role="status" className={cn(KNOWN_CUSTOMER, "md:mt-7.5 md:flex-[2_1_0%]")}>
                   <Check aria-hidden="true" className="size-5 flex-none text-marigold-text" strokeWidth={2.5} />
-                  <span className="text-[17px] font-bold">{found.name}</span>
-                  <span className="text-[15px] text-ledger-text">
+                  <span className="text-lead font-bold">{found.name}</span>
+                  <span className="text-body text-ledger-text">
                     {t("orders.form.returning")} ·{" "}
                     {t("customers.orderCount", { count: format.number(found.orderCount) })}
                   </span>
                 </div>
               )}
               {!found && !lookup.isFetching && (
-                <div className={cn(ON_DARK_FIELD, "md:flex-[2_1_0%] [&_input]:text-[17px]")}>
+                <div className={cn(ON_DARK_FIELD, "md:flex-[2_1_0%] [&_input]:text-lead")}>
                   <Field
                     label={t("customers.name")}
                     autoComplete="off"
@@ -467,7 +467,7 @@ export function OrderForm({
         <div className="flex flex-col gap-3.5 lg:flex-row lg:items-start lg:gap-4">
           <div className="flex min-w-0 flex-col gap-3.5 lg:flex-[7_1_0%] lg:gap-4">
             <section aria-labelledby="order-form-place" className={CARD}>
-              <h2 id="order-form-place" className="text-[19px] font-bold">
+              <h2 id="order-form-place" className="text-heading font-semibold">
                 {t("orders.deliverTo")}
               </h2>
               <AreaField
@@ -488,7 +488,7 @@ export function OrderForm({
                 }}
               />
               <details open={recipientOpen || undefined} className="group">
-                <summary className="flex min-h-11 w-fit cursor-pointer list-none items-center gap-1 text-[15px] font-semibold text-primary [&::-webkit-details-marker]:hidden">
+                <summary className="flex min-h-11 w-fit cursor-pointer list-none items-center gap-1 text-body font-semibold text-primary [&::-webkit-details-marker]:hidden">
                   {t("orders.otherRecipient")}
                   <ChevronDown aria-hidden="true" className="size-4.5 group-open:rotate-180" />
                 </summary>
@@ -514,17 +514,17 @@ export function OrderForm({
 
             <section aria-labelledby="order-form-items" className={CARD}>
               <div className="flex flex-wrap items-center gap-x-2.5 gap-y-2">
-                <h2 id="order-form-items" className="text-[19px] font-bold">
+                <h2 id="order-form-items" className="text-heading font-semibold">
                   {t("orders.items")}
                 </h2>
                 {lines.length > 0 && (
-                  <span className="text-[15px] text-muted-foreground">
+                  <span className="text-body text-muted-foreground">
                     {t("orders.list.itemCount", { count: format.number(lines.length) })}
                   </span>
                 )}
                 <Button
                   variant="outline"
-                  className="ml-auto h-11 rounded-[10px] border-[1.5px] border-primary px-3 text-[15px] font-bold text-primary hover:text-primary md:px-3.5"
+                  className="ml-auto h-11 rounded-[10px] border-[1.5px] border-primary px-3 text-body font-bold text-primary hover:text-primary md:px-3.5"
                   onClick={() => setAdding(true)}
                 >
                   <Plus aria-hidden="true" />
@@ -545,12 +545,12 @@ export function OrderForm({
                   <p
                     data-problem
                     tabIndex={-1}
-                    className="rounded-[10px] border-[1.5px] border-dashed border-destructive px-3.5 py-4 text-center text-[15px] font-semibold text-destructive outline-none"
+                    className="rounded-[10px] border-[1.5px] border-dashed border-destructive px-3.5 py-4 text-center text-body font-semibold text-destructive outline-none"
                   >
                     {errors.items}
                   </p>
                 ) : (
-                  <p className="rounded-[10px] border-[1.5px] border-dashed px-3.5 py-4 text-center text-[15px] text-muted-foreground">
+                  <p className="rounded-[10px] border-[1.5px] border-dashed px-3.5 py-4 text-center text-body text-muted-foreground">
                     {t("orders.form.noLines")}
                   </p>
                 ))}
@@ -597,7 +597,7 @@ export function OrderForm({
               aria-labelledby="order-form-money"
               className="flex flex-col gap-2.5 max-md:rounded-[14px] max-md:border max-md:bg-card max-md:p-3.5"
             >
-              <h2 id="order-form-money" className="mb-0.5 text-[19px] font-bold">
+              <h2 id="order-form-money" className="mb-0.5 text-heading font-semibold">
                 {t("orders.money")}
               </h2>
               <Amount label={t("orders.subtotal")} value={format.taka(subtotal)} />
@@ -651,8 +651,8 @@ export function OrderForm({
               )}
               {/* On phones this is in the bar that stays on screen. */}
               <div className="flex items-center justify-between gap-2.5 rounded-[10px] bg-accent p-3 text-accent-foreground max-md:hidden">
-                <span className="text-[17px] font-bold">{t("orders.cod")}</span>
-                <span className="text-2xl font-bold whitespace-nowrap">{codText}</span>
+                <span className="text-lead font-bold">{t("orders.cod")}</span>
+                <span className="text-title font-bold whitespace-nowrap">{codText}</span>
               </div>
             </section>
             {problem && (
@@ -661,7 +661,7 @@ export function OrderForm({
               </Alert>
             )}
             <Button
-              className="mt-1 h-13 rounded-[10px] text-lg font-bold max-md:hidden"
+              className="mt-1 h-13 rounded-[10px] text-lead font-bold max-md:hidden"
               disabled={save.isPending || !canWrite}
               onClick={() => submit(primaryConfirms)}
             >
@@ -684,12 +684,12 @@ export function OrderForm({
       {/* Above the app's menu. The phone's keyboard opens over both of them. */}
       <div className="sticky bottom-[calc(68px+env(safe-area-inset-bottom))] z-10 -mx-4 -mb-11 flex flex-col gap-2 bg-ledger px-3.5 pt-2.5 pb-3 text-white md:hidden">
         <p className="flex items-baseline justify-between gap-2.5">
-          <span className="text-[15px] font-semibold text-ledger-text">{t("orders.cod")}</span>
-          <span className="text-[22px] font-bold whitespace-nowrap text-marigold-text">{codText}</span>
+          <span className="text-body font-semibold text-ledger-text">{t("orders.cod")}</span>
+          <span className="text-title font-bold whitespace-nowrap text-marigold-text">{codText}</span>
         </p>
         <button
           type="button"
-          className="min-h-12.5 cursor-pointer rounded-[10px] bg-marigold-text px-3 text-lg font-bold text-ledger hover:bg-marigold focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-marigold-text disabled:opacity-60"
+          className="min-h-12.5 cursor-pointer rounded-[10px] bg-marigold-text px-3 text-lead font-bold text-ledger hover:bg-marigold focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-marigold-text disabled:opacity-60"
           disabled={save.isPending || !canWrite}
           onClick={() => submit(primaryConfirms)}
         >
@@ -702,7 +702,7 @@ export function OrderForm({
 
 function Amount({ label, value, strong }: { label: string; value: string; strong?: boolean }) {
   return (
-    <p className={cn("flex justify-between gap-3", strong && "border-t pt-2.5 text-[17px] font-bold")}>
+    <p className={cn("flex justify-between gap-3", strong && "border-t pt-2.5 text-lead font-bold")}>
       <span>{label}</span>
       <span className={cn(!strong && "font-semibold")}>{value}</span>
     </p>
@@ -827,7 +827,7 @@ function LineRow({
           />
         </div>
         <p className="col-span-2 flex items-baseline justify-between gap-2.5 md:col-span-1 md:justify-end">
-          <span className="text-[15px] text-muted-foreground md:hidden">{t("orders.total")}</span>
+          <span className="text-body text-muted-foreground md:hidden">{t("orders.total")}</span>
           <span className="font-bold">{format.taka(quantity * price)}</span>
         </p>
         <Button

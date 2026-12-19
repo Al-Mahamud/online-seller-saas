@@ -14,7 +14,7 @@ function Tile({ label, value, note, good }: { label: string; value: string; note
   return (
     <div className="flex flex-col gap-1 rounded-2xl border bg-card p-4">
       <dt className="text-sm font-semibold text-muted-foreground">{label}</dt>
-      <dd className="text-[26px] leading-tight font-bold">{value}</dd>
+      <dd className="text-display leading-tight font-bold">{value}</dd>
       <dd className={cn("text-sm", good ? "font-semibold text-primary" : "text-muted-foreground")}>{note}</dd>
     </div>
   );
@@ -46,7 +46,7 @@ function NeedsItem({
     >
       <span
         className={cn(
-          "flex items-center gap-2 text-[15px] font-bold [&_svg]:size-5",
+          "flex items-center gap-2 text-body font-bold [&_svg]:size-5",
           tone === "gold" && "text-[#6b4300]",
           tone === "grey" && "text-foreground/80",
           tone === "red" && "text-danger-ink",
@@ -55,7 +55,7 @@ function NeedsItem({
         {icon}
         {title}
       </span>
-      <span className="text-[28px] leading-none font-bold">{value}</span>
+      <span className="text-display leading-none font-bold">{value}</span>
       <span className="text-sm text-muted-foreground">{note}</span>
       {link}
     </li>
@@ -63,9 +63,9 @@ function NeedsItem({
 }
 
 const SOLID_LINK =
-  "inline-flex min-h-10 w-fit items-center rounded-[10px] bg-ledger px-3.5 text-[15px] font-bold text-white no-underline hover:bg-ledger/90";
+  "inline-flex min-h-10 w-fit items-center rounded-[10px] bg-ledger px-3.5 text-body font-bold text-white no-underline hover:bg-ledger/90";
 const OUTLINE_LINK =
-  "inline-flex min-h-10 w-fit items-center rounded-[10px] border-[1.5px] border-primary px-3.5 text-[15px] font-bold text-primary no-underline hover:bg-accent";
+  "inline-flex min-h-10 w-fit items-center rounded-[10px] border-[1.5px] border-primary px-3.5 text-body font-bold text-primary no-underline hover:bg-accent";
 
 /** What the whole platform looks like now, and what is waiting for an admin. */
 export function OverviewPage() {
@@ -191,7 +191,7 @@ export function OverviewPage() {
           </div>
           <ul className="flex flex-col gap-2.5">
             {plans.map((plan) => (
-              <li key={plan.code} className="flex items-center gap-2.5 text-[15px]">
+              <li key={plan.code} className="flex items-center gap-2.5 text-body">
                 <span
                   aria-hidden="true"
                   className={cn("size-3 rounded-[3px]", SPLIT_COLOUR[plan.code] ?? "bg-muted-foreground")}
@@ -209,7 +209,7 @@ export function OverviewPage() {
         <AdminCard
           title={text.overview.newest}
           action={
-            <Link to="/admin/businesses" className="text-[15px] font-bold">
+            <Link to="/admin/businesses" className="text-body font-bold">
               {text.overview.seeAll}
             </Link>
           }

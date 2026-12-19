@@ -39,8 +39,8 @@ function useAdminChange<V>(send: (variables: V) => Promise<AdminBusiness>, doneT
 function Fact({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="rounded-xl bg-muted/70 px-3.5 py-3">
-      <dt className="text-[13px] font-semibold text-muted-foreground">{label}</dt>
-      <dd className="mt-0.5 text-[17px] font-bold break-words">{children}</dd>
+      <dt className="text-meta font-semibold text-muted-foreground">{label}</dt>
+      <dd className="mt-0.5 text-lead font-bold break-words">{children}</dd>
     </div>
   );
 }
@@ -62,7 +62,7 @@ export function BusinessPage() {
   const back = (
     <Link
       to="/admin/businesses"
-      className="-ml-1 flex min-h-9 w-fit items-center gap-1 text-[15px] font-semibold text-marigold-text no-underline"
+      className="-ml-1 flex min-h-9 w-fit items-center gap-1 text-body font-semibold text-marigold-text no-underline"
     >
       <ChevronLeft aria-hidden="true" className="size-4.5" />
       {text.nav.businesses}
@@ -153,7 +153,7 @@ export function BusinessPage() {
             <ul className="flex flex-col gap-3">
               {Object.entries(billing.usage).map(([metric, usage]) => (
                 <li key={metric} className="flex flex-col gap-1.5">
-                  <span className="flex justify-between gap-3 text-[15px]">
+                  <span className="flex justify-between gap-3 text-body">
                     <span>{text.plans.limit[metric] ?? metric}</span>
                     <strong>
                       {format.number(usage.used)}
@@ -195,7 +195,7 @@ export function BusinessPage() {
                 aria-label={text.business.invoices}
                 className="-mx-4 overflow-x-auto focus-visible:outline-2 focus-visible:outline-ring md:-mx-5"
               >
-                <table className="w-full min-w-140 border-collapse text-[15px]">
+                <table className="w-full min-w-140 border-collapse text-body">
                   <thead>
                     <tr className="text-left text-sm text-muted-foreground">
                       <th scope="col" className="px-4 py-2 font-semibold md:px-5">
@@ -220,7 +220,7 @@ export function BusinessPage() {
                       <tr key={invoice.id} className="border-t border-muted">
                         <td className="px-4 py-2.5 md:px-5">
                           <span className="block font-bold">{invoice.number}</span>
-                          <span className="text-[13px] text-muted-foreground">{format.date(invoice.createdAt)}</span>
+                          <span className="text-meta text-muted-foreground">{format.date(invoice.createdAt)}</span>
                         </td>
                         <td className="px-2.5 py-2.5">
                           {invoice.kind === "UPGRADE"
@@ -231,7 +231,7 @@ export function BusinessPage() {
                         <td className="px-2.5 py-2.5">
                           <span
                             className={cn(
-                              "rounded-full px-2.5 py-0.5 text-[13px] font-bold",
+                              "rounded-full px-2.5 py-0.5 text-meta font-bold",
                               invoice.status === "PAID"
                                 ? "bg-accent text-accent-foreground"
                                 : "bg-muted text-foreground/80",
@@ -259,12 +259,12 @@ export function BusinessPage() {
                 <div className="flex items-center gap-3">
                   <span
                     aria-hidden="true"
-                    className="flex size-11 flex-none items-center justify-center rounded-full bg-accent text-lg font-bold text-accent-foreground"
+                    className="flex size-11 flex-none items-center justify-center rounded-full bg-accent text-lead font-bold text-accent-foreground"
                   >
                     {owner.name.slice(0, 1)}
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-[17px] font-bold break-words">{owner.name}</span>
+                    <span className="block text-lead font-bold break-words">{owner.name}</span>
                     <span className="text-sm text-muted-foreground">{text.business.userId(owner.userId)}</span>
                   </span>
                 </div>
@@ -273,7 +273,7 @@ export function BusinessPage() {
                     <li>
                       <a
                         href={`tel:${owner.phone}`}
-                        className="flex min-h-10 items-center gap-2.5 text-[15px] font-semibold no-underline"
+                        className="flex min-h-10 items-center gap-2.5 text-body font-semibold no-underline"
                       >
                         <Phone aria-hidden="true" className="size-4.5" />
                         {format.phone(owner.phone)}
@@ -284,7 +284,7 @@ export function BusinessPage() {
                     <li>
                       <a
                         href={`mailto:${owner.email}`}
-                        className="flex min-h-10 items-center gap-2.5 text-[15px] font-semibold break-all no-underline"
+                        className="flex min-h-10 items-center gap-2.5 text-body font-semibold break-all no-underline"
                       >
                         <Mail aria-hidden="true" className="size-4.5 flex-none" />
                         {owner.email}
@@ -349,7 +349,7 @@ function SuspendDialog({ id, name, onClose }: { id: string; name: string; onClos
         }
       }}
     >
-      <ul className="list-disc pl-5 text-[15px] leading-relaxed text-foreground/80">
+      <ul className="list-disc pl-5 text-body leading-relaxed text-foreground/80">
         {text.suspend.effects.map((effect) => (
           <li key={effect}>{effect}</li>
         ))}
@@ -460,7 +460,7 @@ function PlanDialog({ id, name, onClose }: { id: string; name: string; onClose: 
             <label
               key={plan.code}
               className={cn(
-                "flex min-h-12 cursor-pointer items-center gap-2 rounded-xl border-[1.5px] px-3 text-[15px]",
+                "flex min-h-12 cursor-pointer items-center gap-2 rounded-xl border-[1.5px] px-3 text-body",
                 chosen === plan.code ? "border-primary bg-accent font-bold" : "border-input",
               )}
             >

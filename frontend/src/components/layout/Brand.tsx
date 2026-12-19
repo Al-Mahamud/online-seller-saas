@@ -11,7 +11,7 @@ export function Brand({ large = false, onDark = false }: { large?: boolean; onDa
         className={cn(
           "flex items-center justify-center rounded-lg font-bold",
           onDark ? "bg-white text-primary" : "bg-primary text-primary-foreground",
-          large ? "size-9.5 text-xl" : "size-8 text-sm",
+          large ? "size-9.5 text-heading" : "size-8 text-sm",
         )}
       >
         C
@@ -19,7 +19,7 @@ export function Brand({ large = false, onDark = false }: { large?: boolean; onDa
       <span
         className={cn(
           onDark ? "text-white" : "text-foreground",
-          large ? "text-[22px] font-bold" : "text-base font-semibold",
+          large ? "text-title font-bold" : "text-base font-semibold",
         )}
       >
         {t("app.name")}

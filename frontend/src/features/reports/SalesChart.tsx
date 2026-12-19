@@ -37,7 +37,7 @@ export function SalesChart({
   return (
     <div className="flex flex-col gap-3 border-t pt-3">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
-        <h3 className="text-[15px] font-semibold">{t("today.lastSevenDays")}</h3>
+        <h3 className="text-body font-semibold">{t("today.lastSevenDays")}</h3>
         <p className="min-h-5 text-sm text-muted-foreground" aria-live="polite">
           {shown && dayText(shown)}
         </p>
@@ -70,8 +70,8 @@ export function SalesChart({
           <span
             key={row.key}
             className={cn(
-              "flex-1 text-center text-[13px] text-muted-foreground",
-              row.key === chosen && "font-bold text-foreground",
+              "flex-1 text-center text-meta text-muted-foreground",
+              row.key === chosen && "font-semibold text-foreground",
             )}
           >
             {format.weekday(row.key)}

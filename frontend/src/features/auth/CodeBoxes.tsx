@@ -28,7 +28,7 @@ export function CodeBoxes<T extends FieldValues>({
   const field = form.register(name);
   return (
     <div className="flex flex-col gap-1.5">
-      <Label htmlFor={id} className="text-[15px] leading-normal font-semibold">
+      <Label htmlFor={id} className="text-body leading-normal font-semibold">
         {label}
       </Label>
       <div className="group relative">
@@ -37,7 +37,7 @@ export function CodeBoxes<T extends FieldValues>({
             <span
               key={box}
               className={cn(
-                "flex h-14.5 items-center justify-center rounded-[10px] border-[1.5px] bg-card text-2xl font-semibold",
+                "flex h-14.5 items-center justify-center rounded-[10px] border-[1.5px] bg-card text-title font-semibold",
                 error ? "border-destructive" : "border-input",
                 box === Math.min(value.length, 5) &&
                   "group-has-focus:border-ring group-has-focus:ring-3 group-has-focus:ring-ring/50",

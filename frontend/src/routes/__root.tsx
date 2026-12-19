@@ -25,7 +25,7 @@ function NotFound() {
   const { t } = useTranslation();
   return (
     <main className="flex min-h-dvh flex-col items-center justify-center gap-3 p-6 text-center">
-      <h1 className="text-xl font-semibold">{t("page.notFound")}</h1>
+      <h1 className="text-heading font-semibold">{t("page.notFound")}</h1>
       <Link to="/" className="flex min-h-11 items-center font-semibold text-primary">
         {t("page.backToToday")}
       </Link>

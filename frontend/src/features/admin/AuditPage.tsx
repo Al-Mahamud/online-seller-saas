@@ -73,7 +73,7 @@ export function AuditEntries({ entries, withBusiness }: { entries: AuditEntry[];
           ) : null;
         return (
           <li key={entry.id} className="flex gap-3 border-t border-muted py-3 first:border-t-0">
-            <span className="w-17 flex-none pt-0.5 text-[13px] font-semibold text-muted-foreground md:w-19">
+            <span className="w-17 flex-none pt-0.5 text-meta font-semibold text-muted-foreground md:w-19">
               {format.time(entry.at)}
             </span>
             <span
@@ -86,7 +86,7 @@ export function AuditEntries({ entries, withBusiness }: { entries: AuditEntry[];
               {look.icon}
             </span>
             <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-              <p className="text-[15px] leading-relaxed break-words">
+              <p className="text-body leading-relaxed break-words">
                 <strong>{entry.adminName ?? text.audit.someone}</strong>{" "}
                 {text.audit.subjectFirst ? (
                   <>
@@ -149,7 +149,7 @@ export function AuditPage() {
         )}
         {byDay(data?.items ?? []).map(([day, entries]) => (
           <div key={day}>
-            <h2 className="mt-2.5 mb-1 font-bold">
+            <h2 className="mt-2.5 mb-1 font-semibold">
               {day === today ? text.audit.today(format.fullDate(day)) : format.fullDate(day)}
             </h2>
             <AuditEntries entries={entries} withBusiness />

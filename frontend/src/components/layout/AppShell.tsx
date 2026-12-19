@@ -20,7 +20,7 @@ const MORE_TAB: { to: LinkProps["to"]; label: NavLabel | "nav.more"; exact?: boo
 };
 
 const SIDE_LINK =
-  "flex min-h-10.5 flex-none items-center gap-2.75 rounded-[10px] px-2.5 text-[15.5px] text-white/90 no-underline hover:bg-white/8 hover:text-white focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-marigold-text data-[status=active]:bg-white/14 data-[status=active]:font-bold data-[status=active]:text-white [&_svg]:size-4.75 [&_svg]:flex-none [&_svg]:text-ledger-text data-[status=active]:[&_svg]:text-marigold-text";
+  "flex min-h-10.5 flex-none items-center gap-2.75 rounded-[10px] px-2.5 text-body text-white/90 no-underline hover:bg-white/8 hover:text-white focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-marigold-text data-[status=active]:bg-white/14 data-[status=active]:font-semibold data-[status=active]:text-white [&_svg]:size-4.75 [&_svg]:flex-none [&_svg]:text-ledger-text data-[status=active]:[&_svg]:text-marigold-text";
 
 const FLOATING_BUTTON =
   "fixed right-4.5 bottom-[calc(84px+env(safe-area-inset-bottom))] z-20 flex size-14 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-[0_6px_16px_rgba(23,32,27,0.18)] md:hidden";
@@ -66,7 +66,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             ))}
           {manage.length > 0 && (
             <>
-              <p className="mt-3.5 mb-1 px-2.5 text-[13px] font-semibold text-ledger-text">{t("nav.manage")}</p>
+              <p className="mt-3.5 mb-1 px-2.5 text-meta font-semibold text-ledger-text">{t("nav.manage")}</p>
               {manage.map((link) => (
                 <SideLink key={link.label} link={link} />
               ))}
@@ -117,7 +117,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             key={tab.label}
             to={tab.to}
             activeOptions={{ exact: tab.exact }}
-            className="flex h-17 items-center justify-center text-sm text-muted-foreground no-underline data-[status=active]:font-bold data-[status=active]:text-accent-foreground"
+            className="flex h-17 items-center justify-center text-sm text-muted-foreground no-underline data-[status=active]:font-semibold data-[status=active]:text-accent-foreground"
           >
             {t(tab.label)}
           </Link>

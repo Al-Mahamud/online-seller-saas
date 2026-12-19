@@ -22,7 +22,7 @@ const CustomerDialog = lazy(() => import("./CustomerDialog"));
 const route = getRouteApi("/_app/customers/$customerId");
 
 const ON_DARK_BUTTON =
-  "flex h-11.5 cursor-pointer items-center justify-center rounded-[10px] border-[1.5px] border-ledger-text px-3 text-[15px] font-semibold text-white no-underline hover:bg-white/10 hover:text-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-marigold-text";
+  "flex h-11.5 cursor-pointer items-center justify-center rounded-[10px] border-[1.5px] border-ledger-text px-3 text-body font-semibold text-white no-underline hover:bg-white/10 hover:text-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-marigold-text";
 
 function BackToCustomers({ className }: { className?: string }) {
   const { t } = useTranslation();
@@ -41,7 +41,7 @@ function Stat({ label, value, strong }: { label: string; value: string; strong?:
   return (
     <div>
       <dt className="text-sm text-ledger-text">{label}</dt>
-      <dd className={`text-[22px] leading-tight font-bold ${strong ? "text-marigold-text" : ""}`}>{value}</dd>
+      <dd className={`text-title leading-tight font-bold ${strong ? "text-marigold-text" : ""}`}>{value}</dd>
     </div>
   );
 }
@@ -79,7 +79,7 @@ export function CustomerPage() {
         <div aria-hidden="true" className="absolute inset-y-0 left-2.5 w-0.5 bg-marigold md:left-7" />
         <div className="min-w-0 flex-[1_1_320px]">
           <BackToCustomers className="text-marigold-text hover:text-marigold-text" />
-          <h1 className="text-[28px] leading-tight font-bold break-words md:text-[32px]">{customer.name}</h1>
+          <h1 className="text-display leading-tight font-semibold break-words md:text-display-lg">{customer.name}</h1>
           <p className="text-ledger-text">{format.phone(customer.phone)}</p>
           <dl className="mt-3 flex flex-wrap gap-x-7 gap-y-2">
             <Stat
@@ -121,7 +121,7 @@ export function CustomerPage() {
         <OrdersSection phone={customer.phone} />
         <aside className="flex flex-col gap-3.5">
           <section className="flex flex-col gap-3 rounded-[14px] border bg-card px-4.5 pt-3.5 pb-4">
-            <h2 className="text-[19px] font-bold">{t("customers.details")}</h2>
+            <h2 className="text-heading font-semibold">{t("customers.details")}</h2>
             <div>
               <p className="text-sm text-muted-foreground">{t("customers.phoneLabel")}</p>
               <a href={`tel:${customer.phone}`} className="block min-h-7 w-fit font-semibold text-primary">
@@ -143,14 +143,14 @@ export function CustomerPage() {
             {customer.note && (
               <div className="rounded-[10px] bg-warning px-3 py-2.5">
                 <p className="text-sm font-semibold text-warning-foreground">{t("customers.noteLabel")}</p>
-                <p className="text-[15px] break-words whitespace-pre-wrap">{customer.note}</p>
+                <p className="text-body break-words whitespace-pre-wrap">{customer.note}</p>
               </div>
             )}
           </section>
           {hasRole(business, "MANAGER") && can(business, "CUSTOMERS") && (
             <button
               type="button"
-              className="min-h-11.5 w-full cursor-pointer rounded-[10px] bg-destructive px-5 text-[15px] font-bold text-white hover:bg-danger-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destructive"
+              className="min-h-11.5 w-full cursor-pointer rounded-[10px] bg-destructive px-5 text-body font-bold text-white hover:bg-danger-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destructive"
               onClick={() => {
                 setProblem(undefined);
                 setDialog("delete");
@@ -195,7 +195,7 @@ function OrdersSection({ phone }: { phone: string }) {
   return (
     <div ref={top} className="flex min-w-0 scroll-mt-16 flex-col gap-3.5 md:scroll-mt-4">
       <section className="overflow-hidden rounded-[14px] border bg-card">
-        <h2 className="px-5 py-3.25 text-[19px] font-bold max-md:px-4">{t("customers.orders")}</h2>
+        <h2 className="px-5 py-3.25 text-heading font-semibold max-md:px-4">{t("customers.orders")}</h2>
         {orders.isSuccess && items.length === 0 && (
           <div className="flex flex-col items-start gap-2 border-t px-5 pt-3.5 pb-4.5 max-md:px-4">
             <p>{t("customers.noOrders")}</p>

@@ -15,7 +15,7 @@ const STYLES: Record<OrderStatus, string> = {
 export function StatusBadge({ status }: { status: OrderStatus }) {
   const { t } = useTranslation();
   return (
-    <span className={cn("inline-block rounded-full px-2.5 text-[13px] font-semibold", STYLES[status])}>
+    <span className={cn("inline-block rounded-full px-2.5 text-meta font-semibold", STYLES[status])}>
       {t(`orderStatus.${status}`)}
     </span>
   );

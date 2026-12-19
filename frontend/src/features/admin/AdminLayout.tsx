@@ -12,7 +12,7 @@ import { metricsQuery } from "./api";
 import { useAdminTexts } from "./texts";
 
 const SIDE_LINK =
-  "flex min-h-11 flex-none items-center gap-2.75 rounded-[10px] px-2.5 text-[15.5px] text-white/90 no-underline hover:bg-white/8 hover:text-white focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-marigold-text data-[status=active]:bg-white/14 data-[status=active]:font-bold data-[status=active]:text-white [&_svg]:size-4.75 [&_svg]:flex-none [&_svg]:text-ledger-text data-[status=active]:[&_svg]:text-marigold-text";
+  "flex min-h-11 flex-none items-center gap-2.75 rounded-[10px] px-2.5 text-body text-white/90 no-underline hover:bg-white/8 hover:text-white focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-marigold-text data-[status=active]:bg-white/14 data-[status=active]:font-bold data-[status=active]:text-white [&_svg]:size-4.75 [&_svg]:flex-none [&_svg]:text-ledger-text data-[status=active]:[&_svg]:text-marigold-text";
 
 function Brand() {
   const text = useAdminTexts();
@@ -20,12 +20,12 @@ function Brand() {
     <span className="flex items-center gap-2.5">
       <span
         aria-hidden="true"
-        className="flex size-9 flex-none items-center justify-center rounded-[10px] bg-marigold-text text-lg font-bold text-ledger"
+        className="flex size-9 flex-none items-center justify-center rounded-[10px] bg-marigold-text text-lead font-bold text-ledger"
       >
         {text.brand.slice(0, 1)}
       </span>
-      <span className="text-xl font-bold">{text.brand}</span>
-      <span className="rounded-full border-[1.5px] border-marigold-text px-2.5 text-[13px] leading-5.5 font-bold text-marigold-text">
+      <span className="text-heading font-bold">{text.brand}</span>
+      <span className="rounded-full border-[1.5px] border-marigold-text px-2.5 text-meta leading-5.5 font-bold text-marigold-text">
         {text.title}
       </span>
     </span>
@@ -52,7 +52,7 @@ function AdminLinks({ onPick }: { onPick?: () => void }) {
         <Landmark aria-hidden="true" />
         <span className="flex-1">{text.nav.invoices}</span>
         {waiting > 0 && (
-          <span className="flex h-5.5 min-w-5.5 items-center justify-center rounded-full bg-marigold-text px-1.5 text-[13px] font-bold text-ledger">
+          <span className="flex h-5.5 min-w-5.5 items-center justify-center rounded-full bg-marigold-text px-1.5 text-meta font-bold text-ledger">
             {format.number(waiting)}
           </span>
         )}
@@ -90,7 +90,7 @@ function AdminFooter({ onPick }: { onPick?: () => void }) {
         </span>
         <span className="min-w-0 flex-1">
           <span className="block truncate text-sm font-bold">{me.name}</span>
-          <span className="block text-[13px] text-ledger-text">{text.role}</span>
+          <span className="block text-meta text-ledger-text">{text.role}</span>
         </span>
         <button
           type="button"
@@ -191,7 +191,7 @@ function Gate() {
   const signOut = useSignOut();
   return (
     <div className="flex max-w-xl flex-col items-start gap-3 px-1 pt-4 md:px-2">
-      <h1 className="text-2xl font-bold tracking-tight">{text.gate.title}</h1>
+      <h1 className="text-display leading-tight font-semibold">{text.gate.title}</h1>
       <p>{me.twoFactorEnabled ? text.gate.signInAgain : text.gate.off}</p>
       {me.twoFactorEnabled ? (
         <Button disabled={signOut.isPending} onClick={() => signOut.mutate()}>

@@ -162,7 +162,7 @@ export default function RecordDamageDialog({ onClose }: { onClose: () => void })
       onClose={onClose}
     >
       <div className="flex flex-col gap-1.5">
-        <p className="text-[15px] font-semibold">{t("damages.dialog.which")}</p>
+        <p className="text-body font-semibold">{t("damages.dialog.which")}</p>
         <SearchBox
           label={t("damages.dialog.which")}
           hint={t("damages.dialog.whichHint")}
@@ -192,12 +192,12 @@ export default function RecordDamageDialog({ onClose }: { onClose: () => void })
       </div>
 
       {lines.length === 0 ? (
-        <p className="rounded-xl border-[1.5px] border-dashed px-4 py-4 text-center text-[15px] text-muted-foreground">
+        <p className="rounded-xl border-[1.5px] border-dashed px-4 py-4 text-center text-body text-muted-foreground">
           {t("damages.dialog.empty")}
         </p>
       ) : (
         <section aria-labelledby={`${id}-lines`}>
-          <h3 id={`${id}-lines`} className="mb-1.5 text-[17px] font-bold">
+          <h3 id={`${id}-lines`} className="mb-1.5 text-lead font-semibold">
             {t("damages.dialog.howMany")}
           </h3>
           <ul className="rounded-xl border">
@@ -209,7 +209,7 @@ export default function RecordDamageDialog({ onClose }: { onClose: () => void })
                 <li key={line.variantId} className={cn("flex flex-col gap-1.5 px-3 py-2.5", index > 0 && "border-t")}>
                   <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
                     <div className="min-w-0 flex-[1_1_180px]">
-                      <Label htmlFor={inputId} className="block text-[15px] font-bold break-words">
+                      <Label htmlFor={inputId} className="block text-body font-bold break-words">
                         {line.name}
                       </Label>
                       <p className="text-sm text-muted-foreground">
@@ -232,7 +232,7 @@ export default function RecordDamageDialog({ onClose }: { onClose: () => void })
                         aria-label={t("damages.dialog.quantityOf", { name: line.name })}
                         aria-invalid={tried && result.state === "bad" ? true : undefined}
                         aria-describedby={result.state === "bad" ? problemId : undefined}
-                        className="h-11 w-14 text-center text-[17px] font-bold"
+                        className="h-11 w-14 text-center text-lead font-bold"
                         value={line.quantity}
                         onChange={(event) => change(line.variantId, event.target.value)}
                       />
@@ -283,7 +283,7 @@ export default function RecordDamageDialog({ onClose }: { onClose: () => void })
       )}
 
       <fieldset className="min-w-0">
-        <legend className="mb-1.5 text-[15px] font-semibold">{t("damages.dialog.what")}</legend>
+        <legend className="mb-1.5 text-body font-semibold">{t("damages.dialog.what")}</legend>
         <div className="flex flex-wrap gap-1.5">
           {DAMAGE_REASONS.map((option) => (
             <button
@@ -291,7 +291,7 @@ export default function RecordDamageDialog({ onClose }: { onClose: () => void })
               type="button"
               aria-pressed={reason === option}
               className={cn(
-                "min-h-11 cursor-pointer rounded-full border-[1.5px] px-3.5 text-[15px] font-semibold focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                "min-h-11 cursor-pointer rounded-full border-[1.5px] px-3.5 text-body font-semibold focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring",
                 reason === option
                   ? "border-primary bg-primary text-primary-foreground"
                   : "border-input bg-card hover:bg-muted",
@@ -308,7 +308,7 @@ export default function RecordDamageDialog({ onClose }: { onClose: () => void })
       </fieldset>
 
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor={`${id}-note`} className="text-[15px] font-semibold">
+        <Label htmlFor={`${id}-note`} className="text-body font-semibold">
           {t("damages.dialog.note")}
         </Label>
         <Textarea
@@ -354,7 +354,7 @@ function Match({
         onClick={onToggle}
       >
         <span className="min-w-0">
-          <span className="block text-[15px] font-semibold break-words">{product.name}</span>
+          <span className="block text-body font-semibold break-words">{product.name}</span>
           <span className="block text-sm text-muted-foreground">
             {t("damages.dialog.inStock", { count: format.number(product.available) })}
           </span>
@@ -374,14 +374,14 @@ function Match({
                   onClick={() => onAdd(detail.data, variant)}
                 >
                   <span className="min-w-0">
-                    <span className="block text-[15px] break-words">{variant.label || product.name}</span>
+                    <span className="block text-body break-words">{variant.label || product.name}</span>
                     <span className="block text-sm text-muted-foreground">
                       {t("damages.dialog.inStock", { count: format.number(variant.available) })}
                     </span>
                   </span>
                   <span
                     className={cn(
-                      "flex-none text-[15px] font-bold",
+                      "flex-none text-body font-bold",
                       added || variant.available < 1 ? "text-muted-foreground" : "text-primary",
                     )}
                   >

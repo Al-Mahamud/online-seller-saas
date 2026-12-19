@@ -54,12 +54,12 @@ export function PlansPage() {
           >
             <div className="flex items-start justify-between gap-2.5">
               <div className="min-w-0">
-                <h2 className="text-[22px] font-bold break-words">{plan.nameBn}</h2>
+                <h2 className="text-title font-semibold break-words">{plan.nameBn}</h2>
                 <p className="text-sm text-muted-foreground">{plan.nameEn}</p>
               </div>
               <span
                 className={cn(
-                  "rounded-full px-2.5 text-[13px] leading-6 font-bold whitespace-nowrap",
+                  "rounded-full px-2.5 text-meta leading-6 font-bold whitespace-nowrap",
                   plan.isPublic ? "bg-accent text-accent-foreground" : "bg-muted text-foreground/80",
                 )}
               >
@@ -67,8 +67,8 @@ export function PlansPage() {
               </span>
             </div>
             <p className="flex items-baseline gap-1.5">
-              <span className="text-[32px] leading-none font-bold">{format.taka(plan.priceMonthly)}</span>
-              <span className="text-[15px] text-muted-foreground">
+              <span className="text-display-lg leading-none font-bold">{format.taka(plan.priceMonthly)}</span>
+              <span className="text-body text-muted-foreground">
                 {plan.priceMonthly > 0 ? text.plans.perMonth : text.plans.free}
               </span>
             </p>
@@ -79,12 +79,12 @@ export function PlansPage() {
             )}
             <dl className="flex flex-col">
               {SHOWN.map((metric) => (
-                <div key={metric} className="flex justify-between gap-2.5 border-t border-muted py-2 text-[15px]">
+                <div key={metric} className="flex justify-between gap-2.5 border-t border-muted py-2 text-body">
                   <dt className="text-foreground/80">{text.plans.limit[metric]}</dt>
                   <dd className="font-bold">{limitText(plan.limits[metric])}</dd>
                 </div>
               ))}
-              <div className="flex justify-between gap-2.5 border-t border-muted py-2 text-[15px]">
+              <div className="flex justify-between gap-2.5 border-t border-muted py-2 text-body">
                 <dt className="text-foreground/80">{text.plans.limit.report_days}</dt>
                 <dd className="font-bold">
                   {plan.limits.report_days === null || plan.limits.report_days === undefined
@@ -92,14 +92,14 @@ export function PlansPage() {
                     : text.plans.reports(format.number(plan.limits.report_days))}
                 </dd>
               </div>
-              <div className="flex justify-between gap-2.5 border-t border-muted py-2 text-[15px]">
+              <div className="flex justify-between gap-2.5 border-t border-muted py-2 text-body">
                 <dt className="text-foreground/80">{text.plans.downloads}</dt>
                 <dd className="font-bold">{plan.exports ? text.plans.yes : text.plans.no}</dd>
               </div>
             </dl>
             <Button
               variant="outline"
-              className="mt-auto h-11 rounded-xl border-[1.5px] border-primary text-[15px] font-bold text-primary"
+              className="mt-auto h-11 rounded-xl border-[1.5px] border-primary text-body font-bold text-primary"
               aria-label={`${text.plans.edit}: ${plan.nameEn}`}
               aria-expanded={editing?.code === plan.code}
               onClick={() => setEditing(plan)}
@@ -194,7 +194,7 @@ function PlanEditor({ plan, onClose }: { plan: AdminPlan; onClose: () => void })
       className="flex scroll-mb-6 flex-col gap-3.5 rounded-2xl border-2 border-primary bg-card p-4.5 md:p-5"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2.5">
-        <h2 id="plan-editor" className="text-lg font-bold">
+        <h2 id="plan-editor" className="text-lead font-semibold">
           {text.plans.editing(plan.nameEn)}
         </h2>
         <p className="text-sm text-muted-foreground">{text.plans.limitsHint}</p>
@@ -258,10 +258,10 @@ function PlanEditor({ plan, onClose }: { plan: AdminPlan; onClose: () => void })
         </Label>
       </div>
       <div className="flex justify-end gap-2">
-        <Button variant="ghost" className="h-11 px-4 text-[15px] font-bold" onClick={onClose}>
+        <Button variant="ghost" className="h-11 px-4 text-body font-bold" onClick={onClose}>
           {text.plans.cancel}
         </Button>
-        <Button className="h-11 px-4.5 text-[15px] font-bold" disabled={save.isPending} onClick={submit}>
+        <Button className="h-11 px-4.5 text-body font-bold" disabled={save.isPending} onClick={submit}>
           {text.plans.save}
         </Button>
       </div>

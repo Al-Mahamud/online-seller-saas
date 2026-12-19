@@ -57,7 +57,7 @@ function Step({ mark, title, children }: { mark: Mark; title: string; children?:
         <span aria-hidden="true" className="my-1.5 w-0.5 flex-1 bg-border group-last:hidden" />
       </div>
       <div className="min-w-0 flex-1 pb-6 group-last:pb-0">
-        <p className={cn("mt-0.5 text-[17px] font-bold", mark === "ours" && "text-[#3E4842]")}>{title}</p>
+        <p className={cn("mt-0.5 text-lead font-bold", mark === "ours" && "text-[#3E4842]")}>{title}</p>
         {children}
       </div>
     </li>
@@ -100,10 +100,10 @@ function PayCard({ mark, title, children }: { mark: ReactNode; title: string; ch
       <header className="flex items-center gap-3.5 border-b px-5 py-4 sm:px-6 sm:py-5">
         {mark}
         <div className="min-w-0">
-          <h2 id={id} className="text-lg leading-snug font-bold sm:text-xl">
+          <h2 id={id} className="text-lead leading-snug font-semibold sm:text-heading">
             {title}
           </h2>
-          <p className="mt-0.5 text-sm text-muted-foreground sm:text-[15px]">{loose("pay.invoice.howTo")}</p>
+          <p className="mt-0.5 text-sm text-muted-foreground sm:text-body">{loose("pay.invoice.howTo")}</p>
         </div>
       </header>
       <div className="p-5 sm:p-6">{children}</div>
@@ -175,7 +175,7 @@ function SendMoneyCard({ invoice, owner }: { invoice: Invoice; owner: boolean })
         <span
           aria-hidden="true"
           className={cn(
-            "flex size-11 flex-none items-center justify-center rounded-xl text-lg font-bold text-white",
+            "flex size-11 flex-none items-center justify-center rounded-xl text-lead font-bold text-white",
             WALLET_MARK[lower],
           )}
         >
@@ -189,7 +189,7 @@ function SendMoneyCard({ invoice, owner }: { invoice: Invoice; owner: boolean })
             <div className="flex min-w-0 flex-1 flex-col gap-1.5">
               <span className="text-sm text-muted-foreground">{loose("pay.invoice.number", { wallet })}</span>
               <div className="flex flex-wrap items-center justify-between gap-2 sm:justify-start sm:gap-3">
-                <span className="text-[22px] font-bold tracking-wide whitespace-nowrap tabular-nums sm:text-[28px]">
+                <span className="text-title font-bold tracking-wide whitespace-nowrap tabular-nums sm:text-display">
                   {spaced(sendMoney.number)}
                 </span>
                 <CopyButton value={sendMoney.number} />
@@ -226,7 +226,7 @@ function SendMoneyCard({ invoice, owner }: { invoice: Invoice; owner: boolean })
         <ReferenceStep number={invoice.number} mark={{ number: format.number(2) }} />
         <Step mark={given ? "done" : { number: format.number(3) }} title={loose("pay.sendMoney.step2")}>
           {given ? (
-            <div className="mt-2 flex flex-wrap items-center justify-between gap-2.5 rounded-xl bg-accent px-3.5 py-2.5 text-[15px] text-accent-foreground">
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-2.5 rounded-xl bg-accent px-3.5 py-2.5 text-body text-accent-foreground">
               <p role="status" className="min-w-0 break-words">
                 {loose("pay.sendMoney.given", { trxId: invoice.trxId })}
               </p>
@@ -269,7 +269,7 @@ function SendMoneyCard({ invoice, owner }: { invoice: Invoice; owner: boolean })
                   aria-invalid={error ? true : undefined}
                   aria-describedby={error ? `${fieldId}-error` : undefined}
                   onChange={(event) => setTrxId(event.target.value)}
-                  className="rounded-xl text-[17px] tracking-wide sm:flex-1"
+                  className="rounded-xl text-lead tracking-wide sm:flex-1"
                 />
                 <Button type="submit" disabled={give.isPending} className="h-12 rounded-xl px-5 font-bold md:h-11">
                   {loose("pay.sendMoney.send")}
@@ -319,7 +319,7 @@ function BankTransferCard({ invoice, online }: { invoice: Invoice; online: boole
           <div className="mt-3 flex flex-col gap-1.5 rounded-xl bg-background p-3.5 sm:p-4">
             <span className="text-sm text-muted-foreground">{loose("pay.invoice.account")}</span>
             <div className="flex items-start justify-between gap-2.5">
-              <p className="min-w-0 text-[15px] leading-relaxed font-semibold break-words whitespace-pre-wrap">
+              <p className="min-w-0 text-body leading-relaxed font-semibold break-words whitespace-pre-wrap">
                 {invoice.bankTransfer}
               </p>
               <CopyButton value={invoice.bankTransfer} />
@@ -332,7 +332,7 @@ function BankTransferCard({ invoice, online }: { invoice: Invoice; online: boole
         </Step>
       </ol>
       {online && (
-        <p className="mt-5 rounded-xl bg-accent px-3.5 py-3 text-[15px] text-accent-foreground">
+        <p className="mt-5 rounded-xl bg-accent px-3.5 py-3 text-body text-accent-foreground">
           {t("billing.payOnlineInstead")}
         </p>
       )}
@@ -410,14 +410,14 @@ export function InvoicePage() {
         >
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-[13px] text-muted-foreground">{loose("pay.invoice.label")}</p>
-              <h1 id="invoice-number" className="text-xl font-bold tracking-wide">
+              <p className="text-meta text-muted-foreground">{loose("pay.invoice.label")}</p>
+              <h1 id="invoice-number" className="text-heading font-semibold tracking-wide">
                 {invoice.number}
               </h1>
             </div>
             <span
               className={cn(
-                "flex flex-none items-center gap-1.5 rounded-full px-3 py-0.5 text-[13px] font-bold",
+                "flex flex-none items-center gap-1.5 rounded-full px-3 py-0.5 text-meta font-bold",
                 paid
                   ? "bg-accent text-accent-foreground"
                   : open
@@ -433,20 +433,20 @@ export function InvoicePage() {
               {t(`billing.invoiceStatus.${invoice.status}` as "billing.invoiceStatus.PAID")}
             </span>
           </div>
-          <p className="mt-4 text-[34px] leading-tight font-bold sm:text-4xl">{format.taka(invoice.amount)}</p>
+          <p className="mt-4 text-display-lg leading-tight font-bold sm:text-figure">{format.taka(invoice.amount)}</p>
           <p className="text-sm text-muted-foreground">
             {paid && invoice.paidAt
               ? t("billing.paidOn", { date: format.date(invoice.paidAt), how })
               : `${t("billing.openSince", { date: format.date(invoice.createdAt) })} · ${how}`}
           </p>
-          <dl className="mt-4 border-t pt-1 text-[15px]">
+          <dl className="mt-4 border-t pt-1 text-body">
             {rows.map(([label, value]) => (
               <div key={label} className="flex justify-between gap-3 border-b border-muted py-2.5">
                 <dt className="text-muted-foreground">{label}</dt>
                 <dd className="text-right font-semibold break-words">{value}</dd>
               </div>
             ))}
-            <div className="flex justify-between gap-3 pt-3 text-[17px] font-bold">
+            <div className="flex justify-between gap-3 pt-3 text-lead font-bold">
               <dt>{t("billing.totalWithVat")}</dt>
               <dd>{format.taka(invoice.amount)}</dd>
             </div>
@@ -465,7 +465,7 @@ export function InvoicePage() {
         {open && !paying && (
           <p
             role="status"
-            className="rounded-xl bg-warning px-3.5 py-3 text-[15px] font-semibold text-warning-foreground"
+            className="rounded-xl bg-warning px-3.5 py-3 text-body font-semibold text-warning-foreground"
           >
             {t("billing.gatewayNotDone")}
           </p>

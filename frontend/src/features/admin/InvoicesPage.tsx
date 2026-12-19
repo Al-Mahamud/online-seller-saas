@@ -77,7 +77,7 @@ export function InvoicesPage() {
               aria-pressed={option.id === tab}
               onClick={() => void navigate({ search: { tab: option.id }, replace: true })}
               className={cn(
-                "h-10 cursor-pointer rounded-[9px] px-4 text-[15px] font-bold",
+                "h-10 cursor-pointer rounded-[9px] px-4 text-body font-bold",
                 option.id === tab ? "bg-card text-ledger" : "text-white hover:bg-white/8",
               )}
             >
@@ -117,18 +117,18 @@ export function InvoicesPage() {
                       <Link
                         to="/admin/businesses/$businessId"
                         params={{ businessId: invoice.businessId }}
-                        className="text-[17px] font-bold break-words text-foreground no-underline hover:underline"
+                        className="text-lead font-bold break-words text-foreground no-underline hover:underline"
                       >
                         {invoice.businessName}
                       </Link>
-                      <span className="text-[15px] text-foreground/80">{what(invoice)}</span>
+                      <span className="text-body text-foreground/80">{what(invoice)}</span>
                       <span className="text-sm text-muted-foreground">
                         {text.invoice.payBy[invoice.payBy] ?? invoice.payBy}
                         {invoice.payBy !== "BANK_TRANSFER" &&
                           ` · ${invoice.trxId ? text.invoices.trxId(invoice.trxId) : text.invoices.noTrxId}`}
                       </span>
                     </div>
-                    <span className="text-[26px] font-bold">{format.taka(invoice.amount)}</span>
+                    <span className="text-display font-bold">{format.taka(invoice.amount)}</span>
                     {!paid && (
                       <button
                         type="button"
@@ -212,12 +212,12 @@ function MarkPaidDialog({ invoice, what, onClose }: { invoice: AdminInvoice; wha
     >
       <dl className="grid grid-cols-2 gap-2">
         <div className="rounded-[10px] bg-muted/70 px-3 py-2.5">
-          <dt className="text-[13px] text-muted-foreground">{text.invoices.amount}</dt>
-          <dd className="text-lg font-bold">{format.taka(invoice.amount)}</dd>
+          <dt className="text-meta text-muted-foreground">{text.invoices.amount}</dt>
+          <dd className="text-lead font-bold">{format.taka(invoice.amount)}</dd>
         </div>
         <div className="rounded-[10px] bg-muted/70 px-3 py-2.5">
-          <dt className="text-[13px] text-muted-foreground">{text.invoices.askedOn}</dt>
-          <dd className="text-lg font-bold">{format.date(invoice.createdAt)}</dd>
+          <dt className="text-meta text-muted-foreground">{text.invoices.askedOn}</dt>
+          <dd className="text-lead font-bold">{format.date(invoice.createdAt)}</dd>
         </div>
       </dl>
       <p className="-mt-1 text-sm text-muted-foreground">{what}</p>

@@ -12,7 +12,7 @@ interface Labelled {
 function Around({ id, label, hint, error, children }: Labelled & { id: string; children: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <Label htmlFor={id} className="text-[15px] leading-normal font-semibold">
+      <Label htmlFor={id} className="text-body leading-normal font-semibold">
         {label}
       </Label>
       {children}

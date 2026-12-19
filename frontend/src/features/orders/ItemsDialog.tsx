@@ -107,7 +107,7 @@ export default function ItemsDialog({
               <ChevronLeft aria-hidden="true" className="size-6" />
             </Button>
           )}
-          <DialogTitle className="min-w-0 flex-1 pl-2 text-xl font-bold md:pl-0 md:text-[22px]">
+          <DialogTitle className="min-w-0 flex-1 pl-2 text-heading font-semibold md:pl-0 md:text-title">
             <span className={cn(activeId && "max-md:hidden")}>{titleText}</span>
             {activeId && <span className="md:hidden">{product?.name}</span>}
           </DialogTitle>
@@ -154,7 +154,7 @@ export default function ItemsDialog({
             {product && (
               <>
                 <div className="flex-none px-3.5 pt-3 pb-2 md:px-5 md:pt-4 md:pb-2.5">
-                  <h3 className="font-bold max-md:sr-only md:text-[19px]">{product.name}</h3>
+                  <h3 className="font-semibold max-md:sr-only md:text-heading">{product.name}</h3>
                   <p className="text-sm text-muted-foreground">{t("orders.picker.chooseVariants")}</p>
                 </div>
                 <ul className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto px-3.5 pb-3 md:px-3">
@@ -201,7 +201,7 @@ export default function ItemsDialog({
         </div>
 
         <div className="flex flex-none flex-col gap-2 border-t px-3.5 pt-2.5 pb-[calc(14px+env(safe-area-inset-bottom))] md:flex-row md:items-center md:justify-end md:gap-2.5 md:px-5 md:py-3">
-          <span role="status" className="text-[15px] font-semibold md:mr-auto md:text-base">
+          <span role="status" className="text-body font-semibold md:mr-auto md:text-base">
             {picked.length > 0
               ? t("orders.selected", { count: format.number(picked.length) })
               : t("orders.picker.nonePicked")}
@@ -215,7 +215,7 @@ export default function ItemsDialog({
             </Button>
           </DialogClose>
           <Button
-            className="h-13 rounded-[10px] px-5.5 text-lg font-bold md:h-11.5 md:min-w-30 md:text-[17px]"
+            className="h-13 rounded-[10px] px-5.5 text-lead font-bold md:h-11.5 md:min-w-30 md:text-lead"
             disabled={picked.length === 0}
             onClick={() => onDone(picked)}
           >

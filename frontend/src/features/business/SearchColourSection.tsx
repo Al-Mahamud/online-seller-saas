@@ -35,7 +35,7 @@ export function SearchColourChoice({
               key={theme}
               className={cn(
                 "flex cursor-pointer flex-col gap-2.5 rounded-[14px] border-[1.5px] p-3 has-focus-visible:ring-3 has-focus-visible:ring-ring/50 has-disabled:cursor-default",
-                on ? "border-primary bg-[#F3F9F6]" : "border-input bg-card hover:bg-muted",
+                on ? "border-primary bg-mint-hover" : "border-input bg-card hover:bg-muted",
                 !canChange && !on && "hidden",
               )}
             >

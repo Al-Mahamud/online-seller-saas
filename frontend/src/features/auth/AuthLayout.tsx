@@ -23,7 +23,7 @@ export function SimpleFrame({ children }: { children: React.ReactNode }) {
 export function AuthHeading({ title, children }: { title: string; children?: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <h1 className="text-[28px] leading-snug font-bold">{title}</h1>
+      <h1 className="text-display leading-snug font-semibold">{title}</h1>
       {children && <p className="text-muted-foreground">{children}</p>}
     </div>
   );
@@ -54,13 +54,13 @@ function LedgerPanel() {
             <div key={row.title} className="flex min-h-18 items-center border-t border-ledger-line">
               <span
                 aria-hidden="true"
-                className="flex-[0_0_4.5rem] text-center text-[17px] font-semibold text-marigold-text"
+                className="flex-[0_0_4.5rem] text-center text-lead font-semibold text-marigold-text"
               >
                 {format.number(index + 1)}
               </span>
               <div className="py-2 pr-14 pl-6">
-                <p className="text-lg font-semibold">{row.title}</p>
-                <p className="text-[15px] text-ledger-text">{row.note}</p>
+                <p className="text-lead font-semibold">{row.title}</p>
+                <p className="text-body text-ledger-text">{row.note}</p>
               </div>
             </div>
           ))}
@@ -113,14 +113,14 @@ export function AuthPage({
         )}
       >
         <div className="flex flex-col gap-1 px-5.5 pt-5 pb-7 text-white min-[880px]:gap-1.5 min-[880px]:px-0 min-[880px]:pt-0 min-[880px]:text-foreground">
-          <h1 className="text-[30px] leading-[1.3] font-bold min-[880px]:text-[34px]">{title}</h1>
+          <h1 className="text-display leading-[1.3] font-semibold min-[880px]:text-display-lg">{title}</h1>
           {description && (
-            <p className="leading-normal text-ledger-text min-[880px]:text-[17px] min-[880px]:text-muted-foreground">
+            <p className="leading-normal text-ledger-text min-[880px]:text-lead min-[880px]:text-muted-foreground">
               {description}
             </p>
           )}
         </div>
-        <div className="relative flex flex-1 flex-col gap-4.5 rounded-t-3xl bg-card px-5.5 pt-6.5 pb-6 min-[880px]:flex-none min-[880px]:rounded-none min-[880px]:p-0 [&_[data-slot=input]]:h-13 [&_[data-slot=input]]:rounded-[10px] [&_[data-slot=input]]:border-[1.5px] [&_[data-slot=input]]:text-[17px]">
+        <div className="relative flex flex-1 flex-col gap-4.5 rounded-t-3xl bg-card px-5.5 pt-6.5 pb-6 min-[880px]:flex-none min-[880px]:rounded-none min-[880px]:p-0 [&_[data-slot=input]]:h-13 [&_[data-slot=input]]:rounded-[10px] [&_[data-slot=input]]:border-[1.5px] [&_[data-slot=input]]:text-lead">
           {children}
         </div>
       </div>
@@ -144,12 +144,12 @@ export function StepBar({ step }: { step: 1 | 2 }) {
 }
 
 /** The main button of these pages. */
-export const authButton = "h-13 rounded-[10px] text-lg font-semibold";
+export const authButton = "h-13 rounded-[10px] text-lead font-semibold";
 
 /** A way out of a problem, on the line of a field's label. */
 export function LabelLink({ to, children }: { to: "/forgot-password" | "/forgot-user-id"; children: React.ReactNode }) {
   return (
-    <Button variant="link" className="-my-2.5 px-0 text-[15px] font-semibold" asChild>
+    <Button variant="link" className="-my-2.5 px-0 text-body font-semibold" asChild>
       <Link to={to}>{children}</Link>
     </Button>
   );

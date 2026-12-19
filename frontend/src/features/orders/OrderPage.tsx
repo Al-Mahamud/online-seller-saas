@@ -24,11 +24,11 @@ type DialogName = "ship" | "deliver" | "failed" | "return" | "payment" | "cancel
 
 const CARD = "flex flex-col gap-2.5 rounded-[14px] border bg-card p-3.5 md:px-5 md:py-4";
 const MAIN_ACTION = cn(
-  "h-13 cursor-pointer rounded-[10px] bg-marigold-text px-4.5 text-lg font-bold text-ledger hover:bg-marigold disabled:opacity-60 md:h-11.5 md:text-base",
+  "h-13 cursor-pointer rounded-[10px] bg-marigold-text px-4.5 text-lead font-semibold text-ledger hover:bg-marigold disabled:opacity-60 md:h-11.5 md:text-base",
   ON_DARK_FOCUS,
 );
 const SECOND_ACTION = cn(
-  "h-11.5 cursor-pointer rounded-[10px] border-[1.5px] border-ledger-text px-3.5 text-base font-semibold text-white hover:bg-white/10 disabled:opacity-60 md:text-[15px]",
+  "h-11.5 cursor-pointer rounded-[10px] border-[1.5px] border-ledger-text px-3.5 text-base font-semibold text-white hover:bg-white/10 disabled:opacity-60 md:text-body",
   ON_DARK_FOCUS,
 );
 const FLOW: OrderStatus[] = ["DRAFT", "CONFIRMED", "PACKED", "SHIPPED", "DELIVERED"];
@@ -124,7 +124,7 @@ export function OrderPage() {
       )}
     </div>
   );
-  const smallButton = "h-11 rounded-[10px] border-[1.5px] text-[15px] font-semibold max-md:h-12 max-md:text-base";
+  const smallButton = "h-11 rounded-[10px] border-[1.5px] text-body font-semibold max-md:h-12 max-md:text-base";
   const tools = (
     <>
       {payable && (
@@ -167,12 +167,12 @@ export function OrderPage() {
               <BackToOrders />
             </div>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <h1 className="text-[28px] leading-tight font-bold md:text-[32px]">
+              <h1 className="text-display leading-tight font-semibold md:text-display-lg">
                 {format.orderNumber(order.numberLabel)}
               </h1>
               <StatusBadge status={order.status} />
             </div>
-            <p className="text-[15px] max-md:text-ledger-text md:text-muted-foreground">
+            <p className="text-body max-md:text-ledger-text md:text-muted-foreground">
               {format.dateTime(order.createdAt)}
             </p>
           </div>
@@ -210,7 +210,7 @@ export function OrderPage() {
         {(editable || order.status === "PACKED") && (
           <button
             type="button"
-            className="min-h-12 w-full cursor-pointer rounded-[10px] bg-destructive px-5 text-base font-bold text-white hover:bg-danger-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destructive md:min-h-11.5 md:w-fit md:self-end"
+            className="min-h-12 w-full cursor-pointer rounded-[10px] bg-destructive px-5 text-base font-semibold text-white hover:bg-danger-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destructive md:min-h-11.5 md:w-fit md:self-end"
             onClick={() => setDialog("cancel")}
           >
             {t("orders.cancel")}
@@ -282,7 +282,7 @@ function Progress({ order }: { order: Order }) {
           ))}
         </div>
         <p className="flex flex-wrap items-baseline justify-between gap-x-2.5">
-          <span className="text-[15px] font-bold text-marigold-text">
+          <span className="text-body font-semibold text-marigold-text">
             {t("orders.detail.now", { status: t(`orderStatus.${order.status}`) })}
           </span>
           {next && (
@@ -322,15 +322,15 @@ function Progress({ order }: { order: Order }) {
             />
             <p
               className={cn(
-                "text-[15px]",
-                stage.state === "now" && "font-bold text-marigold-text",
+                "text-body",
+                stage.state === "now" && "font-semibold text-marigold-text",
                 stage.state === "done" && "font-semibold",
                 stage.state === "later" && "text-ledger-text",
               )}
             >
               {t(`orderStatus.${stage.status}`)}
             </p>
-            {stage.at && <p className="text-[13px] text-ledger-text">{format.dateTime(stage.at)}</p>}
+            {stage.at && <p className="text-meta text-ledger-text">{format.dateTime(stage.at)}</p>}
           </li>
         ))}
       </ol>
@@ -347,7 +347,7 @@ function Parties({ order }: { order: Order }) {
   const otherRecipient = delivery.name !== customer.name || delivery.phone !== customer.phone;
   return (
     <section aria-labelledby="order-customer" className={cn(CARD, "max-lg:order-first")}>
-      <h2 id="order-customer" className="text-[19px] font-bold">
+      <h2 id="order-customer" className="text-heading font-semibold">
         {t("orders.customer")}
       </h2>
       <div className="flex items-center justify-between gap-2.5">
@@ -355,16 +355,16 @@ function Parties({ order }: { order: Order }) {
           <Link
             to="/customers/$customerId"
             params={{ customerId: customer.id }}
-            className="block w-fit font-bold text-primary"
+            className="block w-fit font-semibold text-primary"
           >
             {customer.name}
           </Link>
-          <p className="text-[15px] text-[#2B342F]">{format.phone(customer.phone)}</p>
+          <p className="text-body text-[#2B342F]">{format.phone(customer.phone)}</p>
         </div>
         <a
           href={`tel:${customer.phone}`}
           aria-label={t("orders.detail.callLabel", { name: customer.name })}
-          className="flex h-11 flex-none items-center gap-1.5 rounded-[10px] border-[1.5px] border-primary px-3 text-[15px] font-semibold text-primary no-underline hover:bg-accent"
+          className="flex h-11 flex-none items-center gap-1.5 rounded-[10px] border-[1.5px] border-primary px-3 text-body font-semibold text-primary no-underline hover:bg-accent"
         >
           <Phone aria-hidden="true" className="size-4.5" />
           {t("orders.detail.call")}
@@ -381,8 +381,8 @@ function Parties({ order }: { order: Order }) {
               </a>
             </p>
           )}
-          {delivery.address && <p className="mt-0.5 text-[15px] whitespace-pre-wrap">{delivery.address}</p>}
-          {place && <p className="text-[15px]">{place}</p>}
+          {delivery.address && <p className="mt-0.5 text-body whitespace-pre-wrap">{delivery.address}</p>}
+          {place && <p className="text-body">{place}</p>}
         </div>
       )}
       {order.note && <p className="rounded-lg bg-muted px-2.5 py-2 text-sm whitespace-pre-wrap">{order.note}</p>}
@@ -402,9 +402,9 @@ function Line({ label, children, strong }: { label: string; children: ReactNode;
 /** A big line for what's still to happen with the money. */
 function Due({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="mt-1.5 flex items-center justify-between gap-2.5 rounded-[10px] bg-accent px-3 py-2.5 text-base font-bold text-accent-foreground md:text-[17px]">
+    <div className="mt-1.5 flex items-center justify-between gap-2.5 rounded-[10px] bg-accent px-3 py-2.5 text-base font-bold text-accent-foreground md:text-lead">
       <dt>{label}</dt>
-      <dd className="text-[19px] md:text-xl">{children}</dd>
+      <dd className="text-heading md:text-heading">{children}</dd>
     </div>
   );
 }
@@ -415,7 +415,7 @@ function Items({ order }: { order: Order }) {
   const settled = order.status === "DELIVERED" || order.status === "RETURNED";
   return (
     <section aria-labelledby="order-items" className={cn(CARD, "gap-0")}>
-      <h2 id="order-items" className="mb-2 text-[19px] font-bold">
+      <h2 id="order-items" className="mb-2 text-heading font-semibold">
         {t("orders.items")}
       </h2>
       <ul className="flex flex-col">
@@ -429,11 +429,11 @@ function Items({ order }: { order: Order }) {
                   .join(" · ")}
               </span>
             </span>
-            <span className="flex-none font-bold">{format.taka(item.amount)}</span>
+            <span className="flex-none font-semibold">{format.taka(item.amount)}</span>
           </li>
         ))}
       </ul>
-      <dl className="flex flex-col gap-1 border-t pt-2.5 text-[15px]">
+      <dl className="flex flex-col gap-1 border-t pt-2.5 text-body">
         <Line label={t("orders.subtotal")}>{format.taka(order.subtotal)}</Line>
         {order.discount > 0 && <Line label={t("orders.discountShort")}>−{format.taka(order.discount)}</Line>}
         <Line label={t("orders.deliveryChargeShort")}>{format.taka(order.deliveryCharge)}</Line>
@@ -455,23 +455,23 @@ function Payments({ order }: { order: Order }) {
   const format = useFormat();
   return (
     <section aria-labelledby="order-payments" className={CARD}>
-      <h2 id="order-payments" className="text-[19px] font-bold">
+      <h2 id="order-payments" className="text-heading font-semibold">
         {t("orders.detail.payments")}
       </h2>
       {order.payments.length === 0 && (
-        <p className="text-[15px] text-muted-foreground">{t("orders.detail.noPayments")}</p>
+        <p className="text-body text-muted-foreground">{t("orders.detail.noPayments")}</p>
       )}
       {order.payments.length > 0 && (
         <ul className="flex flex-col">
           {order.payments.map((payment) => (
-            <li key={payment.id} className="flex justify-between gap-3 border-t py-2 text-[15px]">
+            <li key={payment.id} className="flex justify-between gap-3 border-t py-2 text-body">
               <span className="min-w-0">
                 <span className="block font-semibold">{t(`paymentMethod.${payment.method}`)}</span>
                 <span className="block text-sm text-muted-foreground">
                   {[payment.reference, format.date(payment.receivedAt)].filter(Boolean).join(" · ")}
                 </span>
               </span>
-              <span className="flex-none font-bold">{format.taka(payment.amount)}</span>
+              <span className="flex-none font-semibold">{format.taka(payment.amount)}</span>
             </li>
           ))}
         </ul>
@@ -488,21 +488,21 @@ function Shipments({ order }: { order: Order }) {
   }
   return (
     <section aria-labelledby="order-courier" className={CARD}>
-      <h2 id="order-courier" className="text-[19px] font-bold">
+      <h2 id="order-courier" className="text-heading font-semibold">
         {t("orders.shipments")}
       </h2>
       <ul className="flex flex-col gap-2.5">
         {order.shipments.map((shipment) => (
           <li key={shipment.id} className="border-t pt-2.5 first:border-t-0 first:pt-0">
             <p className="flex flex-wrap items-baseline justify-between gap-x-2.5">
-              <span className="font-bold">{shipment.courier}</span>
-              {shipment.trackingNo && <span className="text-[15px] text-[#2B342F]">{shipment.trackingNo}</span>}
+              <span className="font-semibold">{shipment.courier}</span>
+              {shipment.trackingNo && <span className="text-body text-[#2B342F]">{shipment.trackingNo}</span>}
             </p>
             <p className="text-sm text-muted-foreground">
               {t("orders.detail.sent", { time: format.dateTime(shipment.shippedAt) })}
             </p>
             {shipment.codExpected > 0 && (
-              <p className="text-[15px] font-semibold">
+              <p className="text-body font-semibold">
                 {shipment.codCollected === null
                   ? t("orders.codToCollect", { amount: format.taka(shipment.codExpected) })
                   : t("orders.codCollected", { amount: format.taka(shipment.codCollected) })}
@@ -548,14 +548,14 @@ function Timeline({ order }: { order: Order }) {
   ].sort((a, b) => b.at.localeCompare(a.at));
   return (
     <section aria-labelledby="order-history" className={cn(CARD, "gap-0 max-lg:order-last")}>
-      <h2 id="order-history" className="mb-2 text-[19px] font-bold">
+      <h2 id="order-history" className="mb-2 text-heading font-semibold">
         {t("orders.timeline")}
       </h2>
       <ol className="flex flex-col">
         {steps.map((step) => (
           <li key={step.key} className="border-t py-2 last:pb-0">
-            <p className="text-[15px] font-semibold">{step.title}</p>
-            {step.detail && <p className="text-[15px] whitespace-pre-wrap">{step.detail}</p>}
+            <p className="text-body font-semibold">{step.title}</p>
+            {step.detail && <p className="text-body whitespace-pre-wrap">{step.detail}</p>}
             <p className="text-sm text-muted-foreground">
               {format.dateTime(step.at)}
               {step.by && ` · ${step.by}`}

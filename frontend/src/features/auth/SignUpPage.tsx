@@ -331,7 +331,7 @@ export function SignUpPage() {
           </div>
           {channels.length > 1 && (
             <fieldset className="flex flex-col gap-1.5 min-[880px]:col-span-2">
-              <legend className="mb-1.5 text-[15px] font-semibold">{t("auth.signUp.codeTo")}</legend>
+              <legend className="mb-1.5 text-body font-semibold">{t("auth.signUp.codeTo")}</legend>
               <div className="grid grid-cols-2 gap-2.5">
                 <Label className={CHANNEL_CARD}>
                   <input
@@ -364,7 +364,7 @@ export function SignUpPage() {
           </Button>
         </form>
       )}
-      <p className="mt-auto flex flex-wrap items-center gap-1.5 text-[15px] text-[#2B342F]">
+      <p className="mt-auto flex flex-wrap items-center gap-1.5 text-body text-[#2B342F]">
         {t("auth.signUp.haveAccount")}
         <Button variant="link" className="px-0 font-semibold" asChild>
           <Link to="/sign-in" search={{ redirect }}>

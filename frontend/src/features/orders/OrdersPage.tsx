@@ -47,9 +47,9 @@ function StatusTabs({ filters, onChange }: { filters: OrderFilters; onChange: ()
             onClick={onChange}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "flex min-h-11 flex-none items-center gap-1.5 rounded-full border-[1.5px] px-3 text-[15px] whitespace-nowrap no-underline md:min-h-13 md:rounded-none md:border-0 md:border-b-[3px] md:px-2.5",
+              "flex min-h-11 flex-none items-center gap-1.5 rounded-full border-[1.5px] px-3 text-body whitespace-nowrap no-underline md:min-h-13 md:rounded-none md:border-0 md:border-b-[3px] md:px-2.5",
               active
-                ? "border-primary bg-primary font-bold text-primary-foreground hover:text-primary-foreground md:bg-transparent md:text-accent-foreground md:hover:text-accent-foreground"
+                ? "border-primary bg-primary font-semibold text-primary-foreground hover:text-primary-foreground md:bg-transparent md:text-accent-foreground md:hover:text-accent-foreground"
                 : "border-input bg-card text-[#2B342F] hover:text-accent-foreground md:border-transparent",
             )}
           >
@@ -57,7 +57,7 @@ function StatusTabs({ filters, onChange }: { filters: OrderFilters; onChange: ()
             {tab.count !== undefined && (
               <span
                 className={cn(
-                  "text-[13px] font-bold md:min-w-5 md:rounded-full md:px-1.5 md:text-center md:font-semibold",
+                  "text-meta font-semibold md:min-w-5 md:rounded-full md:px-1.5 md:text-center md:font-semibold",
                   active ? "md:bg-primary md:text-primary-foreground" : "md:bg-muted",
                 )}
               >
@@ -173,12 +173,12 @@ export function OrdersPage() {
       <div className="max-md:relative max-md:-mx-4 max-md:-mt-4 max-md:flex max-md:flex-col max-md:gap-2.5 max-md:bg-ledger max-md:pt-2.5 max-md:pr-4.5 max-md:pb-8 max-md:pl-6.5 max-md:text-white md:contents">
         <div aria-hidden="true" className="absolute inset-y-0 left-2.5 w-0.5 bg-marigold md:hidden" />
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-[30px] leading-tight font-bold md:text-[32px]">{t("nav.orders")}</h1>
+          <h1 className="text-display leading-tight font-semibold md:text-display-lg">{t("nav.orders")}</h1>
           <div className="flex gap-2.5">
             <Button
               asChild
               variant="outline"
-              className="h-11 rounded-[10px] border-[1.5px] text-[15px] font-semibold max-md:border-ledger-outline max-md:bg-transparent max-md:text-white md:text-base"
+              className="h-11 rounded-[10px] border-[1.5px] text-body font-semibold max-md:border-ledger-outline max-md:bg-transparent max-md:text-white md:text-base"
             >
               <Link
                 to="/cod"
@@ -220,7 +220,7 @@ export function OrdersPage() {
           <StatusTabs filters={filters} onChange={clearSelection} />
           {chosen.length > 0 && (
             <div className="sticky top-14 z-10 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl bg-ledger px-3.5 py-2.5 text-white md:top-0 md:rounded-none md:px-5">
-              <span className="w-full text-[15px] font-semibold md:mr-auto md:w-auto">
+              <span className="w-full text-body font-semibold md:mr-auto md:w-auto">
                 {t("orders.selected", { count: format.number(chosen.length) })}
               </span>
               {canPack && (
@@ -228,7 +228,7 @@ export function OrdersPage() {
                   type="button"
                   disabled={pack.isPending}
                   className={cn(
-                    "h-11 flex-1 cursor-pointer rounded-[10px] bg-marigold-text px-4 text-[15px] font-bold text-ledger hover:bg-marigold md:flex-none",
+                    "h-11 flex-1 cursor-pointer rounded-[10px] bg-marigold-text px-4 text-body font-semibold text-ledger hover:bg-marigold md:flex-none",
                     ON_DARK_FOCUS,
                   )}
                   onClick={() => pack.mutate()}
@@ -240,7 +240,7 @@ export function OrdersPage() {
                 <button
                   type="button"
                   className={cn(
-                    "h-11 flex-1 cursor-pointer rounded-[10px] bg-marigold-text px-4 text-[15px] font-bold text-ledger hover:bg-marigold md:flex-none",
+                    "h-11 flex-1 cursor-pointer rounded-[10px] bg-marigold-text px-4 text-body font-semibold text-ledger hover:bg-marigold md:flex-none",
                     ON_DARK_FOCUS,
                   )}
                   onClick={() => setShipping(true)}
@@ -253,7 +253,7 @@ export function OrdersPage() {
                 target="_blank"
                 rel="noopener"
                 className={cn(
-                  "flex h-11 flex-[1_1_100%] items-center justify-center gap-1.5 rounded-[10px] border-[1.5px] border-ledger-text px-3.5 text-[15px] font-semibold text-white no-underline hover:bg-white/10 hover:text-white md:flex-none",
+                  "flex h-11 flex-[1_1_100%] items-center justify-center gap-1.5 rounded-[10px] border-[1.5px] border-ledger-text px-3.5 text-body font-semibold text-white no-underline hover:bg-white/10 hover:text-white md:flex-none",
                   ON_DARK_FOCUS,
                 )}
               >
@@ -264,7 +264,7 @@ export function OrdersPage() {
           )}
           {orders.isSuccess && items.length === 0 && (
             <div className="flex flex-col items-center gap-2.5 rounded-[14px] border bg-card px-4 py-9 text-center md:rounded-none md:border-0 md:py-12">
-              <p className="text-[17px] font-semibold">{filtered ? t("orders.noMatch") : t("orders.none")}</p>
+              <p className="text-lead font-semibold">{filtered ? t("orders.noMatch") : t("orders.none")}</p>
               {filtered && (
                 <Button
                   variant="outline"
@@ -281,7 +281,7 @@ export function OrdersPage() {
           )}
           {items.length > 0 && (
             <>
-              <label className="flex min-h-11 w-fit cursor-pointer items-center gap-2.5 px-0.5 text-[15px] font-semibold md:hidden">
+              <label className="flex min-h-11 w-fit cursor-pointer items-center gap-2.5 px-0.5 text-body font-semibold md:hidden">
                 <input
                   type="checkbox"
                   className="size-5 accent-primary"
@@ -374,16 +374,16 @@ function OrderCard({
         params={{ orderId: order.id }}
         className="flex min-w-0 flex-1 flex-col gap-1 py-2.5 pr-3 text-foreground no-underline after:absolute after:inset-0 hover:text-foreground"
       >
-        <span className="flex items-baseline justify-between gap-2.5 font-bold">
+        <span className="flex items-baseline justify-between gap-2.5 font-semibold">
           <span>{number}</span>
           <span>{format.taka(order.total)}</span>
         </span>
         <span className="flex items-baseline justify-between gap-2.5">
-          <span className="min-w-0 text-[15px] font-semibold">{order.customerName}</span>
-          <span className="flex-none text-[13px] text-muted-foreground">{moneyNote(order)}</span>
+          <span className="min-w-0 text-body font-semibold">{order.customerName}</span>
+          <span className="flex-none text-meta text-muted-foreground">{moneyNote(order)}</span>
         </span>
         <span className="flex items-center justify-between gap-2.5">
-          <span className="text-[13px] text-muted-foreground">
+          <span className="text-meta text-muted-foreground">
             {t("orders.list.cardLine", { count: format.number(order.itemCount), date: format.date(order.createdAt) })}
           </span>
           <StatusBadge status={order.status} />
@@ -413,7 +413,7 @@ function OrderTable({
     <div className="hidden overflow-x-auto rounded-b-[14px] md:block">
       <table className="w-full min-w-200 border-collapse">
         <thead>
-          <tr className="border-b bg-background text-left text-[13px] text-muted-foreground">
+          <tr className="border-b bg-background text-left text-meta text-muted-foreground">
             <td className="w-14 py-1 pl-3">
               <label className="flex size-11 cursor-pointer items-center justify-center">
                 <input
@@ -470,22 +470,22 @@ function OrderTable({
                     params={{ orderId: order.id }}
                     className="block text-foreground no-underline after:absolute after:inset-0 hover:text-foreground focus-visible:outline-none focus-visible:after:outline-3 focus-visible:after:-outline-offset-3 focus-visible:after:outline-primary"
                   >
-                    <span className="block font-bold">
+                    <span className="block font-semibold">
                       {number} <span className="sr-only">{order.customerName}</span>
                     </span>
-                    <span className="block text-[13px] text-muted-foreground">{format.date(order.createdAt)}</span>
+                    <span className="block text-meta text-muted-foreground">{format.date(order.createdAt)}</span>
                   </Link>
                 </td>
                 <td className="px-2.5 py-1.5">
                   <span className="block font-semibold">{order.customerName}</span>
-                  <span className="block text-[13px] text-muted-foreground">{format.phone(order.customerPhone)}</span>
+                  <span className="block text-meta text-muted-foreground">{format.phone(order.customerPhone)}</span>
                 </td>
-                <td className="px-2.5 py-1.5 text-right text-[15px]">
+                <td className="px-2.5 py-1.5 text-right text-body">
                   {t("orders.list.itemCount", { count: format.number(order.itemCount) })}
                 </td>
                 <td className="px-2.5 py-1.5 text-right whitespace-nowrap">
-                  <span className="block font-bold">{format.taka(order.total)}</span>
-                  <span className="block text-[13px] text-muted-foreground">{moneyNote(order)}</span>
+                  <span className="block font-semibold">{format.taka(order.total)}</span>
+                  <span className="block text-meta text-muted-foreground">{moneyNote(order)}</span>
                 </td>
                 <td className="px-2.5 py-1.5">
                   <StatusBadge status={order.status} />

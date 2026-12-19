@@ -34,13 +34,13 @@ export function ProductListPage() {
       <div className="max-md:relative max-md:-mx-4 max-md:-mt-4 max-md:flex max-md:flex-col max-md:gap-2.5 max-md:bg-ledger max-md:pt-2.5 max-md:pr-4.5 max-md:pb-8 max-md:pl-6.5 max-md:text-white md:contents">
         <div aria-hidden="true" className="absolute inset-y-0 left-2.5 w-0.5 bg-marigold md:hidden" />
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-[30px] leading-tight font-bold md:text-[32px]">{t("nav.products")}</h1>
+          <h1 className="text-display leading-tight font-semibold md:text-display-lg">{t("nav.products")}</h1>
           {canManage && (
             <div className="flex gap-2.5">
               <Button
                 asChild
                 variant="outline"
-                className="h-11 rounded-[10px] border-[1.5px] text-[15px] font-semibold max-md:border-ledger-outline max-md:bg-transparent max-md:text-white md:text-base"
+                className="h-11 rounded-[10px] border-[1.5px] text-body font-semibold max-md:border-ledger-outline max-md:bg-transparent max-md:text-white md:text-base"
               >
                 <Link
                   to="/products/import"
@@ -64,7 +64,7 @@ export function ProductListPage() {
       <div className="flex flex-col gap-3 max-md:relative max-md:-mx-4 max-md:-mt-7.5 max-md:rounded-t-3xl max-md:bg-background max-md:px-3.5 max-md:pt-3.5 md:gap-4">
         {products.isSuccess && items.length === 0 && (
           <div className="flex flex-col items-center gap-2.5 rounded-[14px] border bg-card px-4 py-9 text-center md:py-12">
-            <p className="text-[17px] font-semibold">{filtered ? t("products.noMatch") : t("products.none")}</p>
+            <p className="text-lead font-semibold">{filtered ? t("products.noMatch") : t("products.none")}</p>
             {filtered && (
               <Button
                 variant="outline"
@@ -179,7 +179,7 @@ function usePriceText() {
 function LowStockBadge() {
   const { t } = useTranslation();
   return (
-    <span className="inline-block flex-none rounded-full bg-warning px-2 text-xs font-semibold text-warning-foreground">
+    <span className="inline-block flex-none rounded-full bg-warning px-2 text-meta font-semibold text-warning-foreground">
       {t("products.lowStock")}
     </span>
   );
@@ -198,14 +198,14 @@ function ProductCard({ product }: { product: ProductSummary }) {
       <Thumbnail src={product.thumbnail} className="size-16" />
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
-          <span className="font-bold">{product.name}</span>
+          <span className="font-semibold">{product.name}</span>
           {product.lowStock && <LowStockBadge />}
         </span>
-        <span className="text-[13px] text-muted-foreground">
+        <span className="text-meta text-muted-foreground">
           {t("products.variantCount", { count: format.number(product.activeVariants) })} ·{" "}
           {t("products.available", { count: format.number(product.available) })}
         </span>
-        <span className="mt-0.5 text-[15px] font-bold">{priceText(product)}</span>
+        <span className="mt-0.5 text-body font-semibold">{priceText(product)}</span>
       </span>
       <ChevronRight aria-hidden="true" className="size-4.5 flex-none text-muted-foreground" />
     </Link>
@@ -225,7 +225,7 @@ function ProductTable({ products }: { products: ProductSummary[] }) {
     >
       <table className="w-full min-w-200 border-collapse">
         <thead>
-          <tr className="border-b bg-background text-left text-[13px] text-muted-foreground">
+          <tr className="border-b bg-background text-left text-meta text-muted-foreground">
             <th scope="col" className="py-2.5 pr-3 pl-5 font-semibold">
               {t("products.columns.product")}
             </th>
@@ -256,20 +256,20 @@ function ProductTable({ products }: { products: ProductSummary[] }) {
                 >
                   <Thumbnail src={product.thumbnail} className="size-13" />
                   <span className="flex min-w-0 flex-col">
-                    <span className="font-bold">{product.name}</span>
-                    <span className="text-[13px] text-muted-foreground">
+                    <span className="font-semibold">{product.name}</span>
+                    <span className="text-meta text-muted-foreground">
                       {t("products.variantCount", { count: format.number(product.activeVariants) })}
                     </span>
                   </span>
                 </Link>
               </td>
-              <td className="px-3 py-2 text-[15px] text-[#2B342F]">
+              <td className="px-3 py-2 text-body text-[#2B342F]">
                 {product.categoryId && categoryNames.get(product.categoryId)}
               </td>
               <td className="px-3 py-2">
                 <span className="flex flex-wrap gap-1">
                   {product.tags.map((tag) => (
-                    <span key={tag.id} className="rounded-full bg-muted px-2.25 text-[13px] text-[#2B342F]">
+                    <span key={tag.id} className="rounded-full bg-muted px-2.25 text-meta text-[#2B342F]">
                       {tag.name}
                     </span>
                   ))}
@@ -278,7 +278,7 @@ function ProductTable({ products }: { products: ProductSummary[] }) {
               <td className="px-3 py-2 text-right">
                 <span
                   className={cn(
-                    "block text-[17px] font-bold",
+                    "block text-lead font-semibold",
                     product.lowStock ? "text-warning-foreground" : "text-primary",
                   )}
                 >
@@ -286,7 +286,7 @@ function ProductTable({ products }: { products: ProductSummary[] }) {
                 </span>
                 {product.lowStock && <LowStockBadge />}
               </td>
-              <td className="px-3 py-2 text-right font-bold whitespace-nowrap">{priceText(product)}</td>
+              <td className="px-3 py-2 text-right font-semibold whitespace-nowrap">{priceText(product)}</td>
               <td className="pr-4 text-right">
                 <ChevronRight aria-hidden="true" className="ml-auto size-4.5 text-muted-foreground" />
               </td>

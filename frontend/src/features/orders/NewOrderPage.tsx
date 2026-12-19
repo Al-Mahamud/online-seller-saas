@@ -15,7 +15,7 @@ export function NewOrderPage() {
       heading={
         <>
           <BackToOrders />
-          <h1 className="text-[28px] leading-tight font-bold md:text-[32px]">{t("orders.new")}</h1>
+          <h1 className="text-display leading-tight font-semibold md:text-display-lg">{t("orders.new")}</h1>
         </>
       }
     />

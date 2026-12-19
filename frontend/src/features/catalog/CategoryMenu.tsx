@@ -23,7 +23,7 @@ export default function CategoryMenu({ label, actions }: { label: string; action
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-60 p-1.5">
         {safe.map((action) => (
-          <DropdownMenuItem key={action.label} className="min-h-11 text-[15px]" onSelect={action.onSelect}>
+          <DropdownMenuItem key={action.label} className="min-h-11 text-body" onSelect={action.onSelect}>
             {action.label}
           </DropdownMenuItem>
         ))}
@@ -32,12 +32,12 @@ export default function CategoryMenu({ label, actions }: { label: string; action
           <DropdownMenuItem
             key={action.label}
             className={cn(
-              "min-h-11 flex-col items-start justify-center gap-0 text-[15px] font-bold text-destructive focus:text-destructive",
+              "min-h-11 flex-col items-start justify-center gap-0 text-body font-bold text-destructive focus:text-destructive",
             )}
             onSelect={action.onSelect}
           >
             {action.label}
-            {action.hint && <span className="text-[13px] font-normal text-muted-foreground">{action.hint}</span>}
+            {action.hint && <span className="text-meta font-normal text-muted-foreground">{action.hint}</span>}
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>

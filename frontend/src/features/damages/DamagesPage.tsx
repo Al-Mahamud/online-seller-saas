@@ -51,7 +51,7 @@ export function DamagesPage() {
   const recordButton = (
     <Button
       className={cn(
-        "h-11 gap-1.5 rounded-[10px] px-3.5 text-[15px] font-bold md:h-11.5 md:px-4.5 md:text-base",
+        "h-11 gap-1.5 rounded-[10px] px-3.5 text-body font-bold md:h-11.5 md:px-4.5 md:text-base",
         "max-md:bg-marigold-text max-md:text-ledger max-md:hover:bg-marigold max-md:focus-visible:ring-marigold-text",
       )}
       onClick={() => setRecording(true)}
@@ -69,7 +69,7 @@ export function DamagesPage() {
         <div className="flex items-end justify-between gap-3 max-md:[&_a]:text-marigold-text">
           <div>
             <BackToMore />
-            <h1 className="text-[28px] leading-tight font-bold md:text-[32px]">{t("damages.title")}</h1>
+            <h1 className="text-display leading-tight font-semibold md:text-display-lg">{t("damages.title")}</h1>
           </div>
           {recordButton}
         </div>
@@ -129,25 +129,25 @@ function Totals({ summary, canSeeMoney }: { summary: DamageSummary; canSeeMoney:
       )}
     >
       <div className="max-md:col-span-2">
-        <dt className="text-[15px] font-semibold text-ledger-text">{t("damages.damaged")}</dt>
-        <dd className="text-4xl leading-tight font-bold text-marigold-text md:text-[38px]">
+        <dt className="text-body font-semibold text-ledger-text">{t("damages.damaged")}</dt>
+        <dd className="text-figure leading-tight font-bold text-marigold-text md:text-figure">
           {t("damages.items", { count: format.number(summary.quantity) })}
         </dd>
-        <dd className="text-[15px] text-ledger-text">{compared}</dd>
+        <dd className="text-body text-ledger-text">{compared}</dd>
       </div>
       {canSeeMoney && summary.loss !== null && (
         <div>
-          <dt className="text-[15px] font-semibold text-ledger-text">{t("damages.loss")}</dt>
-          <dd className="text-2xl font-bold">{format.taka(summary.loss)}</dd>
+          <dt className="text-body font-semibold text-ledger-text">{t("damages.loss")}</dt>
+          <dd className="text-title font-bold">{format.taka(summary.loss)}</dd>
         </div>
       )}
       <div>
-        <dt className="text-[15px] font-semibold text-ledger-text">{t("damages.source.SHELF")}</dt>
-        <dd className="text-2xl font-bold">{count(summary.shelfQuantity)}</dd>
+        <dt className="text-body font-semibold text-ledger-text">{t("damages.source.SHELF")}</dt>
+        <dd className="text-title font-bold">{count(summary.shelfQuantity)}</dd>
       </div>
       <div>
-        <dt className="text-[15px] font-semibold text-ledger-text">{t("damages.source.RETURN")}</dt>
-        <dd className="text-2xl font-bold">{count(summary.returnQuantity)}</dd>
+        <dt className="text-body font-semibold text-ledger-text">{t("damages.source.RETURN")}</dt>
+        <dd className="text-title font-bold">{count(summary.returnQuantity)}</dd>
       </div>
     </dl>
   );
@@ -176,7 +176,7 @@ function DamageList({
   return (
     <section ref={top} aria-labelledby="damage-list" className={cn(CARD, "scroll-mt-4 overflow-hidden")}>
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-3.5 pt-3 pb-2.5 md:px-5 md:pt-3.5 md:pb-3">
-        <h2 id="damage-list" className="text-[21px] font-bold">
+        <h2 id="damage-list" className="text-title font-semibold">
           {t("damages.listTitle")}
         </h2>
         {/* biome-ignore lint/a11y/useSemanticElements: three buttons that belong together, with no form around them. */}
@@ -196,7 +196,7 @@ function DamageList({
       </div>
       {list.isSuccess && rows.length === 0 && (
         <div className="flex flex-col items-center gap-2.5 border-t px-4 pt-7 pb-9 text-center">
-          <p className="text-[17px] font-bold">{t(searching ? "damages.noMatch" : "damages.none")}</p>
+          <p className="text-lead font-bold">{t(searching ? "damages.noMatch" : "damages.none")}</p>
           {searching ? (
             <Button
               variant="outline"
@@ -285,7 +285,7 @@ function DamageTable({ rows, canSeeMoney }: { rows: Damage[]; canSeeMoney: boole
   const { t } = useTranslation();
   const format = useFormat();
   return (
-    <table className="w-full border-collapse text-[15px] max-md:hidden">
+    <table className="w-full border-collapse text-body max-md:hidden">
       <thead>
         <tr className="bg-muted text-left text-sm text-muted-foreground">
           <th scope="col" className="py-2 pr-2.5 pl-5 font-semibold">
@@ -315,9 +315,7 @@ function DamageTable({ rows, canSeeMoney }: { rows: Damage[]; canSeeMoney: boole
           <tr key={damage.id} className="border-t align-top">
             <td className="py-2.5 pr-2.5 pl-5 whitespace-nowrap">
               {format.dateTime(damage.at)}
-              {damage.recordedBy && (
-                <span className="block text-[13px] text-muted-foreground">{damage.recordedBy}</span>
-              )}
+              {damage.recordedBy && <span className="block text-meta text-muted-foreground">{damage.recordedBy}</span>}
             </td>
             <th scope="row" className="px-2.5 py-2.5 text-left font-semibold break-words">
               {damage.productName}
@@ -377,7 +375,7 @@ function DamageCard({ damage, canSeeMoney }: { damage: Damage; canSeeMoney: bool
         {reason && <span>{reason}</span>}
         {damage.note && <span className="break-words">{damage.note}</span>}
       </div>
-      <p className="text-[13px] text-muted-foreground">
+      <p className="text-meta text-muted-foreground">
         {format.dateTime(damage.at)}
         {damage.recordedBy && ` · ${damage.recordedBy}`}
       </p>
@@ -393,7 +391,7 @@ function MostLost({ summary }: { summary: DamageSummary }) {
   const highest = Math.max(1, ...top.map((product) => product.loss));
   return (
     <aside aria-labelledby="most-lost" className={cn(CARD, "px-4.5 pt-3.5 pb-4")}>
-      <h2 id="most-lost" className="text-[21px] font-bold">
+      <h2 id="most-lost" className="text-title font-semibold">
         {t("damages.topTitle")}
       </h2>
       <p className="mb-2.5 text-sm text-muted-foreground">{t("damages.topHint")}</p>
@@ -401,7 +399,7 @@ function MostLost({ summary }: { summary: DamageSummary }) {
         <ol className="flex flex-col gap-3">
           {top.map((product) => (
             <li key={product.productId}>
-              <div className="flex justify-between gap-3 text-[15px]">
+              <div className="flex justify-between gap-3 text-body">
                 <span className="min-w-0 font-semibold break-words">{product.name}</span>
                 <span className="flex-none font-bold">{format.taka(product.loss)}</span>
               </div>
@@ -411,7 +409,7 @@ function MostLost({ summary }: { summary: DamageSummary }) {
                   style={{ width: `${Math.max(4, (product.loss / highest) * 100)}%`, background: WRITE_OFF_COLOR }}
                 />
               </div>
-              <p className="mt-0.5 text-[13px] text-muted-foreground">
+              <p className="mt-0.5 text-meta text-muted-foreground">
                 {t("damages.topItems", { count: format.number(product.quantity) })}
               </p>
             </li>

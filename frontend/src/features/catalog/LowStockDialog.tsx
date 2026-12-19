@@ -26,10 +26,10 @@ type View = { kind: "list" } | { kind: "receive"; ids: string[] } | { kind: "sho
 
 const MAX_QUANTITY = 1_000_000;
 const QUICK = [5, 10, 20];
-const BUTTON = "h-11.5 cursor-pointer rounded-xl px-4 text-[15px] font-bold disabled:cursor-default";
+const BUTTON = "h-11.5 cursor-pointer rounded-xl px-4 text-body font-bold disabled:cursor-default";
 const OUTLINE =
   "border-[1.5px] border-primary bg-card text-primary hover:bg-accent disabled:border-border disabled:text-muted-foreground";
-const SOLID = "bg-primary text-primary-foreground hover:bg-[#0a5c44] disabled:bg-[#9AA19C]";
+const SOLID = "bg-primary text-primary-foreground hover:bg-primary-hover disabled:bg-[#9AA19C]";
 const STEP =
   "flex size-11 flex-none cursor-pointer items-center justify-center rounded-[10px] border-[1.5px] border-input bg-card hover:bg-muted";
 
@@ -89,8 +89,8 @@ export default function LowStockDialog({ onClose }: { onClose: () => void }) {
                 </button>
               )}
               <div className="min-w-0">
-                <DialogTitle className="text-2xl leading-snug font-bold">{header.title}</DialogTitle>
-                <DialogDescription className="text-[15px] text-ledger-text">{header.subtitle}</DialogDescription>
+                <DialogTitle className="text-title leading-snug font-semibold">{header.title}</DialogTitle>
+                <DialogDescription className="text-body text-ledger-text">{header.subtitle}</DialogDescription>
               </div>
             </div>
             <button
@@ -107,7 +107,7 @@ export default function LowStockDialog({ onClose }: { onClose: () => void }) {
               {header.figures.map((figure) => (
                 <div key={figure.label}>
                   <dt className="text-sm font-semibold text-ledger-text">{figure.label}</dt>
-                  <dd className={cn("text-2xl leading-tight font-bold", figure.className)}>{figure.value}</dd>
+                  <dd className={cn("text-title leading-tight font-bold", figure.className)}>{figure.value}</dd>
                 </div>
               ))}
             </dl>
@@ -185,8 +185,8 @@ function List({
         <span aria-hidden="true" className="flex size-14 items-center justify-center rounded-full bg-accent">
           <Check className="size-7 text-primary" strokeWidth={2.4} />
         </span>
-        <p className="text-lg font-bold">{t("lowStock.none")}</p>
-        <p className="max-w-sm text-[15px] text-muted-foreground">{t("lowStock.noneHint")}</p>
+        <p className="text-lead font-bold">{t("lowStock.none")}</p>
+        <p className="max-w-sm text-body text-muted-foreground">{t("lowStock.noneHint")}</p>
         <Link to="/products" className={cn(BUTTON, OUTLINE, "flex items-center no-underline")}>
           {t("lowStock.allProducts")}
         </Link>
@@ -215,7 +215,7 @@ function List({
               type="button"
               aria-pressed={tab === key}
               className={cn(
-                "flex h-11 flex-none cursor-pointer items-center gap-1.5 rounded-[10px] border-[1.5px] px-3 text-[15px] font-semibold focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                "flex h-11 flex-none cursor-pointer items-center gap-1.5 rounded-[10px] border-[1.5px] px-3 text-body font-semibold focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring",
                 tab === key
                   ? "border-primary bg-primary text-primary-foreground"
                   : "border-input bg-card hover:bg-muted",
@@ -225,7 +225,7 @@ function List({
               {t(`lowStock.tab.${key}`)}
               <span
                 className={cn(
-                  "min-w-5 rounded-full px-1.5 text-[13px] font-bold",
+                  "min-w-5 rounded-full px-1.5 text-meta font-bold",
                   tab === key ? "bg-white/20" : "bg-muted",
                 )}
               >
@@ -256,7 +256,7 @@ function List({
             return (
               <li
                 key={item.variantId}
-                className={cn("flex items-center gap-3 border-b px-3.5 py-2.5 md:px-5", on && "bg-[#F3F9F6]")}
+                className={cn("flex items-center gap-3 border-b px-3.5 py-2.5 md:px-5", on && "bg-mint-hover")}
               >
                 <input
                   type="checkbox"
@@ -279,7 +279,7 @@ function List({
                     </Link>
                     <span
                       className={cn(
-                        "flex-none rounded-full px-2.25 text-[13px] font-bold",
+                        "flex-none rounded-full px-2.25 text-meta font-bold",
                         empty ? "bg-danger-soft text-danger-ink" : "bg-warning text-warning-foreground",
                       )}
                     >
@@ -326,7 +326,7 @@ function List({
       </div>
       {items.length > 0 && (
         <footer className="flex flex-none flex-wrap items-center justify-between gap-2.5 border-t bg-background px-3.5 pt-3 pb-3.5 md:px-5">
-          <p role="status" className="text-[15px] font-semibold text-[#3E4842]">
+          <p role="status" className="text-body font-semibold text-[#3E4842]">
             {picked.length
               ? t("lowStock.selected", { count: format.number(picked.length) })
               : t("lowStock.noneSelected")}
@@ -420,7 +420,7 @@ function Receive({ items, onBack, onDone }: { items: Item[]; onBack: () => void;
         {problem && (
           <p
             role="alert"
-            className="rounded-[10px] bg-danger-soft px-3.5 py-2.75 text-[15px] font-semibold text-danger-ink"
+            className="rounded-[10px] bg-danger-soft px-3.5 py-2.75 text-body font-semibold text-danger-ink"
           >
             {problem}
           </p>
@@ -456,7 +456,7 @@ function Receive({ items, onBack, onDone }: { items: Item[]; onBack: () => void;
                       id={`${id}-${item.variantId}`}
                       inputMode="numeric"
                       aria-invalid={value === null ? true : undefined}
-                      className="h-11 w-15 text-center text-[17px] font-bold"
+                      className="h-11 w-15 text-center text-lead font-bold"
                       value={texts[item.variantId] ?? ""}
                       onChange={(event) =>
                         setTexts((current) => ({ ...current, [item.variantId]: event.target.value }))
@@ -496,7 +496,7 @@ function Receive({ items, onBack, onDone }: { items: Item[]; onBack: () => void;
           })}
         </ul>
         <div className="flex flex-col gap-1">
-          <Label htmlFor={`${id}-note`} className="text-[15px] font-semibold">
+          <Label htmlFor={`${id}-note`} className="text-body font-semibold">
             {t("lowStock.receive.note")}
           </Label>
           <Input
@@ -557,8 +557,8 @@ function Shopping({ items }: { items: Item[] }) {
           {items.map((item, index) => (
             <li key={item.variantId} className={cn("flex items-center gap-2 px-3 py-2", index > 0 && "border-t")}>
               <div className="min-w-0 flex-1">
-                <p className="text-[15px] font-bold break-words">{nameOf(item)}</p>
-                <p className="text-[13px] text-muted-foreground">
+                <p className="text-body font-bold break-words">{nameOf(item)}</p>
+                <p className="text-meta text-muted-foreground">
                   {t("lowStock.shopping.now", { sku: item.sku, now: count(Math.max(0, item.available)) })}
                 </p>
               </div>
@@ -585,12 +585,12 @@ function Shopping({ items }: { items: Item[] }) {
           ))}
         </ul>
         <div>
-          <p className="mb-1.5 text-[15px] font-semibold">{t("lowStock.shopping.preview")}</p>
-          <pre className="rounded-xl bg-background px-3.5 py-3 font-sans text-[15px] leading-relaxed whitespace-pre-wrap">
+          <p className="mb-1.5 text-body font-semibold">{t("lowStock.shopping.preview")}</p>
+          <pre className="rounded-xl bg-background px-3.5 py-3 font-sans text-body leading-relaxed whitespace-pre-wrap">
             {text}
           </pre>
         </div>
-        <p className="text-[13px] text-muted-foreground">{t("lowStock.shopping.hint")}</p>
+        <p className="text-meta text-muted-foreground">{t("lowStock.shopping.hint")}</p>
       </div>
       <footer className="flex flex-none flex-wrap justify-end gap-2 border-t bg-background px-3.5 pt-3 pb-3.5 md:px-5">
         <button

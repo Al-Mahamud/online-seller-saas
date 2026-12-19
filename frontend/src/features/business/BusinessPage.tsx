@@ -164,14 +164,14 @@ function Page({ business, settings }: { business: Business; settings: Settings }
               aria-label={t("business.page.unsavedRegion")}
               className="sticky bottom-[calc(96px+env(safe-area-inset-bottom))] z-10 flex flex-wrap items-center justify-between gap-2.5 rounded-2xl bg-ledger py-3 pr-3.5 pl-4.5 text-white shadow-[0_16px_36px_rgba(7,26,20,0.35)] md:bottom-6"
             >
-              <p role="status" className="flex items-center gap-2 text-[15px] font-bold">
+              <p role="status" className="flex items-center gap-2 text-body font-bold">
                 <span aria-hidden="true" className="size-2 rounded-full bg-marigold" />
                 {t("business.page.unsaved", { count: format.number(changed) })}
               </p>
               <div className="flex gap-2 max-md:w-full">
                 <button
                   type="button"
-                  className="h-11 flex-1 cursor-pointer rounded-xl border-[1.5px] border-[#5E8B7C] px-4 whitespace-nowrap text-[15px] font-bold hover:bg-white/10"
+                  className="h-11 flex-1 cursor-pointer rounded-xl border-[1.5px] border-[#5E8B7C] px-4 whitespace-nowrap text-body font-bold hover:bg-white/10"
                   onClick={() => form.reset()}
                 >
                   {t("business.page.discard")}
@@ -179,7 +179,7 @@ function Page({ business, settings }: { business: Business; settings: Settings }
                 <button
                   type="submit"
                   disabled={save.isPending}
-                  className="h-11 flex-1 cursor-pointer rounded-xl bg-marigold px-4.5 whitespace-nowrap text-[15px] font-bold text-ledger hover:bg-marigold-text disabled:opacity-70"
+                  className="h-11 flex-1 cursor-pointer rounded-xl bg-marigold px-4.5 whitespace-nowrap text-body font-bold text-ledger hover:bg-marigold-text disabled:opacity-70"
                 >
                   {t("business.page.save")}
                 </button>
@@ -319,7 +319,7 @@ function Header({ form, business, onLogo }: { form: Form; business: Business; on
       </div>
       <div className="flex flex-wrap items-center gap-4">
         <div className="relative flex-none">
-          <LogoTile business={business} name={name} className="size-16 rounded-[18px] text-3xl md:size-21" />
+          <LogoTile business={business} name={name} className="size-16 rounded-[18px] text-display-lg md:size-21" />
           <button
             type="button"
             aria-label={t("business.page.changeLogo")}
@@ -330,7 +330,7 @@ function Header({ form, business, onLogo }: { form: Form; business: Business; on
           </button>
         </div>
         <div className="flex min-w-0 flex-[1_1_240px] flex-col gap-1.5">
-          <h1 className="text-[26px] leading-tight font-bold break-words md:text-[34px]">
+          <h1 className="text-display leading-tight font-semibold break-words md:text-display-lg">
             {name.trim() || business.name}
           </h1>
           <div className="flex flex-wrap gap-1.5">
@@ -346,14 +346,14 @@ function Header({ form, business, onLogo }: { form: Form; business: Business; on
               </Link>
             )}
           </div>
-          <p className="text-[15px] break-words text-ledger-text">{contact}</p>
+          <p className="text-body break-words text-ledger-text">{contact}</p>
         </div>
       </div>
       <dl className="grid grid-cols-2 gap-x-5 gap-y-2.5 border-t border-ledger-outline pt-3 md:grid-cols-4">
         {figures.map((figure) => (
           <div key={figure.label}>
             <dt className="text-sm font-semibold text-ledger-text">{figure.label}</dt>
-            <dd className={cn("text-lg font-bold", figure.className)}>{figure.value}</dd>
+            <dd className={cn("text-lead font-bold", figure.className)}>{figure.value}</dd>
           </div>
         ))}
       </dl>
@@ -416,7 +416,7 @@ function SectionNav({ isOwner }: { isOwner: boolean }) {
                 href={`#${sectionId(section)}`}
                 aria-current={on ? "location" : undefined}
                 className={cn(
-                  "flex min-h-11 items-center gap-2.5 rounded-[10px] px-3 text-[15px] no-underline",
+                  "flex min-h-11 items-center gap-2.5 rounded-[10px] px-3 text-body no-underline",
                   on
                     ? "bg-accent font-bold text-accent-foreground hover:text-accent-foreground"
                     : "font-semibold text-foreground hover:bg-muted hover:text-foreground",
@@ -469,7 +469,7 @@ function SectionChips({ isOwner }: { isOwner: boolean }) {
 function CardTitle({ id, title, hint }: { id: string; title: string; hint: string }) {
   return (
     <div>
-      <h2 id={id} tabIndex={-1} className="text-xl font-bold outline-none">
+      <h2 id={id} tabIndex={-1} className="text-heading font-semibold outline-none">
         {title}
       </h2>
       <p className="text-sm text-muted-foreground">{hint}</p>
@@ -485,7 +485,7 @@ function InfoCard({ form, business, logo }: { form: Form; business: Business; lo
     <section id={id} aria-labelledby={`${id}-title`} className={CARD}>
       <CardTitle id={`${id}-title`} title={t("business.profile.title")} hint={t("business.page.infoHint")} />
       <div className="flex flex-wrap items-center gap-3.5 rounded-xl bg-background p-3">
-        <LogoTile business={business} name={name} className="size-16 rounded-[14px] text-2xl" described />
+        <LogoTile business={business} name={name} className="size-16 rounded-[14px] text-title" described />
         <div className="min-w-0 flex-[1_1_180px]">
           <p className="font-bold">{t("business.profile.logo")}</p>
           <p className="text-sm text-muted-foreground">{t("business.page.logoHint")}</p>
@@ -494,7 +494,7 @@ function InfoCard({ form, business, logo }: { form: Form; business: Business; lo
           <Button
             type="button"
             variant="outline"
-            className="h-11 border-[1.5px] border-primary px-4 text-[15px] font-bold text-primary"
+            className="h-11 border-[1.5px] border-primary px-4 text-body font-bold text-primary"
             disabled={logo.busy}
             onClick={logo.pick}
           >
@@ -504,7 +504,7 @@ function InfoCard({ form, business, logo }: { form: Form; business: Business; lo
             <Button
               type="button"
               variant="outline"
-              className="h-11 px-4 text-[15px] font-bold"
+              className="h-11 px-4 text-body font-bold"
               disabled={logo.busy}
               onClick={logo.remove}
             >
@@ -545,9 +545,9 @@ function StockCard({ form }: { form: Form }) {
     <section id={id} aria-labelledby={`${id}-title`} className={CARD}>
       <CardTitle id={`${id}-title`} title={t("business.settings.title")} hint={t("business.page.stockHint")} />
       {/* Fixed for now: stock goes down when an order is handed to the courier. */}
-      <div className="flex flex-col gap-3 rounded-[14px] border-[1.5px] border-primary bg-[#F3F9F6] p-3.5 md:max-w-xl">
+      <div className="flex flex-col gap-3 rounded-[14px] border-[1.5px] border-primary bg-mint-hover p-3.5 md:max-w-xl">
         <div>
-          <h3 className="font-bold">{t("business.settings.stockQuestion")}</h3>
+          <h3 className="font-semibold">{t("business.settings.stockQuestion")}</h3>
           <p className="font-bold text-primary">{t("business.settings.SHIP")}</p>
           <p className="text-sm text-[#3E4842]">{t("business.settings.SHIPHint")}</p>
         </div>
@@ -560,10 +560,10 @@ function StockCard({ form }: { form: Form }) {
                   mark === "drops" ? "bg-[#C4820F]" : mark === "held" ? "bg-[#F0D9A8]" : "bg-border",
                 )}
               />
-              <span className="text-[13px] font-bold">{t(`business.page.step.${name}`)}</span>
+              <span className="text-meta font-bold">{t(`business.page.step.${name}`)}</span>
               <span
                 className={cn(
-                  "min-h-4.5 text-xs font-bold",
+                  "min-h-4.5 text-meta font-bold",
                   mark === "drops" ? "text-warning-foreground" : "text-muted-foreground",
                 )}
               >
@@ -580,7 +580,7 @@ function StockCard({ form }: { form: Form }) {
           name="lowStockDefault"
           label={t("business.settings.lowStock")}
           inputMode="numeric"
-          className="h-11 text-center text-lg font-bold"
+          className="h-11 text-center text-lead font-bold"
           hint={
             <>
               {t("business.settings.lowStockHint")}
@@ -639,10 +639,10 @@ function SlipCard({ form, business }: { form: Form; business: Business }) {
         </div>
         <figure
           aria-label={t("business.page.slipPreview")}
-          className="flex flex-[0_1_280px] flex-col gap-2 self-start rounded-md border bg-card p-4 text-[13px] shadow-[0_10px_24px_rgba(7,57,43,0.12)] max-md:flex-1"
+          className="flex flex-[0_1_280px] flex-col gap-2 self-start rounded-md border bg-card p-4 text-meta shadow-float max-md:flex-1"
         >
           <div className="flex items-center gap-2">
-            <LogoTile business={business} name={name} className="size-7.5 flex-none rounded-lg text-[13px]" />
+            <LogoTile business={business} name={name} className="size-7.5 flex-none rounded-lg text-meta" />
             <span className="min-w-0">
               <span className="block text-sm font-bold break-words">{name.trim() || business.name}</span>
               <span className="block break-words text-muted-foreground">{contact}</span>

@@ -236,7 +236,7 @@ function ColumnsEditor({ job, onApplied }: { job: Job; onApplied: (job: Job) => 
   return (
     <div className="flex flex-col gap-4">
       <div className="flex w-fit flex-col gap-1.5">
-        <Label htmlFor={headerId} className="text-[15px] leading-normal font-semibold">
+        <Label htmlFor={headerId} className="text-body leading-normal font-semibold">
           {t("imports.headerRow")}
         </Label>
         <select
@@ -296,7 +296,7 @@ function ColumnRow({
   return (
     <li className="flex flex-col gap-2 border-t py-3 first:border-t-0 first:pt-0 md:flex-row md:items-start md:justify-between">
       <div className="min-w-0">
-        <Label htmlFor={id} className="text-[15px] leading-normal font-semibold break-words">
+        <Label htmlFor={id} className="text-body leading-normal font-semibold break-words">
           {t("imports.column", { letter: column.letter, header: column.header || t("imports.noHeader") })}
         </Label>
         {column.samples.length > 0 && (

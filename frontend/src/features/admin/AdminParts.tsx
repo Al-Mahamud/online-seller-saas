@@ -25,8 +25,8 @@ export function AdminHero({
       {above}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="text-[26px] leading-tight font-bold break-words md:text-[30px]">{title}</h1>
-          {subtitle && <div className="mt-1 text-[15px] text-ledger-text">{subtitle}</div>}
+          <h1 className="text-display leading-tight font-semibold break-words md:text-display">{title}</h1>
+          {subtitle && <div className="mt-1 text-body text-ledger-text">{subtitle}</div>}
         </div>
         {aside}
       </div>
@@ -40,7 +40,7 @@ export function HeroFigure({ label, value, gold }: { label: string; value: strin
   return (
     <div>
       <dt className="text-sm font-semibold text-ledger-text">{label}</dt>
-      <dd className={cn("text-2xl font-bold md:text-[28px]", gold && "text-marigold-text")}>{value}</dd>
+      <dd className={cn("text-title font-bold md:text-display", gold && "text-marigold-text")}>{value}</dd>
     </div>
   );
 }
@@ -61,7 +61,7 @@ export function AdminCard({
     <section className={cn("flex min-w-0 flex-col gap-3 rounded-2xl border bg-card p-4 md:p-5", className)}>
       {(title || action) && (
         <div className="flex items-baseline justify-between gap-3">
-          {title && <h2 className="text-lg font-bold">{title}</h2>}
+          {title && <h2 className="text-lead font-semibold">{title}</h2>}
           {action}
         </div>
       )}
@@ -91,7 +91,7 @@ export function PlanBadge({ code, className }: { code: string; className?: strin
   return (
     <span
       className={cn(
-        "inline-block rounded-full px-2.5 text-[13px] leading-6 font-bold whitespace-nowrap",
+        "inline-block rounded-full px-2.5 text-meta leading-6 font-bold whitespace-nowrap",
         PLAN_LOOK[code] ?? "bg-muted text-foreground/80",
         className,
       )}

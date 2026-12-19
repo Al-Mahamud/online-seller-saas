@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { useFormat } from "@/lib/format";
 import { PAGE_SIZES, type PageInfo, type Paging, pageNumbers, pagingOf } from "@/lib/paging";
 
-const STEP_BUTTON = "h-12 gap-1 rounded-[10px] border-[1.5px] px-2.5 text-[15px] font-semibold md:h-11";
+const STEP_BUTTON = "h-12 gap-1 rounded-[10px] border-[1.5px] px-2.5 text-body font-semibold md:h-11";
 
 /**
  * Under a list: how much of it is showing, how many rows a page has, and the way between pages. It
@@ -48,7 +48,7 @@ export function Pagination({
 
   if (totalPages <= 1) {
     return (
-      <p role="status" className="px-1 text-[15px] font-semibold">
+      <p role="status" className="px-1 text-body font-semibold">
         {t("pagination.total", { total: shown(totalItems) })}
       </p>
     );
@@ -66,17 +66,17 @@ export function Pagination({
   return (
     <div className="flex flex-col gap-2.5 rounded-[14px] border bg-card px-3.5 py-3 md:flex-row md:flex-wrap md:items-center md:justify-between md:gap-x-5 md:px-5">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 md:justify-start">
-        <p role="status" className="text-[15px] font-semibold">
+        <p role="status" className="text-body font-semibold">
           {t("pagination.range", {
             total: shown(totalItems),
             from: shown((page - 1) * result.size + 1),
             to: shown(Math.min(page * result.size, totalItems)),
           })}
         </p>
-        <label className="flex items-center gap-2 text-sm md:text-[15px]">
+        <label className="flex items-center gap-2 text-sm md:text-body">
           {t("pagination.perPage")}
           <select
-            className="h-11 cursor-pointer rounded-[10px] border-[1.5px] border-input bg-card px-2 text-[15px]"
+            className="h-11 cursor-pointer rounded-[10px] border-[1.5px] border-input bg-card px-2 text-body"
             value={result.size}
             onChange={(event) => go(1, Number(event.target.value))}
           >
@@ -96,7 +96,7 @@ export function Pagination({
           <ChevronLeft aria-hidden="true" className="size-4.5" />
           {t("pagination.previous")}
         </Button>
-        <span className="px-1.5 text-center font-bold md:hidden">
+        <span className="px-1.5 text-center font-semibold md:hidden">
           {t("pagination.ofPages", { page: shown(page), last: shown(totalPages) })}
         </span>
         <ul className="hidden items-center gap-1 md:flex">

@@ -38,7 +38,7 @@ export function ProductPage() {
   const changeStock = (
     <Button
       size="lg"
-      className="h-13 w-full rounded-[10px] text-lg font-semibold md:h-11 md:w-auto md:text-base"
+      className="h-13 w-full rounded-[10px] text-lead font-semibold md:h-11 md:w-auto md:text-base"
       onClick={() => setChangingStock(true)}
     >
       {t("stock.change")}
@@ -55,7 +55,9 @@ export function ProductPage() {
               <BackToProducts />
             </div>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <h1 className="text-[28px] leading-tight font-bold break-words md:text-[32px]">{product.name}</h1>
+              <h1 className="text-display leading-tight font-semibold break-words md:text-display-lg">
+                {product.name}
+              </h1>
               <StatusBadge status={product.status} />
             </div>
           </div>
@@ -89,7 +91,7 @@ function Figure({ label, value, className }: { label: string; value: string; cla
   return (
     <div className="border-ledger-line max-md:border-t max-md:pt-1.5">
       <p className="text-sm font-semibold text-ledger-text">{label}</p>
-      <p className={cn("text-[28px] leading-tight font-bold md:text-[34px]", className)}>{value}</p>
+      <p className={cn("text-display leading-tight font-bold md:text-display-lg", className)}>{value}</p>
     </div>
   );
 }
@@ -120,7 +122,7 @@ function Totals({ product }: { product: Product }) {
       <Figure
         label={t("products.detail.priceRange")}
         value={priceRange}
-        className="text-[19px] leading-[1.85] md:text-[26px] md:leading-[1.6]"
+        className="text-heading leading-[1.85] md:text-display md:leading-[1.6]"
       />
     </section>
   );
@@ -129,11 +131,11 @@ function Totals({ product }: { product: Product }) {
 export function StatusBadge({ status }: { status: Variant["status"] }) {
   const { t } = useTranslation();
   return status === "ACTIVE" ? (
-    <span className="rounded-full bg-accent px-2.5 text-[13px] font-semibold text-accent-foreground">
+    <span className="rounded-full bg-accent px-2.5 text-meta font-semibold text-accent-foreground">
       {t("products.status.ACTIVE")}
     </span>
   ) : (
-    <span className="rounded-full bg-warning px-2.5 text-[13px] font-semibold text-warning-foreground">
+    <span className="rounded-full bg-warning px-2.5 text-meta font-semibold text-warning-foreground">
       {t("products.status.ARCHIVED")}
     </span>
   );
@@ -176,7 +178,7 @@ function Details({ product, canEdit }: { product: Product; canEdit: boolean }) {
       className="flex min-w-0 flex-[7_1_420px] flex-col gap-3.5 rounded-[14px] border bg-card p-4 md:px-5 md:py-4.5"
     >
       <div className="flex min-h-11 items-center justify-between gap-3">
-        <h2 id="details" className="text-[19px] font-bold">
+        <h2 id="details" className="text-heading font-semibold">
           {t("products.details")}
         </h2>
         {canEdit && (

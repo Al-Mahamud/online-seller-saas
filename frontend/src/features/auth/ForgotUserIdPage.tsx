@@ -51,7 +51,7 @@ export function ForgotUserIdPage() {
       <AuthPage title={t("auth.userId.yours")} description={t("auth.userId.yoursNote")}>
         <p
           lang="en"
-          className="flex min-h-19 items-center justify-center rounded-[10px] bg-accent px-4 py-3 text-center text-[26px] font-bold wrap-anywhere text-accent-foreground"
+          className="flex min-h-19 items-center justify-center rounded-[10px] bg-accent px-4 py-3 text-center text-display font-bold wrap-anywhere text-accent-foreground"
         >
           {found}
         </p>

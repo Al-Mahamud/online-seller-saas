@@ -34,14 +34,14 @@ export function DeletionSection({ id }: { id: string }) {
       className="flex scroll-mt-4 flex-wrap items-center gap-3.5 rounded-2xl border-[1.5px] border-[#F2C9C3] bg-card p-3.5 md:p-5"
     >
       <div className="min-w-0 flex-[1_1_280px]">
-        <h2 id={`${id}-title`} className="text-xl font-bold text-danger-ink">
+        <h2 id={`${id}-title`} className="text-heading font-semibold text-danger-ink">
           {t("business.deletion.title")}
         </h2>
         <p className="text-sm text-[#3E4842]">{t("business.deletion.description")}</p>
       </div>
       <Button
         variant="outline"
-        className="h-11 border-[1.5px] border-destructive px-4 text-[15px] font-bold text-destructive hover:bg-danger-soft hover:text-destructive"
+        className="h-11 border-[1.5px] border-destructive px-4 text-body font-bold text-destructive hover:bg-danger-soft hover:text-destructive"
         onClick={() => setOpen(true)}
       >
         {t("business.deletion.title")}
@@ -78,7 +78,7 @@ function ConfirmDeletion({ business, onClose }: { business: Business; onClose: (
             <span aria-hidden="true" className="flex size-11 items-center justify-center rounded-xl bg-danger-soft">
               <Trash2 className="size-5.5 text-destructive" />
             </span>
-            <DialogTitle className="text-xl font-bold">
+            <DialogTitle className="text-heading font-semibold">
               {t("business.deletion.confirmTitle", { name: business.name })}
             </DialogTitle>
             <DialogDescription asChild>

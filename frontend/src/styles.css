@@ -19,6 +19,10 @@
   --popover-foreground: #17201b;
   --primary: #0b6b4f;
   --primary-foreground: #ffffff;
+  /* Primary and ledger buttons under the pointer, and the mint look's light hover. */
+  --primary-hover: #0a5c44;
+  --ledger-hover: #0b4d3a;
+  --mint-hover: #f3f9f6;
   --secondary: #f0f2ef;
   --secondary-foreground: #17201b;
   --muted: #f0f2ef;
@@ -50,6 +54,22 @@
   /* Three weights of the font, not four: each is about 80 KB on a first visit. Medium text uses semibold. */
   --font-weight-medium: 600;
   --font-sans: "Hind Siliguri", system-ui, sans-serif;
+  /*
+   * The type scale (docs/ui-polish.md): every size on a screen is one of these, plus Tailwind's text-sm
+   * for notes and text-base, which inputs keep so phones don't zoom in on focus. No line heights here:
+   * text takes the body's, roomy enough for Bangla, and headings set theirs where they need it.
+   */
+  --text-meta: 13px;
+  --text-body: 15px;
+  --text-lead: 17px;
+  --text-heading: 19px;
+  --text-title: 22px;
+  --text-display: 28px;
+  --text-display-lg: 32px;
+  /* The big counts and amounts on the ledger panels. */
+  --text-figure: 38px;
+  /* Floating things only: popovers, menus, the search suggestions. Neutral, not green. */
+  --shadow-float: 0 8px 24px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -62,6 +82,9 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-ledger-hover: var(--ledger-hover);
+  --color-mint-hover: var(--mint-hover);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);

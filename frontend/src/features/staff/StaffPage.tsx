@@ -55,9 +55,9 @@ const ASSIGNABLE = ["STAFF", "MANAGER"] as const;
 const RANK: Record<Role, number> = { STAFF: 1, MANAGER: 2, OWNER: 3 };
 const CARD = "flex flex-col gap-3 rounded-2xl border bg-card p-3.5 md:p-4.5";
 const SOLID =
-  "flex h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary px-4 text-base font-bold text-primary-foreground hover:bg-[#0a5c44] disabled:cursor-default disabled:bg-[#9AA19C]";
+  "flex h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary px-4 text-base font-bold text-primary-foreground hover:bg-primary-hover disabled:cursor-default disabled:bg-[#9AA19C]";
 const OUTLINE =
-  "flex h-11 cursor-pointer items-center justify-center rounded-xl border-[1.5px] border-input bg-card px-4 text-[15px] font-bold hover:bg-muted";
+  "flex h-11 cursor-pointer items-center justify-center rounded-xl border-[1.5px] border-input bg-card px-4 text-body font-bold hover:bg-muted";
 
 /** The owner manages anyone; others only roles up to their own (the server's rule too). */
 const mayManage = (business: Business, role: Role) => business.role === "OWNER" || RANK[business.role] >= RANK[role];
@@ -82,18 +82,18 @@ export function StaffPage() {
         <div aria-hidden="true" className="absolute inset-y-0 left-2.5 w-0.5 bg-marigold md:left-7" />
         <div className="[&_a]:text-marigold-text">
           <BackToMore />
-          <h1 className="text-[28px] leading-tight font-bold md:text-[32px]">{t("staff.title")}</h1>
-          <p className="text-[15px] text-ledger-text">{t("team.subtitle")}</p>
+          <h1 className="text-display leading-tight font-semibold md:text-display-lg">{t("staff.title")}</h1>
+          <p className="text-body text-ledger-text">{t("team.subtitle")}</p>
         </div>
         <div className="flex flex-wrap items-end gap-x-7 gap-y-3.5 border-t border-ledger-outline pt-3">
           <dl className="flex gap-6">
             <div>
               <dt className="text-sm font-semibold text-ledger-text">{t("team.figMembers")}</dt>
-              <dd className="text-2xl font-bold text-marigold-text">{members ? people(members.length) : "–"}</dd>
+              <dd className="text-title font-bold text-marigold-text">{members ? people(members.length) : "–"}</dd>
             </div>
             <div>
               <dt className="text-sm font-semibold text-ledger-text">{t("team.figNew")}</dt>
-              <dd className="text-2xl font-bold">{members ? people(notYet) : "–"}</dd>
+              <dd className="text-title font-bold">{members ? people(notYet) : "–"}</dd>
             </div>
           </dl>
           {billing && seats && (
@@ -116,7 +116,7 @@ export function StaffPage() {
                   />
                 </div>
               )}
-              <span className="text-[13px] text-ledger-text">{t("team.seatsNote")}</span>
+              <span className="text-meta text-ledger-text">{t("team.seatsNote")}</span>
             </div>
           )}
         </div>
@@ -142,7 +142,7 @@ function Members({ members }: { members?: Member[] }) {
   const t = useLooseT();
   return (
     <section aria-labelledby="members-title" className={CARD}>
-      <h2 id="members-title" className="text-xl font-bold">
+      <h2 id="members-title" className="text-heading font-semibold">
         {t("team.members")}
       </h2>
       <ul>
@@ -200,7 +200,7 @@ function MemberRow({ member, first }: { member: Member; first: boolean }) {
           {member.name}
           {member.you && <span className="font-normal text-muted-foreground">{t("team.you")}</span>}
           {member.awaitingFirstSignIn && (
-            <span className="rounded-full bg-[#FFF4DE] px-2.25 text-[13px] font-bold text-[#6B4A10]">
+            <span className="rounded-full bg-[#FFF4DE] px-2.25 text-meta font-bold text-[#6B4A10]">
               {t("team.notYet")}
             </span>
           )}
@@ -283,7 +283,7 @@ function Menu({ label, actions }: { label: string; actions: MenuAction[] }) {
       className={MENU_TRIGGER}
       onClick={() => setWanted(true)}
     >
-      <span aria-hidden="true" className="text-lg leading-none font-bold">
+      <span aria-hidden="true" className="text-lead leading-none font-bold">
         ⋯
       </span>
     </button>
@@ -318,12 +318,12 @@ function Credentials({
     <>
       <dl className="flex flex-col gap-2 rounded-[14px] bg-ledger p-3.5 text-white">
         <div>
-          <dt className="text-[13px] font-semibold text-ledger-text">{t("team.loginId")}</dt>
-          <dd className="text-[22px] font-bold tracking-wide break-all">{loginId}</dd>
+          <dt className="text-meta font-semibold text-ledger-text">{t("team.loginId")}</dt>
+          <dd className="text-title font-bold tracking-wide break-all">{loginId}</dd>
         </div>
         <div>
-          <dt className="text-[13px] font-semibold text-ledger-text">{t("team.startingPassword")}</dt>
-          <dd className="font-mono text-[22px] font-bold tracking-widest text-marigold-text">{password}</dd>
+          <dt className="text-meta font-semibold text-ledger-text">{t("team.startingPassword")}</dt>
+          <dd className="font-mono text-title font-bold tracking-widest text-marigold-text">{password}</dd>
         </div>
       </dl>
       <div className="flex flex-wrap gap-2">
@@ -340,7 +340,7 @@ function Credentials({
           rel="noopener noreferrer"
           className={cn(
             SOLID,
-            "h-11 flex-[1_1_auto] text-[15px] whitespace-nowrap no-underline hover:text-primary-foreground",
+            "h-11 flex-[1_1_auto] text-body whitespace-nowrap no-underline hover:text-primary-foreground",
           )}
         >
           {t("team.whatsapp")}
@@ -419,7 +419,7 @@ function AddMember({ full, limit }: { full: boolean; limit: number }) {
           >
             <Check className="size-5 text-primary" strokeWidth={2.6} />
           </span>
-          <h2 id={`${id}-done`} className="text-[19px] font-bold">
+          <h2 id={`${id}-done`} className="text-heading font-semibold">
             {t("team.added", { name: result.member.name })}
           </h2>
         </div>
@@ -432,7 +432,7 @@ function AddMember({ full, limit }: { full: boolean; limit: number }) {
           />
         ) : (
           <>
-            <p className="text-[15px] text-[#3E4842]">{t("team.existing")}</p>
+            <p className="text-body text-[#3E4842]">{t("team.existing")}</p>
             <p role="status" className="text-sm font-semibold text-primary">
               {result.sentBy === "SMS"
                 ? t("team.toldSMS")
@@ -440,7 +440,7 @@ function AddMember({ full, limit }: { full: boolean; limit: number }) {
                   ? t("team.toldEMAIL")
                   : t("team.toldNone")}
             </p>
-            <p className="text-[13px] text-muted-foreground">{t("team.existingNote")}</p>
+            <p className="text-meta text-muted-foreground">{t("team.existingNote")}</p>
           </>
         )}
         <button type="button" className={OUTLINE} onClick={() => setAdded(undefined)}>
@@ -452,7 +452,7 @@ function AddMember({ full, limit }: { full: boolean; limit: number }) {
   return (
     <section aria-labelledby={`${id}-title`} className={cn(CARD, "border-[1.5px] border-mint-line")}>
       <div>
-        <h2 id={`${id}-title`} className="text-xl font-bold">
+        <h2 id={`${id}-title`} className="text-heading font-semibold">
           {t("team.addTitle")}
         </h2>
         <p className="text-sm text-muted-foreground">{t("team.addHint")}</p>
@@ -496,7 +496,7 @@ function AddMember({ full, limit }: { full: boolean; limit: number }) {
             }
           />
           <fieldset className="flex flex-col gap-2">
-            <legend className="mb-1.5 text-[15px] font-semibold">{t("team.as")}</legend>
+            <legend className="mb-1.5 text-body font-semibold">{t("team.as")}</legend>
             {ASSIGNABLE.map((option) => {
               const on = role === option;
               const allowed = mayManage(business, option);
@@ -505,7 +505,7 @@ function AddMember({ full, limit }: { full: boolean; limit: number }) {
                   key={option}
                   className={cn(
                     "flex items-start gap-2.5 rounded-xl border-[1.5px] px-3 py-2.5 has-focus-visible:ring-3 has-focus-visible:ring-ring/50",
-                    on ? "border-primary bg-[#F3F9F6]" : "border-input bg-card",
+                    on ? "border-primary bg-mint-hover" : "border-input bg-card",
                     allowed ? "cursor-pointer" : "cursor-default opacity-60",
                   )}
                 >
@@ -518,7 +518,7 @@ function AddMember({ full, limit }: { full: boolean; limit: number }) {
                   />
                   <span>
                     <span className="block font-bold">{t(`business.role.${option}`)}</span>
-                    <span className="block text-[13px] text-[#3E4842]">{t(`team.${option}Hint`)}</span>
+                    <span className="block text-meta text-[#3E4842]">{t(`team.${option}Hint`)}</span>
                   </span>
                 </label>
               );
@@ -547,11 +547,11 @@ function FreePlan() {
       >
         <UserPlus className="size-6" />
       </span>
-      <h2 id="free-title" className="text-[19px] font-bold">
+      <h2 id="free-title" className="text-heading font-semibold">
         {t("team.freeTitle")}
       </h2>
-      <p className="text-[15px] text-[#3E4842]">{t("team.freeHint")}</p>
-      <Link to="/billing" className={cn(SOLID, "h-11.5 w-fit text-[15px] no-underline hover:text-primary-foreground")}>
+      <p className="text-body text-[#3E4842]">{t("team.freeHint")}</p>
+      <Link to="/billing" className={cn(SOLID, "h-11.5 w-fit text-body no-underline hover:text-primary-foreground")}>
         {t("team.seePlans")}
       </Link>
     </section>
@@ -612,7 +612,7 @@ function NewPasswordDialog({ member, onClose }: { member: Member; onClose: () =>
               <button
                 type="button"
                 disabled={send.isPending}
-                className={cn(SOLID, "h-11 text-[15px]")}
+                className={cn(SOLID, "h-11 text-body")}
                 onClick={() => send.mutate()}
               >
                 {t("team.sendPassword")}
@@ -736,12 +736,10 @@ function Matrix() {
     <section aria-labelledby="matrix-title" className={cn(CARD, editing && "border-[1.5px] border-primary")}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 id="matrix-title" className="text-lg font-bold">
+          <h2 id="matrix-title" className="text-lead font-semibold">
             {t("team.matrix")}
           </h2>
-          <p className="text-[13px] text-muted-foreground">
-            {editing ? t("team.matrixEditing") : t("team.matrixHint")}
-          </p>
+          <p className="text-meta text-muted-foreground">{editing ? t("team.matrixEditing") : t("team.matrixHint")}</p>
         </div>
         {isOwner && !editing && saved && (
           <button
@@ -793,7 +791,7 @@ function Matrix() {
             <th scope="row" className="px-1 py-2 text-left font-normal">
               {t("team.areaOwner")}
               {editing && (
-                <span className="flex items-center gap-1 text-xs text-muted-foreground">
+                <span className="flex items-center gap-1 text-meta text-muted-foreground">
                   <Lock aria-hidden="true" className="size-3" />
                   {t("team.ownerOnlyLock")}
                 </span>
@@ -807,7 +805,7 @@ function Matrix() {
       </table>
       {editing && (
         <>
-          <p className="rounded-xl bg-[#FFF4DE] px-3 py-2.5 text-[13px] leading-relaxed text-[#6B4A10]">
+          <p className="rounded-xl bg-[#FFF4DE] px-3 py-2.5 text-meta leading-relaxed text-[#6B4A10]">
             {t("team.matrixNote")}
           </p>
           {save.error && (
@@ -830,7 +828,7 @@ function Matrix() {
               <button
                 type="button"
                 disabled={save.isPending}
-                className={cn(SOLID, "h-11 text-[15px]")}
+                className={cn(SOLID, "h-11 text-body")}
                 onClick={() => draft && save.mutate(draft)}
               >
                 {changes ? t("team.saveCount", { count: format.number(changes) }) : t("team.save")}

@@ -43,7 +43,7 @@ export function BusinessSwitcher({ wide = false }: { wide?: boolean }) {
           <span className="sr-only">{t("business.switch")}: </span>
           {business.name}
         </span>
-        {wide && <span className="text-[13px] text-ledger-text">{t(`business.role.${business.role}`)}</span>}
+        {wide && <span className="text-meta text-ledger-text">{t(`business.role.${business.role}`)}</span>}
       </span>
       <ChevronsUpDown
         aria-hidden="true"
