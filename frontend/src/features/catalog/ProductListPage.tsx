@@ -176,11 +176,24 @@ function usePriceText() {
   };
 }
 
-function LowStockBadge() {
+/**
+ * How many can be sold. Low stock is the one number a row raises its voice for: warning ink and a
+ * warning sign, with the words for screen readers, rather than a tag on every row that is low.
+ */
+function Available({ product, className }: { product: ProductSummary; className?: string }) {
   const { t } = useTranslation();
+  const format = useFormat();
   return (
-    <span className="inline-block flex-none rounded-full bg-warning px-2 text-meta font-semibold text-warning-foreground">
-      {t("products.lowStock")}
+    <span
+      className={cn(
+        "inline-flex items-center gap-1",
+        product.lowStock ? "font-semibold text-warning-foreground" : "text-foreground",
+        className,
+      )}
+    >
+      {product.lowStock && <TriangleAlert aria-hidden="true" className="size-3.5 flex-none" />}
+      {format.number(product.available)}
+      {product.lowStock && <span className="sr-only">, {t("products.lowStock")}</span>}
     </span>
   );
 }
@@ -197,13 +210,18 @@ function ProductCard({ product }: { product: ProductSummary }) {
     >
       <Thumbnail src={product.thumbnail} className="size-16" />
       <span className="flex min-w-0 flex-1 flex-col">
-        <span className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
-          <span className="font-semibold">{product.name}</span>
-          {product.lowStock && <LowStockBadge />}
-        </span>
+        <span className="font-semibold">{product.name}</span>
         <span className="text-meta text-muted-foreground">
           {t("products.variantCount", { count: format.number(product.activeVariants) })} ·{" "}
-          {t("products.available", { count: format.number(product.available) })}
+          {product.lowStock ? (
+            <span className="font-semibold text-warning-foreground">
+              <TriangleAlert aria-hidden="true" className="mr-0.5 inline size-3.5 align-[-2px]" />
+              {t("products.available", { count: format.number(product.available) })}
+              <span className="sr-only">, {t("products.lowStock")}</span>
+            </span>
+          ) : (
+            t("products.available", { count: format.number(product.available) })
+          )}
         </span>
         <span className="mt-0.5 text-body font-semibold">{priceText(product)}</span>
       </span>
@@ -276,15 +294,7 @@ function ProductTable({ products }: { products: ProductSummary[] }) {
                 </span>
               </td>
               <td className="px-3 py-2 text-right">
-                <span
-                  className={cn(
-                    "block text-lead font-semibold",
-                    product.lowStock ? "text-warning-foreground" : "text-primary",
-                  )}
-                >
-                  {format.number(product.available)}
-                </span>
-                {product.lowStock && <LowStockBadge />}
+                <Available product={product} className="text-lead" />
               </td>
               <td className="px-3 py-2 text-right font-semibold whitespace-nowrap">{priceText(product)}</td>
               <td className="pr-4 text-right">

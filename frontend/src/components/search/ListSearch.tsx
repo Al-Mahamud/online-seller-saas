@@ -1,9 +1,8 @@
 import { Calendar, ChevronDown, Clock, type LucideIcon, Search, SlidersHorizontal, X } from "lucide-react";
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { DateField } from "@/components/form/DateField";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { dhakaToday } from "@/lib/dates";
 import { useFormat } from "@/lib/format";
@@ -420,7 +419,6 @@ function DateChoices({
   onTo: (day: string) => void;
 }) {
   const { t } = useTranslation();
-  const id = useId();
   const picked = presetOf(from, to);
   return (
     <div className="flex flex-col gap-3">
@@ -438,33 +436,25 @@ function DateChoices({
         ))}
       </div>
       <div className="grid grid-cols-2 gap-2.5">
-        <div className="flex min-w-0 flex-col gap-1">
-          <Label htmlFor={`${id}-from`} className="text-sm font-semibold text-[#3e4842]">
-            {t("search.from")}
-          </Label>
-          <Input
-            id={`${id}-from`}
-            type="date"
-            max={to || dhakaToday()}
-            className="h-11 rounded-[10px] px-2"
-            value={from}
-            onChange={(event) => onFrom(event.target.value)}
-          />
-        </div>
-        <div className="flex min-w-0 flex-col gap-1">
-          <Label htmlFor={`${id}-to`} className="text-sm font-semibold text-[#3e4842]">
-            {t("search.to")}
-          </Label>
-          <Input
-            id={`${id}-to`}
-            type="date"
-            min={from || undefined}
-            max={dhakaToday()}
-            className="h-11 rounded-[10px] px-2"
-            value={to}
-            onChange={(event) => onTo(event.target.value)}
-          />
-        </div>
+        <DateField
+          className="min-w-0 gap-1"
+          label={t("search.from")}
+          labelClassName="text-sm text-[#3e4842]"
+          boxClassName="h-11 rounded-[10px] px-2 md:h-11"
+          max={to || dhakaToday()}
+          value={from}
+          onChange={(event) => onFrom(event.target.value)}
+        />
+        <DateField
+          className="min-w-0 gap-1"
+          label={t("search.to")}
+          labelClassName="text-sm text-[#3e4842]"
+          boxClassName="h-11 rounded-[10px] px-2 md:h-11"
+          min={from || undefined}
+          max={dhakaToday()}
+          value={to}
+          onChange={(event) => onTo(event.target.value)}
+        />
       </div>
     </div>
   );

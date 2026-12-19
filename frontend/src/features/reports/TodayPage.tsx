@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { can, useBusiness } from "@/api/business";
 import { errorMessages } from "@/api/query";
-import { Field } from "@/components/form/Field";
+import { DateField } from "@/components/form/DateField";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { useCanWrite } from "@/features/billing/status";
@@ -60,15 +60,13 @@ export function TodayPage() {
           </div>
           <div className="flex flex-wrap items-end gap-2.5">
             {!isNew && (
-              <div className="w-44 [&_input]:bg-card [&_input]:text-foreground">
-                <Field
-                  label={t("today.pickDay")}
-                  type="date"
-                  max={today}
-                  value={day}
-                  onChange={(event) => choose(event.target.value)}
-                />
-              </div>
+              <DateField
+                className="w-44"
+                label={t("today.pickDay")}
+                max={today}
+                value={day}
+                onChange={(event) => choose(event.target.value)}
+              />
             )}
             {canWrite && (
               <Button asChild className="h-11 rounded-[10px] text-base font-semibold max-md:hidden">
@@ -91,7 +89,7 @@ export function TodayPage() {
         )}
         {isNew && overview && <GetStarted overview={overview} />}
         {!isNew && (
-          <div className="flex flex-wrap items-stretch gap-4.5">
+          <div className="flex flex-wrap items-start gap-4.5">
             {data && overview && <Attention data={data} overview={overview} />}
             <Business data={data} isToday={isToday}>
               <SalesChart today={today} chosen={day} onChoose={choose} />
@@ -293,7 +291,7 @@ function Attention({ data, overview }: { data: Today; overview: Overview }) {
   const { lateParcels, stuckCod } = overview;
   const clear = lateParcels === 0 && stuckCod.length === 0 && data.lowStock === 0;
   return (
-    <section aria-labelledby="attention" className={cn(CARD, "flex-[5_1_320px] gap-1.5 px-3 md:px-3")}>
+    <section aria-labelledby="attention" className={cn(CARD, "flex-[1_1_280px] gap-1.5 px-3 md:px-3")}>
       <h2 id="attention" className="mx-2 text-heading font-semibold">
         {t("today.attention")}
       </h2>
@@ -367,7 +365,7 @@ function Business({
   const format = useFormat();
   const profit = data?.profit;
   return (
-    <section aria-labelledby="business" className={cn(CARD, "flex-[7_1_420px]")}>
+    <section aria-labelledby="business" className={cn(CARD, "flex-[2_1_560px]")}>
       <h2 id="business" className="text-heading font-semibold">
         {t("today.business")}
       </h2>

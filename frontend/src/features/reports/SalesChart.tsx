@@ -57,10 +57,15 @@ export function SalesChart({
               onMouseEnter={() => setHovered(row.key)}
               onMouseLeave={() => setHovered(undefined)}
             >
-              <span
-                className={cn("block w-full rounded-t-[5px]", isChosen ? "bg-primary" : "bg-[#BFDCCF]")}
-                style={{ height: `${height}%` }}
-              />
+              {height === 0 ? (
+                // A day with no sales keeps a mark on the baseline, so the week reads as seven days.
+                <span className={cn("block h-0.5 w-full rounded-full", isChosen ? "bg-primary" : "bg-input")} />
+              ) : (
+                <span
+                  className={cn("block w-full rounded-t-[5px]", isChosen ? "bg-primary" : "bg-[#BFDCCF]")}
+                  style={{ height: `${height}%` }}
+                />
+              )}
             </button>
           );
         })}
