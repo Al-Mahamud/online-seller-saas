@@ -3,12 +3,13 @@ import { settingsQuery } from "@/api/business";
 import type { components } from "@/api/schema";
 
 export type SearchTheme = components["schemas"]["SettingsResponse"]["searchTheme"];
-export const SEARCH_THEMES: SearchTheme[] = ["LEDGER", "MINT"];
+/** The default first. */
+export const SEARCH_THEMES: SearchTheme[] = ["MINT", "LEDGER"];
 
-/** The owner's choice for the whole business; the ledger look until it's known. */
+/** The owner's choice for the whole business; the mint look, the default, until it's known. */
 export function useSearchTheme(): SearchTheme {
   const { data } = useQuery({ ...settingsQuery, staleTime: 5 * 60_000 });
-  return data?.searchTheme ?? "LEDGER";
+  return data?.searchTheme ?? "MINT";
 }
 
 /**
