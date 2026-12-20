@@ -26,7 +26,7 @@ type View = { kind: "list" } | { kind: "receive"; ids: string[] } | { kind: "sho
 
 const MAX_QUANTITY = 1_000_000;
 const QUICK = [5, 10, 20];
-const BUTTON = "h-11.5 cursor-pointer rounded-xl px-4 text-body font-bold disabled:cursor-default";
+const BUTTON = "h-11.5 cursor-pointer rounded-xl px-4 text-body font-semibold disabled:cursor-default";
 const OUTLINE =
   "border-[1.5px] border-primary bg-card text-primary hover:bg-accent disabled:border-border disabled:text-muted-foreground";
 const SOLID = "bg-primary text-primary-foreground hover:bg-primary-hover disabled:bg-[#9AA19C]";
@@ -185,7 +185,7 @@ function List({
         <span aria-hidden="true" className="flex size-14 items-center justify-center rounded-full bg-accent">
           <Check className="size-7 text-primary" strokeWidth={2.4} />
         </span>
-        <p className="text-lead font-bold">{t("lowStock.none")}</p>
+        <p className="text-lead font-semibold">{t("lowStock.none")}</p>
         <p className="max-w-sm text-body text-muted-foreground">{t("lowStock.noneHint")}</p>
         <Link to="/products" className={cn(BUTTON, OUTLINE, "flex items-center no-underline")}>
           {t("lowStock.allProducts")}
@@ -225,7 +225,7 @@ function List({
               {t(`lowStock.tab.${key}`)}
               <span
                 className={cn(
-                  "min-w-5 rounded-full px-1.5 text-meta font-bold",
+                  "min-w-5 rounded-full px-1.5 text-meta font-semibold",
                   tab === key ? "bg-white/20" : "bg-muted",
                 )}
               >
@@ -274,12 +274,12 @@ function List({
                       params={{ productId: item.productId }}
                       className="min-w-0 text-foreground no-underline hover:underline"
                     >
-                      <span className="font-bold">{item.productName}</span>
+                      <span className="font-semibold">{item.productName}</span>
                       {item.label && <span className="text-sm text-muted-foreground"> {item.label}</span>}
                     </Link>
                     <span
                       className={cn(
-                        "flex-none rounded-full px-2.25 text-meta font-bold",
+                        "flex-none rounded-full px-2.25 text-meta font-semibold",
                         empty ? "bg-danger-soft text-danger-ink" : "bg-warning text-warning-foreground",
                       )}
                     >
@@ -307,7 +307,7 @@ function List({
                     <button
                       type="button"
                       aria-label={t("lowStock.arrivedFor", { name: nameOf(item) })}
-                      className="flex h-9 flex-none cursor-pointer items-center gap-1 rounded-[10px] border-[1.5px] border-primary bg-card px-3 text-sm font-bold text-primary hover:bg-accent"
+                      className="flex h-9 flex-none cursor-pointer items-center gap-1 rounded-[10px] border-[1.5px] border-primary bg-card px-3 text-sm font-semibold text-primary hover:bg-accent"
                       onClick={() => onReceive([item.variantId])}
                     >
                       <Plus aria-hidden="true" className="size-4" strokeWidth={2.6} />
@@ -320,7 +320,7 @@ function List({
           })}
         </ul>
         {loaded && items.length > 0 && shown.length === 0 && (
-          <p className="px-4 py-7 text-center font-bold">{t("lowStock.noMatch")}</p>
+          <p className="px-4 py-7 text-center font-semibold">{t("lowStock.noMatch")}</p>
         )}
         <div className="px-4">{more}</div>
       </div>
@@ -433,7 +433,7 @@ function Receive({ items, onBack, onDone }: { items: Item[]; onBack: () => void;
               <li key={item.variantId} className={cn("flex flex-col gap-2 p-3", index > 0 && "border-t")}>
                 <div className="flex flex-wrap items-center gap-2.5">
                   <div className="min-w-0 flex-[1_1_180px]">
-                    <Label htmlFor={`${id}-${item.variantId}`} className="block font-bold break-words">
+                    <Label htmlFor={`${id}-${item.variantId}`} className="block font-semibold break-words">
                       {name}
                     </Label>
                     <p className="text-sm text-muted-foreground">
@@ -456,7 +456,7 @@ function Receive({ items, onBack, onDone }: { items: Item[]; onBack: () => void;
                       id={`${id}-${item.variantId}`}
                       inputMode="numeric"
                       aria-invalid={value === null ? true : undefined}
-                      className="h-11 w-15 text-center text-lead font-bold"
+                      className="h-11 w-15 text-center text-lead font-semibold"
                       value={texts[item.variantId] ?? ""}
                       onChange={(event) =>
                         setTexts((current) => ({ ...current, [item.variantId]: event.target.value }))
@@ -478,7 +478,7 @@ function Receive({ items, onBack, onDone }: { items: Item[]; onBack: () => void;
                       <button
                         key={n}
                         type="button"
-                        className="min-h-9 cursor-pointer rounded-full border border-mint-line bg-accent px-3 text-sm font-bold text-accent-foreground hover:bg-[#d5e9df]"
+                        className="min-h-9 cursor-pointer rounded-full border border-mint-line bg-accent px-3 text-sm font-semibold text-accent-foreground hover:bg-[#d5e9df]"
                         onClick={() => set(item, n)}
                       >
                         {t("lowStock.count", { count: format.number(n) })}
@@ -557,7 +557,7 @@ function Shopping({ items }: { items: Item[] }) {
           {items.map((item, index) => (
             <li key={item.variantId} className={cn("flex items-center gap-2 px-3 py-2", index > 0 && "border-t")}>
               <div className="min-w-0 flex-1">
-                <p className="text-body font-bold break-words">{nameOf(item)}</p>
+                <p className="text-body font-semibold break-words">{nameOf(item)}</p>
                 <p className="text-meta text-muted-foreground">
                   {t("lowStock.shopping.now", { sku: item.sku, now: count(Math.max(0, item.available)) })}
                 </p>
@@ -570,7 +570,7 @@ function Shopping({ items }: { items: Item[] }) {
               >
                 <Minus aria-hidden="true" className="size-4.5" />
               </button>
-              <span aria-live="polite" className="min-w-11 text-center font-bold">
+              <span aria-live="polite" className="min-w-11 text-center font-semibold">
                 {count(buy[item.variantId] ?? 0)}
               </span>
               <button

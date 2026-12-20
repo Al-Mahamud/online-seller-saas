@@ -77,7 +77,7 @@ export function InvoicesPage() {
               aria-pressed={option.id === tab}
               onClick={() => void navigate({ search: { tab: option.id }, replace: true })}
               className={cn(
-                "h-10 cursor-pointer rounded-[9px] px-4 text-body font-bold",
+                "h-10 cursor-pointer rounded-[9px] px-4 text-body font-semibold",
                 option.id === tab ? "bg-card text-ledger" : "text-white hover:bg-white/8",
               )}
             >
@@ -117,7 +117,7 @@ export function InvoicesPage() {
                       <Link
                         to="/admin/businesses/$businessId"
                         params={{ businessId: invoice.businessId }}
-                        className="text-lead font-bold break-words text-foreground no-underline hover:underline"
+                        className="text-lead font-semibold break-words text-foreground no-underline hover:underline"
                       >
                         {invoice.businessName}
                       </Link>
@@ -134,7 +134,7 @@ export function InvoicesPage() {
                         type="button"
                         aria-label={`${text.invoices.markPaid}: ${invoice.number}`}
                         onClick={() => setMarking(invoice)}
-                        className="min-h-11 cursor-pointer rounded-xl bg-primary px-4 font-bold text-primary-foreground hover:bg-primary/90"
+                        className="min-h-11 cursor-pointer rounded-xl bg-primary px-4 font-semibold text-primary-foreground hover:bg-primary/90"
                       >
                         {text.invoices.markPaid}
                       </button>
@@ -160,7 +160,7 @@ export function InvoicesPage() {
             type="button"
             disabled={download.isPending || !month}
             onClick={() => download.mutate()}
-            className="flex h-11.5 cursor-pointer items-center justify-center gap-2 rounded-xl border-[1.5px] border-primary font-bold text-primary hover:bg-accent disabled:opacity-60"
+            className="flex h-11.5 cursor-pointer items-center justify-center gap-2 rounded-xl border-[1.5px] border-primary font-semibold text-primary hover:bg-accent disabled:opacity-60"
           >
             <Download aria-hidden="true" className="size-4.5" />
             {text.invoices.download}
@@ -213,11 +213,11 @@ function MarkPaidDialog({ invoice, what, onClose }: { invoice: AdminInvoice; wha
       <dl className="grid grid-cols-2 gap-2">
         <div className="rounded-[10px] bg-muted/70 px-3 py-2.5">
           <dt className="text-meta text-muted-foreground">{text.invoices.amount}</dt>
-          <dd className="text-lead font-bold">{format.taka(invoice.amount)}</dd>
+          <dd className="text-lead font-semibold">{format.taka(invoice.amount)}</dd>
         </div>
         <div className="rounded-[10px] bg-muted/70 px-3 py-2.5">
           <dt className="text-meta text-muted-foreground">{text.invoices.askedOn}</dt>
-          <dd className="text-lead font-bold">{format.date(invoice.createdAt)}</dd>
+          <dd className="text-lead font-semibold">{format.date(invoice.createdAt)}</dd>
         </div>
       </dl>
       <p className="-mt-1 text-sm text-muted-foreground">{what}</p>

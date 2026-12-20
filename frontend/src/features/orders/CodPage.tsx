@@ -53,7 +53,7 @@ export function CodPage() {
           className="md:relative md:overflow-hidden md:rounded-2xl md:bg-ledger md:pt-4.5 md:pr-6 md:pb-5 md:pl-14 md:text-white"
         >
           <div aria-hidden="true" className="absolute inset-y-0 left-7 hidden w-0.5 bg-marigold md:block" />
-          {nothing && <p className="text-lead font-bold">{t("cod.none")}</p>}
+          {nothing && <p className="text-lead font-semibold">{t("cod.none")}</p>}
           {summary.data && !nothing && (
             <dl className="flex flex-col gap-2.5 md:grid md:grid-cols-2 md:gap-6">
               <div>
@@ -97,7 +97,7 @@ export function CodPage() {
       <div className="flex flex-col gap-3.5 max-md:relative max-md:-mx-4 max-md:-mt-7.5 max-md:rounded-t-3xl max-md:bg-background max-md:px-3.5 max-md:pt-3.5">
         {summary.isSuccess && filtered && couriers.length === 0 && (
           <div className="flex flex-col items-center gap-2.5 rounded-[14px] border bg-card px-4 py-8 text-center">
-            <p className="text-lead font-bold">{t("cod.noMatch")}</p>
+            <p className="text-lead font-semibold">{t("cod.noMatch")}</p>
             <Button variant="outline" className="h-11.5 rounded-[10px] border-[1.5px] px-4.5" onClick={resetSearch}>
               {t("cod.showAll")}
             </Button>
@@ -181,7 +181,7 @@ function CourierBoard({ couriers, filtered }: { couriers: CodCourier[]; filtered
                 onClick={() => open(courier)}
                 onKeyDown={(event) => move(event, index)}
               >
-                <span className="block font-bold md:text-lead">{courier.name}</span>
+                <span className="block font-semibold md:text-lead">{courier.name}</span>
                 <span className="block text-sm font-semibold md:text-muted-foreground">
                   {courier.matchedParcels > 0
                     ? format.taka(courier.matchedAmount)
@@ -219,7 +219,7 @@ function Amount({ parcel }: { parcel: CodParcel }) {
   const format = useFormat();
   return (
     <>
-      <span className="block font-bold">{format.taka(collected(parcel))}</span>
+      <span className="block font-semibold">{format.taka(collected(parcel))}</span>
       {collected(parcel) < parcel.codExpected && (
         <span className="block text-sm font-semibold text-warning-foreground">
           {t("cod.expected", { amount: format.taka(parcel.codExpected) })}
@@ -328,7 +328,7 @@ function CourierPanel({
   );
   const allLabel = t(filtered ? "cod.selectAllFound" : "cod.selectAll");
   const orderLink = (parcel: CodParcel) => (
-    <Link to="/orders/$orderId" params={{ orderId: parcel.orderId }} className="font-bold text-primary">
+    <Link to="/orders/$orderId" params={{ orderId: parcel.orderId }} className="font-semibold text-primary">
       {format.orderNumber(parcel.orderNumberLabel)}
     </Link>
   );
@@ -345,7 +345,7 @@ function CourierPanel({
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5 px-3.5 py-3 md:px-5 md:py-3.5">
         <div className="min-w-0 flex-[1_1_260px]">
           <h2 className="text-heading font-semibold md:text-title">{courier.name}</h2>
-          <p className="text-body font-bold">
+          <p className="text-body font-semibold">
             {found.parcels === 0
               ? t("cod.noneOwed")
               : t(filtered ? "cod.foundOwes" : "cod.courierOwes", {
@@ -372,7 +372,7 @@ function CourierPanel({
           <div className="flex flex-col gap-0.75 max-md:w-full">
             <Button
               disabled={chosen.parcels === 0}
-              className="h-12.5 rounded-[10px] px-5 text-lead font-bold md:h-11.5 md:text-base"
+              className="h-12.5 rounded-[10px] px-5 text-lead font-semibold md:h-11.5 md:text-base"
               onClick={() => {
                 setProblem(undefined);
                 setConfirming(true);

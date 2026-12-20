@@ -54,7 +54,7 @@ export function CustomersPage() {
               )}
             </div>
             {addButton(
-              "h-11.5 flex-none rounded-[10px] text-base font-bold max-md:bg-marigold-text max-md:text-ledger max-md:hover:bg-marigold",
+              "h-11.5 flex-none rounded-[10px] text-base font-semibold max-md:bg-marigold-text max-md:text-ledger max-md:hover:bg-marigold",
             )}
           </div>
         </div>
@@ -70,7 +70,7 @@ export function CustomersPage() {
       <div className="flex flex-col gap-3.5 max-md:relative max-md:-mx-4 max-md:-mt-7.5 max-md:rounded-t-3xl max-md:bg-background max-md:px-3.5 max-md:pt-3.5">
         {customers.isSuccess && items.length === 0 && (
           <div className="flex flex-col items-center gap-2.5 rounded-[14px] border bg-card px-4 py-8 text-center">
-            <p className="text-lead font-bold">{q ? t("customers.noMatch") : t("customers.none")}</p>
+            <p className="text-lead font-semibold">{q ? t("customers.noMatch") : t("customers.none")}</p>
             {q ? (
               <Button
                 variant="outline"
@@ -82,7 +82,7 @@ export function CustomersPage() {
             ) : (
               <>
                 <p className="text-body text-muted-foreground">{t("customers.noneHint")}</p>
-                {addButton("h-11.5 rounded-[10px] px-4.5 text-base font-bold")}
+                {addButton("h-11.5 rounded-[10px] px-4.5 text-base font-semibold")}
               </>
             )}
           </div>
@@ -138,14 +138,14 @@ function CustomerRows({ customers }: { customers: Customer[] }) {
                 <Link
                   to="/customers/$customerId"
                   params={{ customerId: customer.id }}
-                  className="font-bold text-foreground no-underline after:absolute after:inset-0"
+                  className="font-semibold text-foreground no-underline after:absolute after:inset-0"
                 >
                   {customer.name} <span className="sr-only">{format.phone(customer.phone)}</span>
                 </Link>
               </td>
               <td className="px-3 py-3">{format.phone(customer.phone)}</td>
               <td className="truncate px-3 py-3 text-muted-foreground">{placeOf(customer) || "–"}</td>
-              <td className="px-3 py-3 text-right font-bold">
+              <td className="px-3 py-3 text-right font-semibold">
                 {t("customers.countOnly", { count: format.number(customer.orderCount) })}
               </td>
               <td className="py-3 pr-5 pl-3 text-right">
@@ -163,7 +163,7 @@ function CustomerRows({ customers }: { customers: Customer[] }) {
               params={{ customerId: customer.id }}
               className="min-w-0 flex-1 text-foreground no-underline after:absolute after:inset-0"
             >
-              <span className="block truncate font-bold">{customer.name}</span>
+              <span className="block truncate font-semibold">{customer.name}</span>
               <span className="block text-sm text-muted-foreground">{format.phone(customer.phone)}</span>
               <span className="block text-sm text-muted-foreground">
                 {customer.orderCount > 0

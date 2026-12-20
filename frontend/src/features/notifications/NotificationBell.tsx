@@ -18,7 +18,7 @@ function Count({ shown, className }: { shown: string; className?: string }) {
   return (
     <span
       className={cn(
-        "flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-meta font-bold text-primary-foreground",
+        "flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-meta font-semibold text-primary-foreground",
         className,
       )}
     >

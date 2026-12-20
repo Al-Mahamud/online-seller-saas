@@ -150,7 +150,7 @@ export function StockDialog({ product, onClose }: { product: Product; onClose: (
               <span
                 aria-hidden="true"
                 className={cn(
-                  "flex size-8.5 flex-none items-center justify-center rounded-[9px] text-heading leading-none font-bold",
+                  "flex size-8.5 flex-none items-center justify-center rounded-[9px] text-heading leading-none font-semibold",
                   kind === option ? "bg-primary text-primary-foreground" : "bg-muted text-[#2B342F]",
                 )}
               >
@@ -182,7 +182,7 @@ export function StockDialog({ product, onClose }: { product: Product; onClose: (
                 <div className="col-span-2 flex flex-wrap items-baseline justify-between gap-x-2.5 md:col-span-1 md:block">
                   <Label
                     htmlFor={`${id}-${variant.id}`}
-                    className="text-base leading-normal font-bold md:font-semibold"
+                    className="text-base leading-normal font-semibold md:font-semibold"
                   >
                     {variant.label || product.name}
                   </Label>
@@ -198,7 +198,7 @@ export function StockDialog({ product, onClose }: { product: Product; onClose: (
                 <div className="relative">
                   <span
                     aria-hidden="true"
-                    className="absolute top-1/2 left-3 -translate-y-1/2 text-lead font-bold text-muted-foreground"
+                    className="absolute top-1/2 left-3 -translate-y-1/2 text-lead font-semibold text-muted-foreground"
                   >
                     {SIGNS[kind]}
                   </span>
@@ -219,7 +219,7 @@ export function StockDialog({ product, onClose }: { product: Product; onClose: (
                   <span className="block text-meta text-muted-foreground md:sr-only">{t("stock.afterColumn")}</span>
                   <span
                     className={cn(
-                      "block text-lead leading-tight font-bold",
+                      "block text-lead leading-tight font-semibold",
                       line.state === "ok" ? "text-primary" : "text-muted-foreground",
                     )}
                   >

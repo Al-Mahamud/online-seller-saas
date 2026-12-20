@@ -99,7 +99,7 @@ export function SubscriptionBanner() {
           <Link
             to="/billing"
             className={cn(
-              "flex h-10 flex-none items-center rounded-[10px] px-4 text-body font-bold no-underline hover:text-white",
+              "flex h-10 flex-none items-center rounded-[10px] px-4 text-body font-semibold no-underline hover:text-white",
               look.button,
             )}
           >

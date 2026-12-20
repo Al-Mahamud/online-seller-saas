@@ -60,7 +60,7 @@ export function BusinessesPage() {
             </div>
             <button
               type="submit"
-              className="h-12 flex-none cursor-pointer rounded-xl bg-marigold-text px-4.5 text-base font-bold text-ledger hover:bg-marigold"
+              className="h-12 flex-none cursor-pointer rounded-xl bg-marigold-text px-4.5 text-base font-semibold text-ledger hover:bg-marigold"
             >
               {text.businesses.find}
             </button>
@@ -96,11 +96,11 @@ export function BusinessesPage() {
 
       {data?.items.length === 0 && (
         <div className="flex flex-col items-center gap-3 rounded-2xl border bg-card px-4 py-9 text-center">
-          <p className="text-lead font-bold">{text.businesses.none}</p>
+          <p className="text-lead font-semibold">{text.businesses.none}</p>
           {(filters.q || filters.plan || filters.state) && (
             <button
               type="button"
-              className="min-h-11 cursor-pointer rounded-[10px] border-[1.5px] border-primary px-4 font-bold text-primary hover:bg-accent"
+              className="min-h-11 cursor-pointer rounded-[10px] border-[1.5px] border-primary px-4 font-semibold text-primary hover:bg-accent"
               onClick={() => void navigate({ search: {}, replace: true })}
             >
               {text.businesses.seeAll}
@@ -142,7 +142,7 @@ export function BusinessesPage() {
                       <Link
                         to="/admin/businesses/$businessId"
                         params={{ businessId: row.business.id }}
-                        className="block font-bold text-foreground no-underline hover:underline"
+                        className="block font-semibold text-foreground no-underline hover:underline"
                       >
                         {row.business.name}
                       </Link>
@@ -177,7 +177,7 @@ export function BusinessesPage() {
                   <Link
                     to="/admin/businesses/$businessId"
                     params={{ businessId: row.business.id }}
-                    className="min-w-0 font-bold break-words text-foreground no-underline"
+                    className="min-w-0 font-semibold break-words text-foreground no-underline"
                   >
                     {row.business.name}
                   </Link>

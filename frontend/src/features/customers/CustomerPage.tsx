@@ -97,7 +97,7 @@ export function CustomerPage() {
         <div className="flex flex-col gap-2 max-md:w-full md:w-65 md:flex-none">
           <Button
             asChild
-            className="h-12 rounded-[10px] bg-marigold-text text-base font-bold text-ledger hover:bg-marigold hover:text-ledger"
+            className="h-12 rounded-[10px] bg-marigold-text text-base font-semibold text-ledger hover:bg-marigold hover:text-ledger"
           >
             <Link to="/orders/new" search={{ phone: customer.phone }} className="text-ledger no-underline">
               <Plus aria-hidden="true" strokeWidth={2.5} />
@@ -150,7 +150,7 @@ export function CustomerPage() {
           {hasRole(business, "MANAGER") && can(business, "CUSTOMERS") && (
             <button
               type="button"
-              className="min-h-11.5 w-full cursor-pointer rounded-[10px] bg-destructive px-5 text-body font-bold text-white hover:bg-danger-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destructive"
+              className="min-h-11.5 w-full cursor-pointer rounded-[10px] bg-destructive px-5 text-body font-semibold text-white hover:bg-danger-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destructive"
               onClick={() => {
                 setProblem(undefined);
                 setDialog("delete");
@@ -217,7 +217,7 @@ function OrdersSection({ phone }: { phone: string }) {
                   className="flex items-center justify-between gap-3 px-5 py-2.5 text-foreground no-underline hover:bg-background max-md:px-4"
                 >
                   <span className="min-w-0">
-                    <span className="block font-bold text-primary">{format.orderNumber(order.numberLabel)}</span>
+                    <span className="block font-semibold text-primary">{format.orderNumber(order.numberLabel)}</span>
                     <span className="block text-sm text-muted-foreground">
                       {t("customers.orderLine", {
                         count: format.number(order.itemCount),
@@ -226,7 +226,7 @@ function OrdersSection({ phone }: { phone: string }) {
                     </span>
                   </span>
                   <span className="flex flex-none flex-col items-end gap-0.75">
-                    <span className="font-bold">{format.taka(order.total)}</span>
+                    <span className="font-semibold">{format.taka(order.total)}</span>
                     <StatusBadge status={order.status} />
                   </span>
                 </Link>

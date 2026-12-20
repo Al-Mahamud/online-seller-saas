@@ -91,7 +91,7 @@ export function PlanBadge({ code, className }: { code: string; className?: strin
   return (
     <span
       className={cn(
-        "inline-block rounded-full px-2.5 text-meta leading-6 font-bold whitespace-nowrap",
+        "inline-block rounded-full px-2.5 text-meta leading-6 font-semibold whitespace-nowrap",
         PLAN_LOOK[code] ?? "bg-muted text-foreground/80",
         className,
       )}
@@ -142,7 +142,7 @@ export function HeroChips<T extends string>({
           aria-pressed={option.value === value}
           onClick={() => onChange(option.value)}
           className={cn(
-            "min-h-9.5 cursor-pointer rounded-full border-[1.5px] px-3 text-sm font-bold",
+            "min-h-9.5 cursor-pointer rounded-full border-[1.5px] px-3 text-sm font-semibold",
             option.value === value
               ? "border-marigold-text bg-marigold-text text-ledger"
               : "border-ledger-outline text-white hover:bg-white/8",

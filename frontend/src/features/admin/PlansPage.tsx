@@ -59,7 +59,7 @@ export function PlansPage() {
               </div>
               <span
                 className={cn(
-                  "rounded-full px-2.5 text-meta leading-6 font-bold whitespace-nowrap",
+                  "rounded-full px-2.5 text-meta leading-6 font-semibold whitespace-nowrap",
                   plan.isPublic ? "bg-accent text-accent-foreground" : "bg-muted text-foreground/80",
                 )}
               >
@@ -81,12 +81,12 @@ export function PlansPage() {
               {SHOWN.map((metric) => (
                 <div key={metric} className="flex justify-between gap-2.5 border-t border-muted py-2 text-body">
                   <dt className="text-foreground/80">{text.plans.limit[metric]}</dt>
-                  <dd className="font-bold">{limitText(plan.limits[metric])}</dd>
+                  <dd className="font-semibold">{limitText(plan.limits[metric])}</dd>
                 </div>
               ))}
               <div className="flex justify-between gap-2.5 border-t border-muted py-2 text-body">
                 <dt className="text-foreground/80">{text.plans.limit.report_days}</dt>
-                <dd className="font-bold">
+                <dd className="font-semibold">
                   {plan.limits.report_days === null || plan.limits.report_days === undefined
                     ? text.plans.allTime
                     : text.plans.reports(format.number(plan.limits.report_days))}
@@ -94,12 +94,12 @@ export function PlansPage() {
               </div>
               <div className="flex justify-between gap-2.5 border-t border-muted py-2 text-body">
                 <dt className="text-foreground/80">{text.plans.downloads}</dt>
-                <dd className="font-bold">{plan.exports ? text.plans.yes : text.plans.no}</dd>
+                <dd className="font-semibold">{plan.exports ? text.plans.yes : text.plans.no}</dd>
               </div>
             </dl>
             <Button
               variant="outline"
-              className="mt-auto h-11 rounded-xl border-[1.5px] border-primary text-body font-bold text-primary"
+              className="mt-auto h-11 rounded-xl border-[1.5px] border-primary text-body font-semibold text-primary"
               aria-label={`${text.plans.edit}: ${plan.nameEn}`}
               aria-expanded={editing?.code === plan.code}
               onClick={() => setEditing(plan)}
@@ -258,10 +258,10 @@ function PlanEditor({ plan, onClose }: { plan: AdminPlan; onClose: () => void })
         </Label>
       </div>
       <div className="flex justify-end gap-2">
-        <Button variant="ghost" className="h-11 px-4 text-body font-bold" onClick={onClose}>
+        <Button variant="ghost" className="h-11 px-4 text-body font-semibold" onClick={onClose}>
           {text.plans.cancel}
         </Button>
-        <Button className="h-11 px-4.5 text-body font-bold" disabled={save.isPending} onClick={submit}>
+        <Button className="h-11 px-4.5 text-body font-semibold" disabled={save.isPending} onClick={submit}>
           {text.plans.save}
         </Button>
       </div>

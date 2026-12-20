@@ -54,12 +54,12 @@ export default function BusinessMenu({ className, children }: { className: strin
           <div className="flex items-center gap-2.5 px-2.5 py-2 text-foreground">
             <span
               aria-hidden="true"
-              className="flex size-10 flex-none items-center justify-center rounded-full bg-accent font-bold text-accent-foreground"
+              className="flex size-10 flex-none items-center justify-center rounded-full bg-accent font-semibold text-accent-foreground"
             >
               {initials(me.name)}
             </span>
             <span className="min-w-0">
-              <span className="block truncate text-base font-bold">{me.name}</span>
+              <span className="block truncate text-base font-semibold">{me.name}</span>
               <span className="block truncate text-sm text-muted-foreground">
                 {me.email ?? (me.phone && format.phone(me.phone))}
               </span>
@@ -67,7 +67,7 @@ export default function BusinessMenu({ className, children }: { className: strin
           </div>
           <DropdownMenuItem
             asChild
-            className="min-h-11 bg-accent text-base font-bold text-accent-foreground no-underline hover:text-accent-foreground"
+            className="min-h-11 bg-accent text-base font-semibold text-accent-foreground no-underline hover:text-accent-foreground"
           >
             <Link to="/settings/account">
               <User aria-hidden="true" className="text-accent-foreground" />

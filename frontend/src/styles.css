@@ -117,4 +117,9 @@
   body {
     @apply bg-background font-sans text-foreground antialiased;
   }
+  /* Emphasis inside running text is 600, like headings: 700 is for figures (docs/ui-polish.md). */
+  b,
+  strong {
+    font-weight: 600;
+  }
 }

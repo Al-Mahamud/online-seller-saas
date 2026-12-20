@@ -46,7 +46,7 @@ function NeedsItem({
     >
       <span
         className={cn(
-          "flex items-center gap-2 text-body font-bold [&_svg]:size-5",
+          "flex items-center gap-2 text-body font-semibold [&_svg]:size-5",
           tone === "gold" && "text-[#6b4300]",
           tone === "grey" && "text-foreground/80",
           tone === "red" && "text-danger-ink",
@@ -63,9 +63,9 @@ function NeedsItem({
 }
 
 const SOLID_LINK =
-  "inline-flex min-h-10 w-fit items-center rounded-[10px] bg-ledger px-3.5 text-body font-bold text-white no-underline hover:bg-ledger/90";
+  "inline-flex min-h-10 w-fit items-center rounded-[10px] bg-ledger px-3.5 text-body font-semibold text-white no-underline hover:bg-ledger/90";
 const OUTLINE_LINK =
-  "inline-flex min-h-10 w-fit items-center rounded-[10px] border-[1.5px] border-primary px-3.5 text-body font-bold text-primary no-underline hover:bg-accent";
+  "inline-flex min-h-10 w-fit items-center rounded-[10px] border-[1.5px] border-primary px-3.5 text-body font-semibold text-primary no-underline hover:bg-accent";
 
 /** What the whole platform looks like now, and what is waiting for an admin. */
 export function OverviewPage() {
@@ -209,7 +209,7 @@ export function OverviewPage() {
         <AdminCard
           title={text.overview.newest}
           action={
-            <Link to="/admin/businesses" className="text-body font-bold">
+            <Link to="/admin/businesses" className="text-body font-semibold">
               {text.overview.seeAll}
             </Link>
           }
@@ -219,7 +219,7 @@ export function OverviewPage() {
               <li key={business.id} className="flex items-center gap-3 border-t py-2.5 first:border-t-0">
                 <span
                   aria-hidden="true"
-                  className="flex size-9.5 flex-none items-center justify-center rounded-[10px] bg-accent font-bold text-accent-foreground"
+                  className="flex size-9.5 flex-none items-center justify-center rounded-[10px] bg-accent font-semibold text-accent-foreground"
                 >
                   {business.name.slice(0, 1)}
                 </span>
@@ -227,7 +227,7 @@ export function OverviewPage() {
                   <Link
                     to="/admin/businesses/$businessId"
                     params={{ businessId: business.id }}
-                    className="block truncate font-bold text-foreground no-underline hover:underline"
+                    className="block truncate font-semibold text-foreground no-underline hover:underline"
                   >
                     {business.name}
                   </Link>

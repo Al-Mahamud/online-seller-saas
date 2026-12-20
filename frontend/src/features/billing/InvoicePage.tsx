@@ -38,7 +38,7 @@ function Step({ mark, title, children }: { mark: Mark; title: string; children?:
       <div className="flex flex-col items-center">
         <span
           className={cn(
-            "flex size-8 flex-none items-center justify-center rounded-full font-bold",
+            "flex size-8 flex-none items-center justify-center rounded-full font-semibold",
             mark === "done"
               ? "bg-accent text-accent-foreground"
               : mark === "ours"
@@ -57,7 +57,7 @@ function Step({ mark, title, children }: { mark: Mark; title: string; children?:
         <span aria-hidden="true" className="my-1.5 w-0.5 flex-1 bg-border group-last:hidden" />
       </div>
       <div className="min-w-0 flex-1 pb-6 group-last:pb-0">
-        <p className={cn("mt-0.5 text-lead font-bold", mark === "ours" && "text-[#3E4842]")}>{title}</p>
+        <p className={cn("mt-0.5 text-lead font-semibold", mark === "ours" && "text-[#3E4842]")}>{title}</p>
         {children}
       </div>
     </li>
@@ -75,7 +75,7 @@ function CopyButton({ value, plain }: { value: string; plain?: boolean }) {
     <button
       type="button"
       className={cn(
-        "flex h-10 flex-none cursor-pointer items-center gap-1.5 rounded-[10px] px-3 text-sm font-bold text-primary",
+        "flex h-10 flex-none cursor-pointer items-center gap-1.5 rounded-[10px] px-3 text-sm font-semibold text-primary",
         plain ? "hover:bg-muted" : "border border-input bg-card hover:bg-muted",
       )}
       onClick={() => {
@@ -118,7 +118,7 @@ function ReferenceStep({ number, mark }: { number: string; mark: Mark }) {
   return (
     <Step mark={mark} title={t("billing.step2")}>
       <div className="mt-2 flex flex-wrap items-center gap-1.5">
-        <span className="rounded-[10px] border border-dashed border-input bg-background px-3 py-1 font-bold tracking-wide">
+        <span className="rounded-[10px] border border-dashed border-input bg-background px-3 py-1 font-semibold tracking-wide">
           {number}
         </span>
         <CopyButton value={number} plain />
@@ -175,7 +175,7 @@ function SendMoneyCard({ invoice, owner }: { invoice: Invoice; owner: boolean })
         <span
           aria-hidden="true"
           className={cn(
-            "flex size-11 flex-none items-center justify-center rounded-xl text-lead font-bold text-white",
+            "flex size-11 flex-none items-center justify-center rounded-xl text-lead font-semibold text-white",
             WALLET_MARK[lower],
           )}
         >
@@ -233,7 +233,7 @@ function SendMoneyCard({ invoice, owner }: { invoice: Invoice; owner: boolean })
               {owner && (
                 <button
                   type="button"
-                  className="min-h-10 cursor-pointer rounded-[10px] px-2 text-sm font-bold text-primary underline"
+                  className="min-h-10 cursor-pointer rounded-[10px] px-2 text-sm font-semibold text-primary underline"
                   onClick={() => setEditing(true)}
                 >
                   {loose("pay.sendMoney.change")}
@@ -271,7 +271,7 @@ function SendMoneyCard({ invoice, owner }: { invoice: Invoice; owner: boolean })
                   onChange={(event) => setTrxId(event.target.value)}
                   className="rounded-xl text-lead tracking-wide sm:flex-1"
                 />
-                <Button type="submit" disabled={give.isPending} className="h-12 rounded-xl px-5 font-bold md:h-11">
+                <Button type="submit" disabled={give.isPending} className="h-12 rounded-xl px-5 font-semibold md:h-11">
                   {loose("pay.sendMoney.send")}
                 </Button>
               </div>
@@ -417,7 +417,7 @@ export function InvoicePage() {
             </div>
             <span
               className={cn(
-                "flex flex-none items-center gap-1.5 rounded-full px-3 py-0.5 text-meta font-bold",
+                "flex flex-none items-center gap-1.5 rounded-full px-3 py-0.5 text-meta font-semibold",
                 paid
                   ? "bg-accent text-accent-foreground"
                   : open
@@ -446,7 +446,7 @@ export function InvoicePage() {
                 <dd className="text-right font-semibold break-words">{value}</dd>
               </div>
             ))}
-            <div className="flex justify-between gap-3 pt-3 text-lead font-bold">
+            <div className="flex justify-between gap-3 pt-3 text-lead font-semibold">
               <dt>{t("billing.totalWithVat")}</dt>
               <dd>{format.taka(invoice.amount)}</dd>
             </div>

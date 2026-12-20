@@ -79,7 +79,7 @@ function Option({
       {badge && (
         <span
           className={cn(
-            "absolute -top-2.5 right-2.5 rounded-full px-2 text-meta font-bold",
+            "absolute -top-2.5 right-2.5 rounded-full px-2 text-meta font-semibold",
             badgeTone === "danger" ? "bg-danger-ink text-white" : "bg-primary text-primary-foreground",
           )}
         >
@@ -209,7 +209,7 @@ export function PayDialog({
     >
       {upgrade ? (
         <div className="rounded-2xl border border-mint-line bg-mint-hover p-3.5">
-          <p className="mb-1.5 font-bold">{t("billing.upgradeOnly")}</p>
+          <p className="mb-1.5 font-semibold">{t("billing.upgradeOnly")}</p>
           <p className="text-body text-[#3E4842]">
             {t("billing.upgradeExplain", {
               plan: planName(plan),
@@ -231,8 +231,8 @@ export function PayDialog({
                   onChange={() => setMonths(choice)}
                   badge={choice === 12 ? t("billing.twoFree") : undefined}
                 >
-                  <span className="font-bold">{t(`billing.monthsShort.${choice}`)}</span>
-                  <span className="text-lead font-bold">{format.taka(price)}</span>
+                  <span className="font-semibold">{t(`billing.monthsShort.${choice}`)}</span>
+                  <span className="text-lead font-semibold">{format.taka(price)}</span>
                   <span className="text-meta text-muted-foreground">
                     {choice === 1
                       ? t("billing.everyMonth")
@@ -262,13 +262,13 @@ export function PayDialog({
                   <span
                     aria-hidden="true"
                     className={cn(
-                      "flex size-10 flex-none items-center justify-center rounded-xl text-heading leading-none font-bold text-white",
+                      "flex size-10 flex-none items-center justify-center rounded-xl text-heading leading-none font-semibold text-white",
                       WALLET_MARK[one],
                     )}
                   >
                     {loose(`pay.letter.${one}`)}
                   </span>
-                  <span className="text-heading font-bold">{loose(`pay.wallet.${one}`)}</span>
+                  <span className="text-heading font-semibold">{loose(`pay.wallet.${one}`)}</span>
                 </span>
                 <span className="mt-1.5 text-sm text-[#4A544E]">
                   {loose(options.data?.[one] ? `pay.sendMoney.hint.${one}` : `pay.hint.${one}`)}
@@ -278,11 +278,11 @@ export function PayDialog({
           </div>
           {ways.includes("other") && (
             <Option name={`${id}-pay-by`} checked={way === "other"} onChange={() => setWay("other")}>
-              <span className="font-bold">{loose("pay.other")}</span>
+              <span className="font-semibold">{loose("pay.other")}</span>
               <span className="text-sm text-muted-foreground">{loose("pay.otherHint")}</span>
               <span className="mt-1.5 flex flex-wrap gap-1.5">
                 {OTHER_WAYS.map((other) => (
-                  <span key={other} className="rounded-lg border bg-card px-2.5 text-meta font-bold text-[#3E4842]">
+                  <span key={other} className="rounded-lg border bg-card px-2.5 text-meta font-semibold text-[#3E4842]">
                     {loose(`pay.otherWays.${other}`)}
                   </span>
                 ))}
@@ -290,7 +290,7 @@ export function PayDialog({
             </Option>
           )}
           <Option name={`${id}-pay-by`} checked={way === "bank"} onChange={() => setWay("bank")}>
-            <span className="font-bold">{t("billing.payBy.BANK_TRANSFER")}</span>
+            <span className="font-semibold">{t("billing.payBy.BANK_TRANSFER")}</span>
             <span className="text-sm text-muted-foreground">{t("billing.bankHint")}</span>
           </Option>
         </div>
@@ -317,7 +317,7 @@ export function PayDialog({
                 <dd className="whitespace-nowrap">{format.taka(quote.data.vatAmount)}</dd>
               </div>
             )}
-            <div className="flex justify-between gap-3 border-t pt-2 text-lead font-bold">
+            <div className="flex justify-between gap-3 border-t pt-2 text-lead font-semibold">
               <dt>{t("billing.total")}</dt>
               <dd className="whitespace-nowrap">{total}</dd>
             </div>
