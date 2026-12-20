@@ -18,7 +18,7 @@ async function expectToday(page: Page) {
 /** From the first-run page, which has no tabs. */
 async function signOutFromFirstRun(page: Page) {
   await page.getByRole("button", { name: "লগ আউট" }).click();
-  await expect(page.getByRole("heading", { level: 1, name: "আবার স্বাগতম" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "লগ ইন করুন" })).toBeVisible();
 }
 
 async function signInWithPassword(page: Page, userId: string, password: string) {
@@ -345,7 +345,7 @@ test("sets a new password with a code", async ({ page }) => {
   await expectAccessible(page);
   await page.getByRole("button", { name: "পাসওয়ার্ড বদলান" }).click();
 
-  await expect(page.getByRole("heading", { level: 1, name: "আবার স্বাগতম" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "লগ ইন করুন" })).toBeVisible();
   await expect(page.getByRole("status").filter({ hasText: "পাসওয়ার্ড বদলানো হয়েছে" })).toBeVisible();
   await expect(label(page, "ইউজার আইডি")).toHaveValue(account.userId);
   await signInWithPassword(page, account.userId, "a-new-password-2");

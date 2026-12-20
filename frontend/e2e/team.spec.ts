@@ -33,7 +33,7 @@ async function firstSignIn(member: Page, userId: string, starting: string, name:
   await label(member, "পাসওয়ার্ড").fill(starting);
   await member.getByRole("button", { name: "লগ ইন" }).click();
   await expect(member).toHaveURL(/\/set-password$/);
-  await expect(member.getByRole("heading", { name: `স্বাগতম, ${name}!` })).toBeVisible();
+  await expect(member.getByRole("heading", { name: `স্বাগতম, ${name}` })).toBeVisible();
   await expectAccessible(member);
   await label(member, "নতুন পাসওয়ার্ড").fill(PASSWORD);
   await label(member, "আবার লিখুন").fill("something else");

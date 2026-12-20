@@ -9,7 +9,7 @@ const label = (scope: Page | ReturnType<Page["getByRole"]>, name: string) => sco
 async function signOut(page: Page) {
   await page.goto("/settings/account");
   await page.getByRole("button", { name: "লগ আউট" }).click();
-  await expect(page.getByRole("heading", { level: 1, name: "আবার স্বাগতম" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "লগ ইন করুন" })).toBeVisible();
 }
 
 async function signIn(page: Page, userId: string, password: string) {
@@ -41,7 +41,7 @@ test("reaches the profile from the business's name, and signs out there too", as
 
   await page.getByRole("button", { name: /^ব্যবসা বদলান/ }).click();
   await page.getByRole("menuitem", { name: "লগ আউট" }).click();
-  await expect(page.getByRole("heading", { level: 1, name: "আবার স্বাগতম" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "লগ ইন করুন" })).toBeVisible();
 });
 
 test("changes the name and the language", async ({ page }) => {

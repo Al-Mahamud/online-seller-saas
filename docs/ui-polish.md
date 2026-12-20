@@ -42,12 +42,27 @@ A polish of Today, Orders, an order and Products, run with the [unslop](https://
 
 **Weights.** The other 245 `font-bold` outside the first four screens moved to 600: buttons, row names, small amounts in lists, empty-state lines, tabs. 36 stay at 700, all figures at `text-title` or larger (and the logo). `<strong>` in running text, on the activity log, staff and delivery pages, is 600 too.
 
+## Third round
+
+An audit of every screen the first round left out (Customers, a customer, New order, COD, Reports, Damages, Low stock, Plans and payment, Business, Categories, Delivery charges, Team, Activity log, Profile, Notifications, sign-in), at 1440 and 390 px. No gradients, glows, emoji or looping motion; these were the signs left:
+
+- **Sign-in** was titled "আবার স্বাগতম" (Welcome back), a greeting that a first-time visitor saw too. It's "লগ ইন করুন" (Sign in to your shop). The new staff member's first login keeps its welcome, without the "!", and the payment thank-you lost its "!" too.
+- **Deleting a customer** was a full-width solid red button, the loudest thing on the page. It's outlined in red now, like deleting a business.
+- **Plans and payment.** An unlimited metric drew a full bar, which read as "at the limit"; it has no bar now. The used figures there are `<strong>`, so the second round's 600 rule had made them lighter; they're 700 again, as figures.
+- **Team.** The permission table's ticks were typed "✓" and "–"; they're the same lucide `Check` and `Minus` as the plan cards. The phone field's "01XXXXXXXXX" hint is gone, as on every other phone field.
+- **Activity log.** Every row had a coloured avatar: marigold for you, the action's colour for others, twenty times a page. Avatars are one quiet mint now; the row's own text already says who.
+- **Phones.** The floating "+" for a new order showed on Customers, a customer and Damages, next to each page's own "+" (on Damages it looked like "record a damage"). It shows on Today only.
+
+Not changed: number inputs show the digits typed, usually English ones, since that's what sellers type and `parseTaka` reads either; showing Bangla while someone types English would mix the two in one box. The native dropdowns (delivery charges, activity log, page size) work and appear on 9 screens; restyling them is a job of its own.
+
 ## Left for later
 
 - 700 now only sets figures and the logo. It still costs a font file (about 80 KB) on a first visit, and every figure sits at 22 px or more, where 600 would still read as a figure. Dropping 700 is a decision about how the money looks, so try it on a phone first.
+- The native `<select>` dropdowns look unlike the app's own pickers (the district picker on New order).
 - The README screenshots' product pictures are emoji on gradients, painted by `scripts/screenshots.mjs`. Real shops upload photos, but the README would look more like the real thing with photo-like pictures.
 
 ## Change log
 
 - Dec 20, 2026: first version.
 - Dec 20, 2026: second round, the last date inputs and the weights outside the first four screens.
+- Dec 20, 2026: third round, an audit of the remaining screens and its fixes.

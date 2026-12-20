@@ -150,7 +150,7 @@ export function CustomerPage() {
           {hasRole(business, "MANAGER") && can(business, "CUSTOMERS") && (
             <button
               type="button"
-              className="min-h-11.5 w-full cursor-pointer rounded-[10px] bg-destructive px-5 text-body font-semibold text-white hover:bg-danger-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destructive"
+              className="min-h-11.5 w-full cursor-pointer rounded-[10px] border-[1.5px] border-destructive bg-card px-5 text-body font-semibold text-destructive transition-colors hover:bg-danger-soft focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-destructive"
               onClick={() => {
                 setProblem(undefined);
                 setDialog("delete");

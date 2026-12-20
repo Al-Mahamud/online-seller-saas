@@ -8,7 +8,7 @@ test("sends someone signed out to sign-in, keeping the page", async ({ page }) =
   await page.goto("/products");
 
   await expect(page).toHaveURL(/\/sign-in\?redirect=%2Fproducts$/);
-  await expect(page.getByRole("heading", { level: 1, name: "আবার স্বাগতম" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "লগ ইন করুন" })).toBeVisible();
   await expect(page).toHaveTitle("Chintaless");
   await expect(page.locator("html")).toHaveAttribute("lang", "bn");
 });
@@ -20,7 +20,7 @@ test("sign-in is accessible in both languages", async ({ page }) => {
 
   await page.getByRole("button", { name: "English" }).click();
 
-  await expect(page.getByRole("heading", { level: 1, name: "Welcome back" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Sign in to your shop" })).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expectAccessible(page);
 });
@@ -81,13 +81,13 @@ test.describe("with its service worker", () => {
 
   test("opens with no connection and says so; the server's answers are never kept", async ({ page, context }) => {
     await page.goto("/sign-in");
-    await expect(page.getByRole("heading", { level: 1, name: "আবার স্বাগতম" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "লগ ইন করুন" })).toBeVisible();
     await page.evaluate(async () => {
       await navigator.serviceWorker.ready;
     });
     // Loaded under the worker's control, so it has seen the code.
     await page.reload();
-    await expect(page.getByRole("heading", { level: 1, name: "আবার স্বাগতম" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "লগ ইন করুন" })).toBeVisible();
     await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
 
     const kept = await page.evaluate(async () => {

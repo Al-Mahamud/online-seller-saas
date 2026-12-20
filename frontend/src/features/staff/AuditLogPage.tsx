@@ -391,7 +391,7 @@ function Row({ entry, myId }: { entry: Entry; myId: string }) {
         aria-hidden="true"
         className={cn(
           "flex size-8.5 flex-none items-center justify-center rounded-[10px] text-meta font-semibold",
-          !actor ? "bg-muted text-[#3E4842]" : actor.id === myId ? "bg-marigold-text text-ledger" : TAG[entry.kind],
+          !actor ? "bg-muted text-[#3E4842]" : "bg-accent text-accent-foreground",
         )}
       >
         {initials}

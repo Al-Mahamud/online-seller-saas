@@ -305,28 +305,28 @@ function Usage({ billing }: { billing: Billing }) {
             >
               <span className="text-body font-semibold text-[#3E4842]">{t(`billing.usage.${metric}`)}</span>
               {ownerAlone ? (
-                <strong className="text-display leading-tight">{t("billing.ownerOnly")}</strong>
+                <strong className="text-display leading-tight font-bold">{t("billing.ownerOnly")}</strong>
               ) : (
                 <span>
-                  <strong className="text-display leading-tight">{format.number(used)}</strong>{" "}
+                  <strong className="text-display leading-tight font-bold">{format.number(used)}</strong>{" "}
                   <span className="text-body text-muted-foreground">
                     {limit === null ? t("billing.noLimit") : t("billing.ofLimit", { limit: format.number(limit) })}
                   </span>
                 </span>
               )}
-              {!ownerAlone && (
+              {!ownerAlone && limit !== null && (
                 <span aria-hidden="true" className="block h-2 rounded bg-muted">
                   <span
-                    className={cn(
-                      "block h-2 rounded",
-                      limit === null ? "bg-mint-line" : near ? "bg-[#C4820F]" : "bg-primary",
-                    )}
-                    style={{ width: limit === null ? "100%" : `${Math.max(2, Math.min(100, share * 100))}%` }}
+                    className={cn("block h-2 rounded", near ? "bg-[#C4820F]" : "bg-primary")}
+                    style={{ width: `${Math.max(2, Math.min(100, share * 100))}%` }}
                   />
                 </span>
               )}
               <span
-                className={cn("text-meta", near ? "font-semibold text-warning-foreground" : "text-muted-foreground")}
+                className={cn(
+                  "mt-auto text-meta",
+                  near ? "font-semibold text-warning-foreground" : "text-muted-foreground",
+                )}
               >
                 {note}
               </span>

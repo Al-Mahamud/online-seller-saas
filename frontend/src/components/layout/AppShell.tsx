@@ -47,7 +47,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   const canWrite = useCanWrite();
   const onProducts = /^\/products\/?$/.test(pathname);
   const showsNewOrder =
-    canWrite && !/^\/(more|settings|billing|orders\/|cod|reports|notifications|products)/.test(pathname);
+    canWrite &&
+    !/^\/(more|settings|billing|orders\/|cod|reports|notifications|products|customers|damages)/.test(pathname);
   const showsNewProduct = canWrite && onProducts && can(business, "PRODUCTS");
   const manage = MANAGE_LINKS.filter((link) => linkAllowed(link, business));
   const tabs = [...TAB_LINKS.filter((link) => linkAllowed(link, business)), MORE_TAB];
