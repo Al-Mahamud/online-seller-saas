@@ -127,7 +127,7 @@ describe("app shell", () => {
 
     expect(router.state.location.pathname).toBe("/sign-in");
     expect(router.state.location.search).toEqual({ redirect: "/products" });
-    expect(await screen.findByRole("heading", { name: "আবার স্বাগতম" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "লগ ইন করুন" })).toBeInTheDocument();
   });
 
   it("says when a page does not exist", async () => {

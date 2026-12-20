@@ -292,7 +292,7 @@
     "codeSentIfAccount": "If there's an account with this number or email, we've sent it a code. It works for 5 minutes.",
     "useOtherLogin": "Use another number or email",
     "signIn": {
-      "title": "Welcome back",
+      "title": "Sign in to your shop",
       "subtitle": "Your stock, orders and deliveries in one place.",
       "submit": "Sign in",
       "forgot": "Forgot your password?",
@@ -822,7 +822,7 @@
     },
     "return": {
       "title": "Payment",
-      "paid": "{{amount}} received. Thank you!",
+      "paid": "{{amount}} received. Thank you.",
       "waiting": "Waiting for the payment to be confirmed. This page will change by itself.",
       "slow": "Confirmation is taking a while. You can carry on with other work; the plan turns on by itself once it's paid.",
       "failed": "The payment didn't go through. If money was taken, the gateway will return it. You can try again.",
@@ -1529,7 +1529,7 @@
     }
   },
   "firstLogin": {
-    "title": "Welcome, {{name}}!",
+    "title": "Welcome, {{name}}",
     "subtitle": "First time: set a password of your own. The starting one stops working.",
     "added": "You were added to “{{business}}” as {{role}}.",
     "newPassword": "New password",

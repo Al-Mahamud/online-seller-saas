@@ -1,7 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { queryOptions, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { Check, Crown, Lock, Pencil, Plus, UserPlus } from "lucide-react";
+import { Check, Crown, Lock, Minus, Pencil, Plus, UserPlus } from "lucide-react";
 import { lazy, type ReactNode, Suspense, useEffect, useId, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
@@ -476,7 +476,7 @@ function AddMember({ full, limit }: { full: boolean; limit: number }) {
           <FormError form={form} strong />
           <TextField form={form} name="name" label={t("team.name")} autoComplete="off" />
           <div className="grid gap-3 md:grid-cols-2">
-            <TextField form={form} name="phone" label={t("team.phone")} type="tel" placeholder="01XXXXXXXXX" />
+            <TextField form={form} name="phone" label={t("team.phone")} type="tel" />
             <TextField form={form} name="email" label={t("team.email")} type="email" autoComplete="off" />
           </div>
           <TextField
@@ -713,11 +713,15 @@ function Matrix() {
       role="img"
       aria-label={label}
       className={cn(
-        "inline-flex size-6 items-center justify-center rounded-full font-semibold",
+        "inline-flex size-6 items-center justify-center rounded-full",
         on ? "bg-accent text-primary" : "bg-muted text-[#8B938D]",
       )}
     >
-      {on ? "✓" : "–"}
+      {on ? (
+        <Check aria-hidden="true" className="size-3.5" strokeWidth={2.6} />
+      ) : (
+        <Minus aria-hidden="true" className="size-3.5" strokeWidth={2.4} />
+      )}
     </span>
   );
   const cell = (who: "staff" | "manager", area: Permission) => {
