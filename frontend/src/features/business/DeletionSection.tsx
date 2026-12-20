@@ -41,7 +41,7 @@ export function DeletionSection({ id }: { id: string }) {
       </div>
       <Button
         variant="outline"
-        className="h-11 border-[1.5px] border-destructive px-4 text-body font-bold text-destructive hover:bg-danger-soft hover:text-destructive"
+        className="h-11 border-[1.5px] border-destructive px-4 text-body font-semibold text-destructive hover:bg-danger-soft hover:text-destructive"
         onClick={() => setOpen(true)}
       >
         {t("business.deletion.title")}
@@ -105,10 +105,15 @@ function ConfirmDeletion({ business, onClose }: { business: Business; onClose: (
             />
           </div>
           <div className="flex justify-end gap-2 border-t bg-background px-4.5 pt-3 pb-4">
-            <Button type="button" variant="outline" className="h-11 px-4 font-bold" onClick={onClose}>
+            <Button type="button" variant="outline" className="h-11 px-4 font-semibold" onClick={onClose}>
               {t("business.deletion.cancel")}
             </Button>
-            <Button type="submit" variant="destructive" className="h-11 px-4 font-bold" disabled={request.isPending}>
+            <Button
+              type="submit"
+              variant="destructive"
+              className="h-11 px-4 font-semibold"
+              disabled={request.isPending}
+            >
               {t("business.deletion.delete")}
             </Button>
           </div>

@@ -64,7 +64,7 @@ export function SearchColourChoice({
                   onChange={() => onChange(theme)}
                 />
                 <span>
-                  <span className="block font-bold">{t(`search.theme.${theme}`)}</span>
+                  <span className="block font-semibold">{t(`search.theme.${theme}`)}</span>
                   <span className="block text-sm text-[#3E4842]">{t(`search.theme.${theme}Hint`)}</span>
                 </span>
               </span>

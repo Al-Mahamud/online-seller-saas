@@ -198,7 +198,7 @@ export function AuditLogPage() {
                   type="button"
                   aria-pressed={period === option}
                   className={cn(
-                    "h-10 cursor-pointer rounded-[9px] px-3 text-sm font-bold",
+                    "h-10 cursor-pointer rounded-[9px] px-3 text-sm font-semibold",
                     period === option ? "bg-card text-ledger" : "text-white hover:bg-white/10",
                   )}
                   onClick={() => go({ period: option === "week" ? undefined : option })}
@@ -218,7 +218,7 @@ export function AuditLogPage() {
                   type="button"
                   aria-pressed={on}
                   className={cn(
-                    "flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border-[1.5px] px-3 text-sm font-bold",
+                    "flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border-[1.5px] px-3 text-sm font-semibold",
                     on ? "border-marigold bg-marigold text-ledger" : "border-white/28 text-white hover:bg-white/10",
                   )}
                   onClick={() => go({ kind })}
@@ -261,10 +261,10 @@ export function AuditLogPage() {
                 </span>
                 {filtered || period !== "all" ? (
                   <>
-                    <p className="text-lead font-bold">{t("activity.none")}</p>
+                    <p className="text-lead font-semibold">{t("activity.none")}</p>
                     <button
                       type="button"
-                      className="min-h-11 cursor-pointer rounded-[10px] border-[1.5px] border-primary px-4 text-body font-bold text-primary hover:bg-accent"
+                      className="min-h-11 cursor-pointer rounded-[10px] border-[1.5px] border-primary px-4 text-body font-semibold text-primary hover:bg-accent"
                       onClick={() => void navigate({ search: { period: "all" }, replace: true })}
                     >
                       {t("activity.seeAll")}
@@ -272,7 +272,7 @@ export function AuditLogPage() {
                   </>
                 ) : (
                   <>
-                    <p className="text-lead font-bold">{t("activity.empty")}</p>
+                    <p className="text-lead font-semibold">{t("activity.empty")}</p>
                     <p className="max-w-sm text-sm text-muted-foreground">{t("activity.emptyHint")}</p>
                   </>
                 )}
@@ -390,7 +390,7 @@ function Row({ entry, myId }: { entry: Entry; myId: string }) {
       <span
         aria-hidden="true"
         className={cn(
-          "flex size-8.5 flex-none items-center justify-center rounded-[10px] text-meta font-bold",
+          "flex size-8.5 flex-none items-center justify-center rounded-[10px] text-meta font-semibold",
           !actor ? "bg-muted text-[#3E4842]" : actor.id === myId ? "bg-marigold-text text-ledger" : TAG[entry.kind],
         )}
       >
@@ -400,14 +400,14 @@ function Row({ entry, myId }: { entry: Entry; myId: string }) {
         <p className="text-body leading-normal break-words">
           <strong>{who}</strong>{" "}
           {actor && !actor.member && (
-            <span className="rounded-full bg-muted px-1.75 text-meta font-bold text-[#3E4842]">
+            <span className="rounded-full bg-muted px-1.75 text-meta font-semibold text-[#3E4842]">
               {t("activity.left")}
             </span>
           )}{" "}
           {verb}{" "}
           {subject &&
             (subject.link ? (
-              <Link {...subject.link} className="font-bold">
+              <Link {...subject.link} className="font-semibold">
                 {subject.text}
               </Link>
             ) : (
@@ -415,7 +415,9 @@ function Row({ entry, myId }: { entry: Entry; myId: string }) {
             ))}
         </p>
         <p className="flex flex-wrap gap-x-2.5 gap-y-1 text-meta text-muted-foreground">
-          <span className={cn("rounded-full px-2 font-bold", TAG[entry.kind])}>{t(`activity.kind.${entry.kind}`)}</span>
+          <span className={cn("rounded-full px-2 font-semibold", TAG[entry.kind])}>
+            {t(`activity.kind.${entry.kind}`)}
+          </span>
           {meta && <span>{meta}</span>}
         </p>
         {changes.length > 0 && (
@@ -423,7 +425,7 @@ function Row({ entry, myId }: { entry: Entry; myId: string }) {
             <button
               type="button"
               aria-expanded={open}
-              className="-ml-2 flex min-h-8 w-fit cursor-pointer items-center gap-1 rounded-lg px-2 text-sm font-bold text-primary hover:bg-accent"
+              className="-ml-2 flex min-h-8 w-fit cursor-pointer items-center gap-1 rounded-lg px-2 text-sm font-semibold text-primary hover:bg-accent"
               onClick={() => setOpen(!open)}
             >
               <ChevronRight aria-hidden="true" className={cn("size-3.5 transition-transform", open && "rotate-90")} />

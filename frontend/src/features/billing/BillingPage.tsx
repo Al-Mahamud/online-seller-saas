@@ -172,7 +172,7 @@ function PlanBand({
             <span className="text-display-lg leading-tight font-bold text-marigold-text md:text-figure">
               {planName(billing.plan)}
             </span>
-            <span className={cn("rounded-full px-3 py-0.5 text-sm font-bold", pill)}>
+            <span className={cn("rounded-full px-3 py-0.5 text-sm font-semibold", pill)}>
               {t(`billing.status.${status}` as "billing.status.ACTIVE")}
             </span>
           </p>
@@ -197,7 +197,7 @@ function PlanBand({
               <button
                 type="button"
                 className={cn(
-                  "h-12.5 cursor-pointer rounded-xl bg-marigold-text px-5.5 text-lead font-bold text-ledger hover:bg-marigold",
+                  "h-12.5 cursor-pointer rounded-xl bg-marigold-text px-5.5 text-lead font-semibold text-ledger hover:bg-marigold",
                   ON_DARK_FOCUS,
                 )}
                 onClick={() => action.plan && onPay(action.plan)}
@@ -208,7 +208,7 @@ function PlanBand({
               <a
                 href="#plans"
                 className={cn(
-                  "flex h-12.5 items-center justify-center rounded-xl bg-marigold-text px-5.5 text-lead font-bold text-ledger no-underline hover:bg-marigold hover:text-ledger",
+                  "flex h-12.5 items-center justify-center rounded-xl bg-marigold-text px-5.5 text-lead font-semibold text-ledger no-underline hover:bg-marigold hover:text-ledger",
                   ON_DARK_FOCUS,
                 )}
               >
@@ -233,7 +233,7 @@ function PlanBand({
               type="button"
               disabled={keep.isPending}
               className={cn(
-                "h-10 flex-none cursor-pointer rounded-[10px] border-[1.5px] border-ledger-text px-3.5 text-sm font-bold text-white hover:bg-white/10",
+                "h-10 flex-none cursor-pointer rounded-[10px] border-[1.5px] border-ledger-text px-3.5 text-sm font-semibold text-white hover:bg-white/10",
                 ON_DARK_FOCUS,
               )}
               onClick={() => keep.mutate()}
@@ -325,7 +325,9 @@ function Usage({ billing }: { billing: Billing }) {
                   />
                 </span>
               )}
-              <span className={cn("text-meta", near ? "font-bold text-warning-foreground" : "text-muted-foreground")}>
+              <span
+                className={cn("text-meta", near ? "font-semibold text-warning-foreground" : "text-muted-foreground")}
+              >
                 {note}
               </span>
             </li>
@@ -494,7 +496,7 @@ function Plans({
             >
               {t(`billing.monthsShort.${choice}`)}
               {choice === 12 && (
-                <span className="rounded-full bg-primary px-1.75 text-meta font-bold text-primary-foreground">
+                <span className="rounded-full bg-primary px-1.75 text-meta font-semibold text-primary-foreground">
                   {t("billing.twoFree")}
                 </span>
               )}
@@ -521,7 +523,7 @@ function Plans({
                   {planName(plan)}
                 </h3>
                 {current && (
-                  <span className="rounded-full bg-accent px-2.5 py-0.5 text-meta font-bold text-accent-foreground">
+                  <span className="rounded-full bg-accent px-2.5 py-0.5 text-meta font-semibold text-accent-foreground">
                     {t("billing.yourPlan")}
                   </span>
                 )}
@@ -550,7 +552,7 @@ function Plans({
                 type="button"
                 disabled={chosen.kind === "none" || schedule.isPending}
                 className={cn(
-                  "mt-auto h-12 cursor-pointer rounded-xl border-[1.5px] text-base font-bold focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-default",
+                  "mt-auto h-12 cursor-pointer rounded-xl border-[1.5px] text-base font-semibold focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-default",
                   chosen.kind === "none"
                     ? "border-muted bg-muted text-muted-foreground"
                     : chosen.primary
@@ -671,12 +673,15 @@ function Invoices() {
                     )}
                   </td>
                   <td className="px-2.5 py-2.75">{t(`billing.how.${invoice.payBy}` as "billing.how.SSLCOMMERZ")}</td>
-                  <td className="px-2.5 py-2.75 text-right font-bold whitespace-nowrap">
+                  <td className="px-2.5 py-2.75 text-right font-semibold whitespace-nowrap">
                     {format.taka(invoice.amount)}
                   </td>
                   <td className="py-2.75 pr-5 pl-2.5">
                     <span
-                      className={cn("rounded-full px-2.5 py-0.5 text-sm font-bold whitespace-nowrap", badge(invoice))}
+                      className={cn(
+                        "rounded-full px-2.5 py-0.5 text-sm font-semibold whitespace-nowrap",
+                        badge(invoice),
+                      )}
                     >
                       {statusText(invoice)}
                     </span>
@@ -694,14 +699,16 @@ function Invoices() {
                   className="flex items-center justify-between gap-3 px-3.5 py-3 text-foreground no-underline hover:text-foreground"
                 >
                   <span className="min-w-0">
-                    <span className="block font-bold">{invoice.number}</span>
+                    <span className="block font-semibold">{invoice.number}</span>
                     <span className="block text-meta text-muted-foreground">
                       {what(invoice)} · {format.date(invoice.createdAt)}
                     </span>
                   </span>
                   <span className="flex-none text-right">
-                    <span className="block font-bold">{format.taka(invoice.amount)}</span>
-                    <span className={cn("mt-0.5 inline-block rounded-full px-2 text-meta font-bold", badge(invoice))}>
+                    <span className="block font-semibold">{format.taka(invoice.amount)}</span>
+                    <span
+                      className={cn("mt-0.5 inline-block rounded-full px-2 text-meta font-semibold", badge(invoice))}
+                    >
                       {statusText(invoice)}
                     </span>
                   </span>

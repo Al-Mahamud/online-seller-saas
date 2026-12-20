@@ -67,7 +67,11 @@ export function AuditEntries({ entries, withBusiness }: { entries: AuditEntry[];
           entry.action === "plan.edited" ? (
             <strong>{planName(entry.targetId)}</strong>
           ) : withBusiness && entry.businessId ? (
-            <Link to="/admin/businesses/$businessId" params={{ businessId: entry.businessId }} className="font-bold">
+            <Link
+              to="/admin/businesses/$businessId"
+              params={{ businessId: entry.businessId }}
+              className="font-semibold"
+            >
               {entry.businessName ?? text.audit.openBusiness}
             </Link>
           ) : null;

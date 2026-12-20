@@ -68,7 +68,7 @@ function CountStepper({
         >
           <Minus aria-hidden="true" />
         </Button>
-        <output className="flex h-11 w-11.5 items-center justify-center rounded-[10px] border-[1.5px] border-input bg-card font-bold">
+        <output className="flex h-11 w-11.5 items-center justify-center rounded-[10px] border-[1.5px] border-input bg-card font-semibold">
           {format.number(count)}
         </output>
         <Button
@@ -172,7 +172,7 @@ function ItemsBack({
 
 function MoneyRow({ label, amount, strong }: { label: string; amount: string; strong?: boolean }) {
   return (
-    <p className={cn("flex justify-between gap-3", strong ? "font-bold" : "text-body")}>
+    <p className={cn("flex justify-between gap-3", strong ? "font-semibold" : "text-body")}>
       <span>{label}</span>
       <span className="flex-none">{amount}</span>
     </p>
@@ -192,7 +192,7 @@ function MoneyBox({ children }: { children: React.ReactNode }) {
   );
 }
 
-const moneyInput = "h-13 rounded-[10px] border-[1.5px] bg-card text-heading font-bold md:h-13 md:text-heading";
+const moneyInput = "h-13 rounded-[10px] border-[1.5px] bg-card text-heading font-semibold md:h-13 md:text-heading";
 
 export function DeliverDialog({ order, onClose }: { order: Order; onClose: () => void }) {
   const { t } = useTranslation();

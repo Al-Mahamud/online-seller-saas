@@ -51,7 +51,7 @@ export function DamagesPage() {
   const recordButton = (
     <Button
       className={cn(
-        "h-11 gap-1.5 rounded-[10px] px-3.5 text-body font-bold md:h-11.5 md:px-4.5 md:text-base",
+        "h-11 gap-1.5 rounded-[10px] px-3.5 text-body font-semibold md:h-11.5 md:px-4.5 md:text-base",
         "max-md:bg-marigold-text max-md:text-ledger max-md:hover:bg-marigold max-md:focus-visible:ring-marigold-text",
       )}
       onClick={() => setRecording(true)}
@@ -196,7 +196,7 @@ function DamageList({
       </div>
       {list.isSuccess && rows.length === 0 && (
         <div className="flex flex-col items-center gap-2.5 border-t px-4 pt-7 pb-9 text-center">
-          <p className="text-lead font-bold">{t(searching ? "damages.noMatch" : "damages.none")}</p>
+          <p className="text-lead font-semibold">{t(searching ? "damages.noMatch" : "damages.none")}</p>
           {searching ? (
             <Button
               variant="outline"
@@ -213,7 +213,7 @@ function DamageList({
           ) : (
             <Button
               variant="outline"
-              className="h-11 rounded-[10px] border-[1.5px] border-primary px-4 font-bold text-primary"
+              className="h-11 rounded-[10px] border-[1.5px] border-primary px-4 font-semibold text-primary"
               onClick={onRecord}
             >
               {t("damages.record")}
@@ -330,7 +330,12 @@ function DamageTable({ rows, canSeeMoney }: { rows: Damage[]; canSeeMoney: boole
               {reasonText(damage, t)}
               {damage.note && <span className="block text-sm text-muted-foreground">{damage.note}</span>}
             </td>
-            <td className={cn("py-2.5 pl-2.5 text-right font-bold whitespace-nowrap", canSeeMoney ? "pr-2.5" : "pr-5")}>
+            <td
+              className={cn(
+                "py-2.5 pl-2.5 text-right font-semibold whitespace-nowrap",
+                canSeeMoney ? "pr-2.5" : "pr-5",
+              )}
+            >
               {t("damages.count", { count: format.number(damage.quantity) })}
             </td>
             {canSeeMoney && (
@@ -358,11 +363,11 @@ function DamageCard({ damage, canSeeMoney }: { damage: Damage; canSeeMoney: bool
     <li className="flex flex-col gap-1.5 border-t px-3.5 py-3">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="font-bold break-words">{damage.productName}</p>
+          <p className="font-semibold break-words">{damage.productName}</p>
           {damage.variantLabel && <p className="text-sm text-muted-foreground">{damage.variantLabel}</p>}
         </div>
         <div className="flex-none text-right">
-          <p className="font-bold">{t("damages.count", { count: format.number(damage.quantity) })}</p>
+          <p className="font-semibold">{t("damages.count", { count: format.number(damage.quantity) })}</p>
           {canSeeMoney && (
             <p className="text-sm text-muted-foreground">
               {damage.loss === null ? t("damages.noCost") : format.taka(damage.loss)}
@@ -401,7 +406,7 @@ function MostLost({ summary }: { summary: DamageSummary }) {
             <li key={product.productId}>
               <div className="flex justify-between gap-3 text-body">
                 <span className="min-w-0 font-semibold break-words">{product.name}</span>
-                <span className="flex-none font-bold">{format.taka(product.loss)}</span>
+                <span className="flex-none font-semibold">{format.taka(product.loss)}</span>
               </div>
               <div aria-hidden="true" className="mt-1 h-2 rounded bg-muted">
                 <div

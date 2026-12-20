@@ -46,7 +46,7 @@ function LedgerPanel() {
         <Brand large onDark />
       </div>
       <div className="flex flex-col">
-        <p className="mb-10 pr-14 pl-24 text-[44px] leading-[1.28] font-bold text-balance">
+        <p className="mb-10 pr-14 pl-24 text-[44px] leading-[1.28] font-semibold text-balance">
           {t("auth.panel.headline")}
         </p>
         <div className="mb-12 flex flex-col border-b border-ledger-line">

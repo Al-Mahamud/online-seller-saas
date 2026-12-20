@@ -149,13 +149,13 @@ function VariantRow({
     >
       <span
         aria-hidden="true"
-        className="hidden text-center text-body font-bold text-warning-foreground min-[1120px]:block"
+        className="hidden text-center text-body font-semibold text-warning-foreground min-[1120px]:block"
       >
         {format.number(number)}
       </span>
       <div className="col-span-4 row-span-2 min-w-0 min-[1120px]:col-span-1 min-[1120px]:row-span-1 min-[1120px]:pl-2">
         <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-          <span className="text-lead font-bold min-[1120px]:text-base min-[1120px]:font-semibold">{name}</span>
+          <span className="text-lead font-semibold min-[1120px]:text-base min-[1120px]:font-semibold">{name}</span>
           {variant.lowStock && (
             <span className="rounded-full bg-warning px-2 text-meta font-semibold text-warning-foreground">
               {t("products.lowStock")}
@@ -169,7 +169,7 @@ function VariantRow({
         </p>
         <p className="text-meta break-all text-muted-foreground">{variant.sku}</p>
       </div>
-      <p className="col-span-2 text-right text-lead font-bold min-[1120px]:col-span-1 min-[1120px]:text-base">
+      <p className="col-span-2 text-right text-lead font-semibold min-[1120px]:col-span-1 min-[1120px]:text-base">
         <span className="sr-only">{t("products.detail.sellColumn")} </span>
         {format.taka(variant.price)}
       </p>
@@ -194,10 +194,7 @@ function VariantRow({
         <Count
           label={t("products.detail.available")}
           value={format.number(variant.available)}
-          className={cn(
-            "font-bold min-[1120px]:font-bold",
-            variant.lowStock ? "text-warning-foreground" : "text-primary",
-          )}
+          className={cn("font-semibold", variant.lowStock ? "text-warning-foreground" : "text-primary")}
         />
       </div>
       <div className="col-span-6 grid auto-cols-fr grid-flow-col gap-2 min-[1120px]:col-span-1 min-[1120px]:flex min-[1120px]:justify-end min-[1120px]:gap-1.5">

@@ -189,7 +189,7 @@ export default function ItemsDialog({
                                 <Available count={variant.available} />
                               )}
                             </span>
-                            <span className="flex-none font-bold">{format.taka(variant.price)}</span>
+                            <span className="flex-none font-semibold">{format.taka(variant.price)}</span>
                           </label>
                         </li>
                       );
@@ -215,7 +215,7 @@ export default function ItemsDialog({
             </Button>
           </DialogClose>
           <Button
-            className="h-13 rounded-[10px] px-5.5 text-lead font-bold md:h-11.5 md:min-w-30 md:text-lead"
+            className="h-13 rounded-[10px] px-5.5 text-lead font-semibold md:h-11.5 md:min-w-30 md:text-lead"
             disabled={picked.length === 0}
             onClick={() => onDone(picked)}
           >
@@ -262,7 +262,7 @@ function ProductRow({
           </span>
         </span>
         {count > 0 && (
-          <span className="flex h-6.5 min-w-6.5 flex-none items-center justify-center rounded-full bg-primary px-1.75 text-sm font-bold text-primary-foreground">
+          <span className="flex h-6.5 min-w-6.5 flex-none items-center justify-center rounded-full bg-primary px-1.75 text-sm font-semibold text-primary-foreground">
             {format.number(count)}
           </span>
         )}

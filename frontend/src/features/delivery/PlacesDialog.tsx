@@ -87,7 +87,7 @@ export default function PlacesDialog({
                 type="button"
                 aria-pressed={kind === option}
                 className={cn(
-                  "h-10 cursor-pointer rounded-[9px] text-body font-bold",
+                  "h-10 cursor-pointer rounded-[9px] text-body font-semibold",
                   kind === option && "bg-card shadow-[0_2px_6px_rgba(7,26,20,0.12)]",
                 )}
                 onClick={() => {
@@ -166,7 +166,7 @@ export default function PlacesDialog({
                       onChange={() => toggle(place)}
                     />
                     <span className="min-w-0 flex-1">
-                      <span className={cn("block text-body font-bold", here && "text-muted-foreground")}>
+                      <span className={cn("block text-body font-semibold", here && "text-muted-foreground")}>
                         {placeName(place)}
                       </span>
                       {here && <span className="block text-meta text-muted-foreground">{t("delivery.page.here")}</span>}
@@ -191,7 +191,7 @@ export default function PlacesDialog({
           <div className="flex gap-2">
             <button
               type="button"
-              className="h-11 cursor-pointer rounded-xl border-[1.5px] border-input bg-card px-4 text-body font-bold hover:bg-muted"
+              className="h-11 cursor-pointer rounded-xl border-[1.5px] border-input bg-card px-4 text-body font-semibold hover:bg-muted"
               onClick={onClose}
             >
               {t("delivery.page.cancel")}
@@ -199,7 +199,7 @@ export default function PlacesDialog({
             <button
               type="button"
               disabled={picked.length === 0}
-              className="h-11 cursor-pointer rounded-xl bg-primary px-4.5 text-body font-bold text-primary-foreground hover:bg-primary-hover disabled:cursor-default disabled:bg-[#9AA19C]"
+              className="h-11 cursor-pointer rounded-xl bg-primary px-4.5 text-body font-semibold text-primary-foreground hover:bg-primary-hover disabled:cursor-default disabled:bg-[#9AA19C]"
               onClick={() => onAdd(picked)}
             >
               {picked.length

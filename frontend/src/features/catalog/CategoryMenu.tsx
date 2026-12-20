@@ -32,7 +32,7 @@ export default function CategoryMenu({ label, actions }: { label: string; action
           <DropdownMenuItem
             key={action.label}
             className={cn(
-              "min-h-11 flex-col items-start justify-center gap-0 text-body font-bold text-destructive focus:text-destructive",
+              "min-h-11 flex-col items-start justify-center gap-0 text-body font-semibold text-destructive focus:text-destructive",
             )}
             onSelect={action.onSelect}
           >

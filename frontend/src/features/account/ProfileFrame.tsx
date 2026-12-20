@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { useSignOut } from "./useSignOut";
 
 const TAB =
-  "flex min-h-11 flex-none items-center rounded-full border-[1.5px] bg-card px-4 text-body text-foreground no-underline hover:text-foreground data-[status=active]:border-primary data-[status=active]:bg-primary data-[status=active]:font-bold data-[status=active]:text-primary-foreground md:-mb-px md:min-h-11.5 md:rounded-none md:border-0 md:border-b-[3px] md:border-transparent md:bg-transparent md:px-3.5 md:text-base md:data-[status=active]:border-primary md:data-[status=active]:bg-transparent md:data-[status=active]:text-accent-foreground";
+  "flex min-h-11 flex-none items-center rounded-full border-[1.5px] bg-card px-4 text-body text-foreground no-underline hover:text-foreground data-[status=active]:border-primary data-[status=active]:bg-primary data-[status=active]:font-semibold data-[status=active]:text-primary-foreground md:-mb-px md:min-h-11.5 md:rounded-none md:border-0 md:border-b-[3px] md:border-transparent md:bg-transparent md:px-3.5 md:text-base md:data-[status=active]:border-primary md:data-[status=active]:bg-transparent md:data-[status=active]:text-accent-foreground";
 
 /** Around the account's pages: who's signed in, the way between the pages, and signing out. */
 export function ProfileFrame({ children }: { children: ReactNode }) {
@@ -41,7 +41,7 @@ export function ProfileFrame({ children }: { children: ReactNode }) {
               {initials(me.name)}
             </span>
             <span className="min-w-0">
-              <span className="block text-heading font-bold wrap-anywhere md:text-title">{me.name}</span>
+              <span className="block text-heading font-semibold wrap-anywhere md:text-title">{me.name}</span>
               <span className="block text-sm text-ledger-text md:text-body">
                 {t("auth.userId.label")}:{" "}
                 <span lang="en" className="wrap-anywhere">

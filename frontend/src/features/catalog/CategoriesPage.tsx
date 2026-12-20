@@ -30,9 +30,9 @@ const CARD = "flex flex-col gap-3 rounded-2xl border bg-card p-3.5 md:p-5";
 const ICON =
   "flex size-9 flex-none cursor-pointer items-center justify-center rounded-lg text-[#3E4842] hover:bg-muted disabled:cursor-default disabled:text-[#C4C9C4] disabled:hover:bg-transparent";
 const SOLID =
-  "h-11.5 flex-none cursor-pointer rounded-[10px] bg-primary px-4 text-body font-bold text-primary-foreground hover:bg-primary-hover disabled:opacity-70";
+  "h-11.5 flex-none cursor-pointer rounded-[10px] bg-primary px-4 text-body font-semibold text-primary-foreground hover:bg-primary-hover disabled:opacity-70";
 const OUTLINE =
-  "h-11 cursor-pointer rounded-[10px] border-[1.5px] border-input bg-card px-4 text-body font-bold hover:bg-muted";
+  "h-11 cursor-pointer rounded-[10px] border-[1.5px] border-input bg-card px-4 text-body font-semibold hover:bg-muted";
 
 type Tab = "cats" | "tags";
 
@@ -107,7 +107,7 @@ export function CategoriesPage() {
               type="button"
               aria-pressed={tab === key}
               className={cn(
-                "h-11 cursor-pointer rounded-[10px] text-body font-bold",
+                "h-11 cursor-pointer rounded-[10px] text-body font-semibold",
                 tab === key && "bg-card shadow-[0_2px_6px_rgba(7,26,20,0.12)]",
               )}
               onClick={() => setTab(key)}
@@ -174,7 +174,7 @@ function AddByName({
             className={cn(
               solid
                 ? SOLID
-                : "h-11.5 flex-none cursor-pointer rounded-[10px] border-[1.5px] border-primary bg-card px-4 text-body font-bold text-primary hover:bg-accent",
+                : "h-11.5 flex-none cursor-pointer rounded-[10px] border-[1.5px] border-primary bg-card px-4 text-body font-semibold text-primary hover:bg-accent",
               "flex items-center gap-1.5",
             )}
           >
@@ -265,7 +265,7 @@ function Categories({ tree, q, className }: { tree?: CategoryNode[]; q: string; 
         </ul>
       )}
       {!!tree?.length && shown.length === 0 && (
-        <p className="p-4 text-center font-bold">{t("categories.page.noMatchCats")}</p>
+        <p className="p-4 text-center font-semibold">{t("categories.page.noMatchCats")}</p>
       )}
     </section>
   );
@@ -280,7 +280,7 @@ function Empty({ onAdd }: { onAdd: (name: string) => Promise<unknown> }) {
       <span aria-hidden="true" className="flex size-13 items-center justify-center rounded-[14px] bg-accent">
         <Layers className="size-6.5 text-primary" />
       </span>
-      <p className="text-lead font-bold">{t("categories.page.emptyTitle")}</p>
+      <p className="text-lead font-semibold">{t("categories.page.emptyTitle")}</p>
       <p className="max-w-sm text-sm text-muted-foreground">{t("categories.page.emptyHint")}</p>
       <div className="flex flex-wrap justify-center gap-1.5">
         {t("categories.page.suggestions")
@@ -291,7 +291,7 @@ function Empty({ onAdd }: { onAdd: (name: string) => Promise<unknown> }) {
               type="button"
               aria-label={t("categories.page.suggest", { name })}
               disabled={add.isPending}
-              className="flex min-h-10 cursor-pointer items-center gap-1 rounded-full border-[1.5px] border-dashed border-[#9FC7B6] bg-card px-3 text-sm font-bold text-primary hover:bg-accent"
+              className="flex min-h-10 cursor-pointer items-center gap-1 rounded-full border-[1.5px] border-dashed border-[#9FC7B6] bg-card px-3 text-sm font-semibold text-primary hover:bg-accent"
               onClick={() => add.mutate(name)}
             >
               <Plus aria-hidden="true" className="size-3.5" strokeWidth={2.6} />
@@ -342,7 +342,7 @@ function AddSub({
   return (
     <button
       type="button"
-      className="flex min-h-10 cursor-pointer items-center gap-1.5 rounded-[10px] border-[1.5px] border-dashed border-[#9FC7B6] bg-card px-2.5 text-sm font-bold text-primary hover:bg-accent"
+      className="flex min-h-10 cursor-pointer items-center gap-1.5 rounded-[10px] border-[1.5px] border-dashed border-[#9FC7B6] bg-card px-2.5 text-sm font-semibold text-primary hover:bg-accent"
       onClick={() => setAdding(true)}
     >
       <Plus aria-hidden="true" className="size-3.5" strokeWidth={2.6} />
@@ -422,9 +422,9 @@ function Row({
       ) : (
         <>
           <div className="min-w-0 flex-1">
-            <p className={cn("font-bold break-words", !isTop && "text-body")}>{node.name}</p>
+            <p className={cn("font-semibold break-words", !isTop && "text-body")}>{node.name}</p>
             <p className="flex flex-wrap gap-x-2.5 text-meta text-muted-foreground">
-              <Link to="/products" search={{ categoryId: node.id }} className="font-bold no-underline">
+              <Link to="/products" search={{ categoryId: node.id }} className="font-semibold no-underline">
                 {t("categories.page.products", { count: format.number(total) })}
               </Link>
               {node.children.length > 0 && (
@@ -620,7 +620,7 @@ function CantDelete({ node, onClose }: { node: CategoryNode; onClose: () => void
         <Link
           to="/products"
           search={{ categoryId: node.id }}
-          className="flex min-h-10 w-fit items-center text-body font-bold"
+          className="flex min-h-10 w-fit items-center text-body font-semibold"
         >
           {t("categories.page.seeProducts", { count: format.number(node.productCount) })}
         </Link>
@@ -696,7 +696,7 @@ function Move({
             key={place.id || "top"}
             className={cn(
               "flex min-h-11.5 cursor-pointer items-center gap-2.5 rounded-[10px] px-2.5 text-body has-focus-visible:ring-3 has-focus-visible:ring-ring/50",
-              to === place.id ? "bg-mint-hover font-bold" : "hover:bg-muted",
+              to === place.id ? "bg-mint-hover font-semibold" : "hover:bg-muted",
             )}
           >
             <input
@@ -750,7 +750,7 @@ function Tags({ tags, q, className }: { tags?: Tag[]; q: string; className?: str
                   type="button"
                   aria-pressed={on}
                   className={cn(
-                    "flex min-h-10 cursor-pointer items-center gap-2 rounded-full border-[1.5px] py-1 pr-1.5 pl-3 text-body font-bold break-all",
+                    "flex min-h-10 cursor-pointer items-center gap-2 rounded-full border-[1.5px] py-1 pr-1.5 pl-3 text-body font-semibold break-all",
                     on ? "border-primary bg-primary text-primary-foreground" : "border-input bg-card hover:bg-muted",
                   )}
                   onClick={() => setPicked(on ? undefined : tag.id)}
@@ -766,7 +766,7 @@ function Tags({ tags, q, className }: { tags?: Tag[]; q: string; className?: str
         </ul>
       )}
       {!!tags?.length && shown.length === 0 && (
-        <p className="p-3 text-center font-bold">{t("categories.page.noMatchTags")}</p>
+        <p className="p-3 text-center font-semibold">{t("categories.page.noMatchTags")}</p>
       )}
       {selected ? (
         <TagEditor key={selected.id} tag={selected} onDone={() => setPicked(undefined)} />
@@ -811,7 +811,11 @@ function TagEditor({ tag, onDone }: { tag: Tag; onDone: () => void }) {
       <FormError form={form} />
       <TextField form={form} name="name" label={t("categories.page.tagName")} className="h-11.5 rounded-[10px]" />
       {tag.productCount > 0 ? (
-        <Link to="/products" search={{ tagId: tag.id }} className="flex min-h-8 w-fit items-center text-sm font-bold">
+        <Link
+          to="/products"
+          search={{ tagId: tag.id }}
+          className="flex min-h-8 w-fit items-center text-sm font-semibold"
+        >
           {t("categories.page.tagProducts", { count: format.number(tag.productCount) })}
         </Link>
       ) : (
@@ -820,7 +824,7 @@ function TagEditor({ tag, onDone }: { tag: Tag; onDone: () => void }) {
       <div className="flex flex-wrap justify-between gap-2">
         <button
           type="button"
-          className="h-11 cursor-pointer rounded-[10px] border-[1.5px] border-destructive bg-card px-3.5 text-body font-bold text-destructive hover:bg-danger-soft"
+          className="h-11 cursor-pointer rounded-[10px] border-[1.5px] border-destructive bg-card px-3.5 text-body font-semibold text-destructive hover:bg-danger-soft"
           onClick={() => setDeleting(true)}
         >
           {t("categories.page.deleteTag")}

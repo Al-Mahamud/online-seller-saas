@@ -55,9 +55,9 @@ const ASSIGNABLE = ["STAFF", "MANAGER"] as const;
 const RANK: Record<Role, number> = { STAFF: 1, MANAGER: 2, OWNER: 3 };
 const CARD = "flex flex-col gap-3 rounded-2xl border bg-card p-3.5 md:p-4.5";
 const SOLID =
-  "flex h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary px-4 text-base font-bold text-primary-foreground hover:bg-primary-hover disabled:cursor-default disabled:bg-[#9AA19C]";
+  "flex h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary px-4 text-base font-semibold text-primary-foreground hover:bg-primary-hover disabled:cursor-default disabled:bg-[#9AA19C]";
 const OUTLINE =
-  "flex h-11 cursor-pointer items-center justify-center rounded-xl border-[1.5px] border-input bg-card px-4 text-body font-bold hover:bg-muted";
+  "flex h-11 cursor-pointer items-center justify-center rounded-xl border-[1.5px] border-input bg-card px-4 text-body font-semibold hover:bg-muted";
 
 /** The owner manages anyone; others only roles up to their own (the server's rule too). */
 const mayManage = (business: Business, role: Role) => business.role === "OWNER" || RANK[business.role] >= RANK[role];
@@ -191,16 +191,19 @@ function MemberRow({ member, first }: { member: Member; first: boolean }) {
     <li className={cn("flex flex-wrap items-center gap-x-3 gap-y-2.5 py-3", !first && "border-t")}>
       <span
         aria-hidden="true"
-        className={cn("flex size-11 flex-none items-center justify-center rounded-full font-bold", AVATAR[member.role])}
+        className={cn(
+          "flex size-11 flex-none items-center justify-center rounded-full font-semibold",
+          AVATAR[member.role],
+        )}
       >
         {initials(member.name)}
       </span>
       <div className="min-w-0 flex-[1_1_180px]">
-        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-bold">
+        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold">
           {member.name}
           {member.you && <span className="font-normal text-muted-foreground">{t("team.you")}</span>}
           {member.awaitingFirstSignIn && (
-            <span className="rounded-full bg-[#FFF4DE] px-2.25 text-meta font-bold text-[#6B4A10]">
+            <span className="rounded-full bg-[#FFF4DE] px-2.25 text-meta font-semibold text-[#6B4A10]">
               {t("team.notYet")}
             </span>
           )}
@@ -214,7 +217,7 @@ function MemberRow({ member, first }: { member: Member; first: boolean }) {
         </p>
       </div>
       {member.role === "OWNER" && (
-        <span className="flex items-center gap-1.5 rounded-full bg-[#FFF4DE] px-3 py-1 text-sm font-bold text-[#6B4A10]">
+        <span className="flex items-center gap-1.5 rounded-full bg-[#FFF4DE] px-3 py-1 text-sm font-semibold text-[#6B4A10]">
           <Crown aria-hidden="true" className="size-3.75" />
           {t("team.owner")}
         </span>
@@ -237,7 +240,7 @@ function MemberRow({ member, first }: { member: Member; first: boolean }) {
                   aria-checked={on}
                   disabled={changeRole.isPending || !mayManage(business, role)}
                   className={cn(
-                    "h-9.5 cursor-pointer rounded-lg px-3 text-sm font-bold disabled:cursor-default disabled:opacity-60",
+                    "h-9.5 cursor-pointer rounded-lg px-3 text-sm font-semibold disabled:cursor-default disabled:opacity-60",
                     on ? "bg-card text-primary shadow-[0_1px_4px_rgba(7,26,20,0.15)]" : "text-[#3E4842]",
                   )}
                   onClick={() => !on && changeRole.mutate(role)}
@@ -283,7 +286,7 @@ function Menu({ label, actions }: { label: string; actions: MenuAction[] }) {
       className={MENU_TRIGGER}
       onClick={() => setWanted(true)}
     >
-      <span aria-hidden="true" className="text-lead leading-none font-bold">
+      <span aria-hidden="true" className="text-lead leading-none font-semibold">
         ⋯
       </span>
     </button>
@@ -459,10 +462,10 @@ function AddMember({ full, limit }: { full: boolean; limit: number }) {
       </div>
       {full && (
         <div role="status" className="flex flex-col gap-1.5 rounded-xl bg-[#FFF4DE] px-3.5 py-3 text-[#6B4A10]">
-          <p className="font-bold">{t("team.fullTitle", { count: format.number(limit) })}</p>
+          <p className="font-semibold">{t("team.fullTitle", { count: format.number(limit) })}</p>
           <p className="text-sm">{t("team.fullHint")}</p>
           {can(business, "SETTINGS") && (
-            <Link to="/billing" className="flex min-h-10 w-fit items-center text-sm font-bold">
+            <Link to="/billing" className="flex min-h-10 w-fit items-center text-sm font-semibold">
               {t("team.seePro")}
             </Link>
           )}
@@ -483,7 +486,7 @@ function AddMember({ full, limit }: { full: boolean; limit: number }) {
             autoCapitalize="none"
             spellCheck={false}
             autoComplete="off"
-            className="font-bold tracking-wide"
+            className="font-semibold tracking-wide"
             hint={
               <>
                 {known && (
@@ -517,7 +520,7 @@ function AddMember({ full, limit }: { full: boolean; limit: number }) {
                     {...form.register("role")}
                   />
                   <span>
-                    <span className="block font-bold">{t(`business.role.${option}`)}</span>
+                    <span className="block font-semibold">{t(`business.role.${option}`)}</span>
                     <span className="block text-meta text-[#3E4842]">{t(`team.${option}Hint`)}</span>
                   </span>
                 </label>
@@ -710,7 +713,7 @@ function Matrix() {
       role="img"
       aria-label={label}
       className={cn(
-        "inline-flex size-6 items-center justify-center rounded-full font-bold",
+        "inline-flex size-6 items-center justify-center rounded-full font-semibold",
         on ? "bg-accent text-primary" : "bg-muted text-[#8B938D]",
       )}
     >
@@ -744,7 +747,7 @@ function Matrix() {
         {isOwner && !editing && saved && (
           <button
             type="button"
-            className="flex h-10 cursor-pointer items-center gap-1.5 rounded-[10px] border-[1.5px] border-primary bg-card px-3.5 text-sm font-bold text-primary hover:bg-accent"
+            className="flex h-10 cursor-pointer items-center gap-1.5 rounded-[10px] border-[1.5px] border-primary bg-card px-3.5 text-sm font-semibold text-primary hover:bg-accent"
             onClick={() => setDraft(saved)}
           >
             <Pencil aria-hidden="true" className="size-3.75" />
@@ -758,13 +761,13 @@ function Matrix() {
             <th scope="col" className="px-1 py-1.5 text-left font-semibold text-muted-foreground">
               {t("team.task")}
             </th>
-            <th scope="col" className="w-14 px-0.5 py-1.5 font-bold">
+            <th scope="col" className="w-14 px-0.5 py-1.5 font-semibold">
               {t("team.staff")}
             </th>
-            <th scope="col" className="w-17 px-0.5 py-1.5 font-bold">
+            <th scope="col" className="w-17 px-0.5 py-1.5 font-semibold">
               {t("team.manager")}
             </th>
-            <th scope="col" className="w-13 px-0.5 py-1.5 font-bold">
+            <th scope="col" className="w-13 px-0.5 py-1.5 font-semibold">
               {t("team.ownerCol")}
             </th>
           </tr>
@@ -816,7 +819,7 @@ function Matrix() {
           <div className="flex flex-wrap justify-between gap-2">
             <button
               type="button"
-              className="min-h-10.5 cursor-pointer px-1 text-sm font-bold text-primary underline"
+              className="min-h-10.5 cursor-pointer px-1 text-sm font-semibold text-primary underline"
               onClick={() => setDraft(DEFAULT_RULES)}
             >
               {t("team.reset")}

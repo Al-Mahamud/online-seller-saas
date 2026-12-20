@@ -209,7 +209,7 @@ export default function RecordDamageDialog({ onClose }: { onClose: () => void })
                 <li key={line.variantId} className={cn("flex flex-col gap-1.5 px-3 py-2.5", index > 0 && "border-t")}>
                   <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
                     <div className="min-w-0 flex-[1_1_180px]">
-                      <Label htmlFor={inputId} className="block text-body font-bold break-words">
+                      <Label htmlFor={inputId} className="block text-body font-semibold break-words">
                         {line.name}
                       </Label>
                       <p className="text-sm text-muted-foreground">
@@ -232,7 +232,7 @@ export default function RecordDamageDialog({ onClose }: { onClose: () => void })
                         aria-label={t("damages.dialog.quantityOf", { name: line.name })}
                         aria-invalid={tried && result.state === "bad" ? true : undefined}
                         aria-describedby={result.state === "bad" ? problemId : undefined}
-                        className="h-11 w-14 text-center text-lead font-bold"
+                        className="h-11 w-14 text-center text-lead font-semibold"
                         value={line.quantity}
                         onChange={(event) => change(line.variantId, event.target.value)}
                       />
@@ -381,7 +381,7 @@ function Match({
                   </span>
                   <span
                     className={cn(
-                      "flex-none text-body font-bold",
+                      "flex-none text-body font-semibold",
                       added || variant.available < 1 ? "text-muted-foreground" : "text-primary",
                     )}
                   >

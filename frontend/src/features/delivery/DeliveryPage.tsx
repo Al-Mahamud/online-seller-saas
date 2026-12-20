@@ -56,7 +56,7 @@ const TINTS = [
 const tintOf = (index: number) => TINTS[index % TINTS.length] as (typeof TINTS)[number];
 const STEPPER =
   "flex h-11 w-10 flex-none cursor-pointer items-center justify-center rounded-[10px] border-[1.5px] border-input bg-card hover:bg-muted";
-const FIELD = "h-11 rounded-[10px] border-[1.5px] bg-card px-3 text-base font-bold";
+const FIELD = "h-11 rounded-[10px] border-[1.5px] bg-card px-3 text-base font-semibold";
 
 function drafts(zones: Zone[]): Draft[] {
   return zones.map((zone) => ({
@@ -258,7 +258,7 @@ export function DeliveryPage() {
             <li key={step} className="flex items-start gap-2.5 rounded-xl bg-white/8 px-3 py-2.5">
               <span
                 aria-hidden="true"
-                className="flex size-6.5 flex-none items-center justify-center rounded-full bg-marigold text-sm font-bold text-ledger"
+                className="flex size-6.5 flex-none items-center justify-center rounded-full bg-marigold text-sm font-semibold text-ledger"
               >
                 {["১", "২", "৩"][index]}
               </span>
@@ -287,7 +287,7 @@ export function DeliveryPage() {
           ))}
           <button
             type="button"
-            className="flex min-h-13 cursor-pointer items-center justify-center gap-2 rounded-2xl border-[1.5px] border-dashed border-[#9FC7B6] bg-card text-body font-bold text-primary hover:bg-accent"
+            className="flex min-h-13 cursor-pointer items-center justify-center gap-2 rounded-2xl border-[1.5px] border-dashed border-[#9FC7B6] bg-card text-body font-semibold text-primary hover:bg-accent"
             onClick={() =>
               setEdited((all) => {
                 const zonesNow = all ?? [];
@@ -325,7 +325,7 @@ export function DeliveryPage() {
             >
               <p
                 role={problem || fieldCount ? "alert" : "status"}
-                className="flex min-w-0 items-center gap-2 text-body font-bold"
+                className="flex min-w-0 items-center gap-2 text-body font-semibold"
               >
                 <span
                   aria-hidden="true"
@@ -342,7 +342,7 @@ export function DeliveryPage() {
               <div className="flex gap-2 max-md:w-full">
                 <button
                   type="button"
-                  className="h-11 flex-1 cursor-pointer rounded-xl border-[1.5px] border-[#5E8B7C] px-4 text-body font-bold whitespace-nowrap hover:bg-white/10"
+                  className="h-11 flex-1 cursor-pointer rounded-xl border-[1.5px] border-[#5E8B7C] px-4 text-body font-semibold whitespace-nowrap hover:bg-white/10"
                   onClick={() => {
                     if (zones) {
                       setEdited(drafts(zones));
@@ -356,7 +356,7 @@ export function DeliveryPage() {
                 <button
                   type="button"
                   disabled={save.isPending}
-                  className="h-11 flex-1 cursor-pointer rounded-xl bg-marigold px-4.5 text-body font-bold whitespace-nowrap text-ledger hover:bg-marigold-text disabled:opacity-70"
+                  className="h-11 flex-1 cursor-pointer rounded-xl bg-marigold px-4.5 text-body font-semibold whitespace-nowrap text-ledger hover:bg-marigold-text disabled:opacity-70"
                   onClick={submit}
                 >
                   {t("delivery.page.save")}
@@ -406,7 +406,7 @@ function Charge({
             error ? "border-destructive" : "border-input",
           )}
         >
-          <span aria-hidden="true" className="text-lead font-bold text-muted-foreground">
+          <span aria-hidden="true" className="text-lead font-semibold text-muted-foreground">
             ৳
           </span>
           <input
@@ -414,7 +414,7 @@ function Charge({
             inputMode="decimal"
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? `${id}-error` : undefined}
-            className="w-14 bg-transparent text-center text-lead font-bold outline-none"
+            className="w-14 bg-transparent text-center text-lead font-semibold outline-none"
             value={value}
             onChange={(event) => onChange(event.target.value)}
           />
@@ -484,7 +484,7 @@ function ZoneCard({
         <span
           aria-hidden="true"
           className={cn(
-            "flex size-8 flex-none items-center justify-center self-center rounded-[10px] text-body font-bold",
+            "flex size-8 flex-none items-center justify-center self-center rounded-[10px] text-body font-semibold",
             tint.chip,
           )}
         >
@@ -531,7 +531,7 @@ function ZoneCard({
         </p>
       )}
       <div className="flex flex-col gap-2 rounded-xl bg-background p-3">
-        <p className="flex justify-between gap-2 text-sm font-bold">
+        <p className="flex justify-between gap-2 text-sm font-semibold">
           <span>{t("delivery.page.where")}</span>
           <span className="font-semibold text-muted-foreground">{parts.join(", ") || t("delivery.page.nothing")}</span>
         </p>
@@ -545,10 +545,12 @@ function ZoneCard({
                   kind === "district" ? "border-mint-line" : "border-[#C9D6EE]",
                 )}
               >
-                <span className={cn("text-meta font-bold", kind === "district" ? "text-primary" : "text-[#24427A]")}>
+                <span
+                  className={cn("text-meta font-semibold", kind === "district" ? "text-primary" : "text-[#24427A]")}
+                >
                   {t(kind === "district" ? "delivery.page.district" : "delivery.page.area")}
                 </span>
-                <span className="font-bold">{placeName(place)}</span>
+                <span className="font-semibold">{placeName(place)}</span>
                 <button
                   type="button"
                   aria-label={t("delivery.page.removePlace", { name: placeName(place) })}
@@ -573,7 +575,7 @@ function ZoneCard({
             <span>{t("delivery.page.moved", { place: placeName(note.place), from: note.from })}</span>
             <button
               type="button"
-              className="min-h-9 cursor-pointer rounded-[10px] border-[1.5px] border-[#C9A25A] bg-card px-3 text-sm font-bold"
+              className="min-h-9 cursor-pointer rounded-[10px] border-[1.5px] border-[#C9A25A] bg-card px-3 text-sm font-semibold"
               onClick={() => onMoveBack(note)}
             >
               {t("delivery.page.moveBack")}
@@ -582,7 +584,7 @@ function ZoneCard({
         ))}
         <button
           type="button"
-          className="flex min-h-10 w-fit cursor-pointer items-center gap-1.5 rounded-[10px] border-[1.5px] border-dashed border-[#9FC7B6] bg-card px-3 text-sm font-bold text-primary hover:bg-accent"
+          className="flex min-h-10 w-fit cursor-pointer items-center gap-1.5 rounded-[10px] border-[1.5px] border-dashed border-[#9FC7B6] bg-card px-3 text-sm font-semibold text-primary hover:bg-accent"
           onClick={() => setAdding(true)}
         >
           <Plus aria-hidden="true" className="size-3.5" strokeWidth={2.6} />
@@ -744,7 +746,7 @@ function QuoteCheck({ zones, dirty }: { zones: Zone[]; dirty: boolean }) {
         <div role="status" className="flex items-center gap-3.5 rounded-[14px] bg-ledger p-3.5 text-white">
           <span className="text-display-lg leading-none font-bold text-marigold-text">{format.taka(quote.charge)}</span>
           <span className="min-w-0">
-            <span className="block font-bold break-words">{quote.zoneName}</span>
+            <span className="block font-semibold break-words">{quote.zoneName}</span>
             <span className="block text-meta text-ledger-text">{t(`delivery.page.by${quote.matchedBy}`)}</span>
           </span>
         </div>
@@ -752,7 +754,7 @@ function QuoteCheck({ zones, dirty }: { zones: Zone[]; dirty: boolean }) {
       {dirty && <p className="text-meta text-warning-foreground">{t("delivery.page.checkUnsaved")}</p>}
       {ordered.length > 0 && (
         <div className="flex flex-col gap-1.5 border-t pt-2.5">
-          <p className="text-sm font-bold">{t("delivery.page.glance")}</p>
+          <p className="text-sm font-semibold">{t("delivery.page.glance")}</p>
           {ordered.map((zone, index) => (
             <p key={zone.id} className="flex items-center gap-2 text-sm">
               <span

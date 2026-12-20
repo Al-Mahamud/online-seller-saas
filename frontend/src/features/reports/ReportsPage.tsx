@@ -7,7 +7,7 @@ import { can, hasRole, useBusiness } from "@/api/business";
 import { ApiError } from "@/api/errors";
 import { errorMessages } from "@/api/query";
 import { Choice } from "@/components/form/Choice";
-import { Field } from "@/components/form/Field";
+import { DateField } from "@/components/form/DateField";
 import { BackToMore } from "@/components/layout/PageHeader";
 import { subscriptionStatusQuery } from "@/features/billing/status";
 import { addDays, dhakaToday } from "@/lib/dates";
@@ -100,7 +100,7 @@ export function ReportsPage() {
                     type="button"
                     aria-pressed={active}
                     className={cn(
-                      "h-11.5 cursor-pointer rounded-[10px] border-[1.5px] px-1 text-body font-bold whitespace-nowrap focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-marigold-text",
+                      "h-11.5 cursor-pointer rounded-[10px] border-[1.5px] px-1 text-body font-semibold whitespace-nowrap focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-marigold-text",
                       active
                         ? "border-marigold-text bg-marigold-text text-ledger"
                         : "border-ledger-text text-white hover:bg-white/10",
@@ -112,17 +112,21 @@ export function ReportsPage() {
                 );
               })}
             </div>
-            <div className="grid min-w-0 flex-[1_1_100%] grid-cols-2 gap-2.5 md:flex-[1_1_340px] [&_input]:h-11.5 [&_input]:rounded-[10px] [&_input]:border-0 [&_input]:bg-card [&_input]:px-2 [&_input]:text-body [&_input]:text-foreground [&_label]:text-sm [&_label]:text-ledger-text">
-              <Field
+            <div className="grid min-w-0 flex-[1_1_100%] grid-cols-2 gap-2.5 md:flex-[1_1_340px]">
+              <DateField
+                className="min-w-0"
                 label={t("orders.from")}
-                type="date"
+                labelClassName="text-sm text-ledger-text"
+                boxClassName="h-11.5 rounded-[10px] border-0 px-2 text-body md:h-11.5"
                 max={to}
                 value={from}
                 onChange={(event) => change({ from: event.target.value || undefined })}
               />
-              <Field
+              <DateField
+                className="min-w-0"
                 label={t("orders.to")}
-                type="date"
+                labelClassName="text-sm text-ledger-text"
+                boxClassName="h-11.5 rounded-[10px] border-0 px-2 text-body md:h-11.5"
                 max={today}
                 value={to}
                 onChange={(event) => change({ to: event.target.value || undefined })}
@@ -291,7 +295,7 @@ function SalesShare({
                     style={{ background: slice.color }}
                   />
                   <span className="min-w-0 flex-1 text-body font-semibold break-words">{slice.name}</span>
-                  <span className="flex-none text-body font-bold">{percent(slice)}</span>
+                  <span className="flex-none text-body font-semibold">{percent(slice)}</span>
                   <span className="w-20 flex-none text-right text-sm whitespace-nowrap text-muted-foreground">
                     {format.taka(slice.value)}
                   </span>
@@ -355,7 +359,7 @@ function Sales({ from, to, by, onBy }: { from: string; to: string; by: GroupBy; 
         </p>
       )}
       {data && rows.length === 0 && (
-        <p className="border-t px-4 pt-7 pb-9 text-center text-lead font-bold">{t("reports.none")}</p>
+        <p className="border-t px-4 pt-7 pb-9 text-center text-lead font-semibold">{t("reports.none")}</p>
       )}
       {data && rows.length > 0 && (
         <>
@@ -415,7 +419,7 @@ function Sales({ from, to, by, onBy }: { from: string; to: string; by: GroupBy; 
                   <td className="hidden px-2.5 py-2.25 text-right md:table-cell">{format.number(row.quantity)}</td>
                   <td
                     className={cn(
-                      "py-2.25 pl-2.5 text-right font-bold whitespace-nowrap",
+                      "py-2.25 pl-2.5 text-right font-semibold whitespace-nowrap",
                       byDay ? "pr-3.5 md:pr-2.5" : "pr-3.5 md:pr-5",
                     )}
                   >
@@ -430,7 +434,7 @@ function Sales({ from, to, by, onBy }: { from: string; to: string; by: GroupBy; 
               ))}
             </tbody>
             <tfoot>
-              <tr className="border-t-[1.5px] border-input font-bold">
+              <tr className="border-t-[1.5px] border-input font-semibold">
                 <th scope="row" className="py-2.5 pr-2.5 pl-3.5 text-left md:pl-5">
                   {t("reports.total")}
                   <span className="block text-sm font-normal text-muted-foreground md:hidden">
@@ -478,7 +482,7 @@ function ProfitLine({
   strong?: boolean;
 }) {
   return (
-    <div className={cn("flex justify-between gap-3", strong && "border-t py-1.5 font-bold")}>
+    <div className={cn("flex justify-between gap-3", strong && "border-t py-1.5 font-semibold")}>
       <dt className="flex items-center gap-2">
         {color && <span aria-hidden="true" className="size-3 flex-none rounded-[3px]" style={{ background: color }} />}
         {label}
@@ -546,7 +550,7 @@ function Profit({ from, to }: { from: string; to: string }) {
         <ProfitLine strong label={t("reports.deliveryMargin")} value={signed(profit.deliveryMargin, format.taka)} />
         <div
           className={cn(
-            "flex items-baseline justify-between gap-3 rounded-[10px] px-3 py-2.5 font-bold",
+            "flex items-baseline justify-between gap-3 rounded-[10px] px-3 py-2.5 font-semibold",
             loss ? "bg-danger-soft text-danger-ink" : "bg-accent text-accent-foreground",
           )}
         >

@@ -234,7 +234,7 @@ export function NewProductPage() {
                       ROW_COLUMNS,
                     )}
                   >
-                    <p className="col-span-6 flex min-h-8 items-center text-body font-bold text-warning-foreground md:col-span-1 md:justify-center">
+                    <p className="col-span-6 flex min-h-8 items-center text-body font-semibold text-warning-foreground md:col-span-1 md:justify-center">
                       <span className="md:hidden">{t("products.variantRows.number", { number })}</span>
                       <span className="max-md:hidden">{number}</span>
                     </p>

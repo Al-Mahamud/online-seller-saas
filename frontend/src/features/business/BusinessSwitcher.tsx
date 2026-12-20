@@ -16,7 +16,7 @@ function BusinessMark({ logo, name, wide }: { logo: string | undefined; name: st
     <span
       aria-hidden="true"
       className={cn(
-        "flex shrink-0 items-center justify-center rounded-lg text-sm font-bold",
+        "flex shrink-0 items-center justify-center rounded-lg text-sm font-semibold",
         wide ? "size-9.5 bg-marigold-text text-ledger" : "size-8 bg-primary text-primary-foreground",
       )}
     >

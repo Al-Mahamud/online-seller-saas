@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { api, call } from "@/api/client";
 import { errorMessages } from "@/api/query";
+import { DateField } from "@/components/form/DateField";
 import { AreaField, Field } from "@/components/form/Field";
 import { addDays, dhakaToday } from "@/lib/dates";
 import { useFormat } from "@/lib/format";
@@ -40,7 +41,7 @@ function Fact({ label, children }: { label: string; children: React.ReactNode })
   return (
     <div className="rounded-xl bg-muted/70 px-3.5 py-3">
       <dt className="text-meta font-semibold text-muted-foreground">{label}</dt>
-      <dd className="mt-0.5 text-lead font-bold break-words">{children}</dd>
+      <dd className="mt-0.5 text-lead font-semibold break-words">{children}</dd>
     </div>
   );
 }
@@ -95,7 +96,7 @@ export function BusinessPage() {
                 type="button"
                 disabled={lift.isPending}
                 onClick={() => lift.mutate(undefined)}
-                className="min-h-11 cursor-pointer rounded-xl bg-marigold-text px-4 font-bold text-ledger hover:bg-marigold disabled:opacity-60"
+                className="min-h-11 cursor-pointer rounded-xl bg-marigold-text px-4 font-semibold text-ledger hover:bg-marigold disabled:opacity-60"
               >
                 {text.suspend.lift}
               </button>
@@ -105,7 +106,7 @@ export function BusinessPage() {
                 <button
                   type="button"
                   onClick={() => setDialog("plan")}
-                  className="min-h-11 cursor-pointer rounded-xl bg-marigold-text px-4 font-bold text-ledger hover:bg-marigold"
+                  className="min-h-11 cursor-pointer rounded-xl bg-marigold-text px-4 font-semibold text-ledger hover:bg-marigold"
                 >
                   {text.setPlan.action}
                 </button>
@@ -113,7 +114,7 @@ export function BusinessPage() {
                   <button
                     type="button"
                     onClick={() => setDialog("trial")}
-                    className="min-h-11 cursor-pointer rounded-xl border-[1.5px] border-ledger-outline px-4 font-bold text-white hover:bg-white/8"
+                    className="min-h-11 cursor-pointer rounded-xl border-[1.5px] border-ledger-outline px-4 font-semibold text-white hover:bg-white/8"
                   >
                     {text.trial.action}
                   </button>
@@ -121,7 +122,7 @@ export function BusinessPage() {
                 <button
                   type="button"
                   onClick={() => setDialog("suspend")}
-                  className="min-h-11 cursor-pointer rounded-xl border-[1.5px] border-[#f2a99e] px-4 font-bold text-[#ffd9d3] hover:bg-white/8"
+                  className="min-h-11 cursor-pointer rounded-xl border-[1.5px] border-[#f2a99e] px-4 font-semibold text-[#ffd9d3] hover:bg-white/8"
                 >
                   {text.suspend.action}
                 </button>
@@ -219,7 +220,7 @@ export function BusinessPage() {
                     {billing.invoices.map((invoice) => (
                       <tr key={invoice.id} className="border-t border-muted">
                         <td className="px-4 py-2.5 md:px-5">
-                          <span className="block font-bold">{invoice.number}</span>
+                          <span className="block font-semibold">{invoice.number}</span>
                           <span className="text-meta text-muted-foreground">{format.date(invoice.createdAt)}</span>
                         </td>
                         <td className="px-2.5 py-2.5">
@@ -231,7 +232,7 @@ export function BusinessPage() {
                         <td className="px-2.5 py-2.5">
                           <span
                             className={cn(
-                              "rounded-full px-2.5 py-0.5 text-meta font-bold",
+                              "rounded-full px-2.5 py-0.5 text-meta font-semibold",
                               invoice.status === "PAID"
                                 ? "bg-accent text-accent-foreground"
                                 : "bg-muted text-foreground/80",
@@ -240,7 +241,7 @@ export function BusinessPage() {
                             {t(`billing.invoiceStatus.${invoice.status}` as "billing.invoiceStatus.PAID")}
                           </span>
                         </td>
-                        <td className="py-2.5 pr-4 pl-2.5 text-right font-bold md:pr-5">
+                        <td className="py-2.5 pr-4 pl-2.5 text-right font-semibold md:pr-5">
                           {format.taka(invoice.amount)}
                         </td>
                       </tr>
@@ -259,12 +260,12 @@ export function BusinessPage() {
                 <div className="flex items-center gap-3">
                   <span
                     aria-hidden="true"
-                    className="flex size-11 flex-none items-center justify-center rounded-full bg-accent text-lead font-bold text-accent-foreground"
+                    className="flex size-11 flex-none items-center justify-center rounded-full bg-accent text-lead font-semibold text-accent-foreground"
                   >
                     {owner.name.slice(0, 1)}
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-lead font-bold break-words">{owner.name}</span>
+                    <span className="block text-lead font-semibold break-words">{owner.name}</span>
                     <span className="text-sm text-muted-foreground">{text.business.userId(owner.userId)}</span>
                   </span>
                 </div>
@@ -461,7 +462,7 @@ function PlanDialog({ id, name, onClose }: { id: string; name: string; onClose: 
               key={plan.code}
               className={cn(
                 "flex min-h-12 cursor-pointer items-center gap-2 rounded-xl border-[1.5px] px-3 text-body",
-                chosen === plan.code ? "border-primary bg-accent font-bold" : "border-input",
+                chosen === plan.code ? "border-primary bg-accent font-semibold" : "border-input",
               )}
             >
               <input
@@ -487,7 +488,7 @@ function PlanDialog({ id, name, onClose }: { id: string; name: string; onClose: 
               aria-pressed={until === choice.day}
               onClick={() => setUntil(choice.day)}
               className={cn(
-                "h-9.5 flex-1 cursor-pointer rounded-full border-[1.5px] text-sm font-bold",
+                "h-9.5 flex-1 cursor-pointer rounded-full border-[1.5px] text-sm font-semibold",
                 until === choice.day
                   ? "border-primary bg-primary text-primary-foreground"
                   : "border-input hover:bg-muted",
@@ -497,9 +498,8 @@ function PlanDialog({ id, name, onClose }: { id: string; name: string; onClose: 
             </button>
           ))}
         </div>
-        <Field
+        <DateField
           label={text.setPlan.until}
-          type="date"
           min={addDays(today, 1)}
           value={until}
           onChange={(event) => setUntil(event.target.value)}

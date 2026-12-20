@@ -164,14 +164,14 @@ function Page({ business, settings }: { business: Business; settings: Settings }
               aria-label={t("business.page.unsavedRegion")}
               className="sticky bottom-[calc(96px+env(safe-area-inset-bottom))] z-10 flex flex-wrap items-center justify-between gap-2.5 rounded-2xl bg-ledger py-3 pr-3.5 pl-4.5 text-white shadow-[0_16px_36px_rgba(7,26,20,0.35)] md:bottom-6"
             >
-              <p role="status" className="flex items-center gap-2 text-body font-bold">
+              <p role="status" className="flex items-center gap-2 text-body font-semibold">
                 <span aria-hidden="true" className="size-2 rounded-full bg-marigold" />
                 {t("business.page.unsaved", { count: format.number(changed) })}
               </p>
               <div className="flex gap-2 max-md:w-full">
                 <button
                   type="button"
-                  className="h-11 flex-1 cursor-pointer rounded-xl border-[1.5px] border-[#5E8B7C] px-4 whitespace-nowrap text-body font-bold hover:bg-white/10"
+                  className="h-11 flex-1 cursor-pointer rounded-xl border-[1.5px] border-[#5E8B7C] px-4 whitespace-nowrap text-body font-semibold hover:bg-white/10"
                   onClick={() => form.reset()}
                 >
                   {t("business.page.discard")}
@@ -179,7 +179,7 @@ function Page({ business, settings }: { business: Business; settings: Settings }
                 <button
                   type="submit"
                   disabled={save.isPending}
-                  className="h-11 flex-1 cursor-pointer rounded-xl bg-marigold px-4.5 whitespace-nowrap text-body font-bold text-ledger hover:bg-marigold-text disabled:opacity-70"
+                  className="h-11 flex-1 cursor-pointer rounded-xl bg-marigold px-4.5 whitespace-nowrap text-body font-semibold text-ledger hover:bg-marigold-text disabled:opacity-70"
                 >
                   {t("business.page.save")}
                 </button>
@@ -257,7 +257,7 @@ function LogoTile({
   ) : (
     <span
       aria-hidden="true"
-      className={cn("flex items-center justify-center bg-marigold-text font-bold text-ledger", className)}
+      className={cn("flex items-center justify-center bg-marigold-text font-semibold text-ledger", className)}
     >
       {initials(name || business.name)}
     </span>
@@ -334,13 +334,13 @@ function Header({ form, business, onLogo }: { form: Form; business: Business; on
             {name.trim() || business.name}
           </h1>
           <div className="flex flex-wrap gap-1.5">
-            <span className="rounded-full bg-white/15 px-2.5 text-sm font-bold">
+            <span className="rounded-full bg-white/15 px-2.5 text-sm font-semibold">
               {t(`business.role.${business.role}`)}
             </span>
             {billing && (
               <Link
                 to="/billing"
-                className="rounded-full bg-marigold px-2.5 text-sm font-bold text-ledger no-underline hover:bg-marigold-text hover:text-ledger"
+                className="rounded-full bg-marigold px-2.5 text-sm font-semibold text-ledger no-underline hover:bg-marigold-text hover:text-ledger"
               >
                 {planName(billing.plan)}
               </Link>
@@ -353,7 +353,7 @@ function Header({ form, business, onLogo }: { form: Form; business: Business; on
         {figures.map((figure) => (
           <div key={figure.label}>
             <dt className="text-sm font-semibold text-ledger-text">{figure.label}</dt>
-            <dd className={cn("text-lead font-bold", figure.className)}>{figure.value}</dd>
+            <dd className={cn("text-lead font-semibold", figure.className)}>{figure.value}</dd>
           </div>
         ))}
       </dl>
@@ -418,7 +418,7 @@ function SectionNav({ isOwner }: { isOwner: boolean }) {
                 className={cn(
                   "flex min-h-11 items-center gap-2.5 rounded-[10px] px-3 text-body no-underline",
                   on
-                    ? "bg-accent font-bold text-accent-foreground hover:text-accent-foreground"
+                    ? "bg-accent font-semibold text-accent-foreground hover:text-accent-foreground"
                     : "font-semibold text-foreground hover:bg-muted hover:text-foreground",
                   danger && "text-destructive hover:text-destructive",
                 )}
@@ -451,7 +451,7 @@ function SectionChips({ isOwner }: { isOwner: boolean }) {
           key={section}
           href={`#${sectionId(section)}`}
           className={cn(
-            "flex min-h-10 items-center rounded-full border-[1.5px] border-input bg-card px-3 text-sm font-bold text-foreground no-underline hover:text-foreground",
+            "flex min-h-10 items-center rounded-full border-[1.5px] border-input bg-card px-3 text-sm font-semibold text-foreground no-underline hover:text-foreground",
             section === "danger" && "text-destructive hover:text-destructive",
           )}
           onClick={(event) => {
@@ -487,14 +487,14 @@ function InfoCard({ form, business, logo }: { form: Form; business: Business; lo
       <div className="flex flex-wrap items-center gap-3.5 rounded-xl bg-background p-3">
         <LogoTile business={business} name={name} className="size-16 rounded-[14px] text-title" described />
         <div className="min-w-0 flex-[1_1_180px]">
-          <p className="font-bold">{t("business.profile.logo")}</p>
+          <p className="font-semibold">{t("business.profile.logo")}</p>
           <p className="text-sm text-muted-foreground">{t("business.page.logoHint")}</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Button
             type="button"
             variant="outline"
-            className="h-11 border-[1.5px] border-primary px-4 text-body font-bold text-primary"
+            className="h-11 border-[1.5px] border-primary px-4 text-body font-semibold text-primary"
             disabled={logo.busy}
             onClick={logo.pick}
           >
@@ -504,7 +504,7 @@ function InfoCard({ form, business, logo }: { form: Form; business: Business; lo
             <Button
               type="button"
               variant="outline"
-              className="h-11 px-4 text-body font-bold"
+              className="h-11 px-4 text-body font-semibold"
               disabled={logo.busy}
               onClick={logo.remove}
             >
@@ -548,7 +548,7 @@ function StockCard({ form }: { form: Form }) {
       <div className="flex flex-col gap-3 rounded-[14px] border-[1.5px] border-primary bg-mint-hover p-3.5 md:max-w-xl">
         <div>
           <h3 className="font-semibold">{t("business.settings.stockQuestion")}</h3>
-          <p className="font-bold text-primary">{t("business.settings.SHIP")}</p>
+          <p className="font-semibold text-primary">{t("business.settings.SHIP")}</p>
           <p className="text-sm text-[#3E4842]">{t("business.settings.SHIPHint")}</p>
         </div>
         <div aria-hidden="true" className="flex items-start gap-1.5">
@@ -560,10 +560,10 @@ function StockCard({ form }: { form: Form }) {
                   mark === "drops" ? "bg-[#C4820F]" : mark === "held" ? "bg-[#F0D9A8]" : "bg-border",
                 )}
               />
-              <span className="text-meta font-bold">{t(`business.page.step.${name}`)}</span>
+              <span className="text-meta font-semibold">{t(`business.page.step.${name}`)}</span>
               <span
                 className={cn(
-                  "min-h-4.5 text-meta font-bold",
+                  "min-h-4.5 text-meta font-semibold",
                   mark === "drops" ? "text-warning-foreground" : "text-muted-foreground",
                 )}
               >
@@ -580,12 +580,12 @@ function StockCard({ form }: { form: Form }) {
           name="lowStockDefault"
           label={t("business.settings.lowStock")}
           inputMode="numeric"
-          className="h-11 text-center text-lead font-bold"
+          className="h-11 text-center text-lead font-semibold"
           hint={
             <>
               {t("business.settings.lowStockHint")}
               {!!lowStock?.totalItems && (
-                <LowStockLink className="ml-1 font-bold">
+                <LowStockLink className="ml-1 font-semibold">
                   {t("business.page.lowNow", { count: format.number(lowStock.totalItems) })}
                 </LowStockLink>
               )}
@@ -626,7 +626,7 @@ function SlipCard({ form, business }: { form: Form; business: Business }) {
             hint={t("business.page.prefixHint", { number: nextNumber })}
             maxLength={10}
             autoCapitalize="characters"
-            className="font-bold tracking-wide uppercase"
+            className="font-semibold tracking-wide uppercase"
           />
           <TextAreaField
             form={form}
@@ -644,11 +644,11 @@ function SlipCard({ form, business }: { form: Form; business: Business }) {
           <div className="flex items-center gap-2">
             <LogoTile business={business} name={name} className="size-7.5 flex-none rounded-lg text-meta" />
             <span className="min-w-0">
-              <span className="block text-sm font-bold break-words">{name.trim() || business.name}</span>
+              <span className="block text-sm font-semibold break-words">{name.trim() || business.name}</span>
               <span className="block break-words text-muted-foreground">{contact}</span>
             </span>
           </div>
-          <p className="border-y border-dashed border-input py-1.5 font-bold">
+          <p className="border-y border-dashed border-input py-1.5 font-semibold">
             {t("business.page.slipOrder", { number: nextNumber })}
           </p>
           <span aria-hidden="true" className="flex flex-col gap-1.5 py-1">

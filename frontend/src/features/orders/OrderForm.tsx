@@ -410,7 +410,7 @@ export function OrderForm({
           </h2>
           {customerFixed && order ? (
             <div className={KNOWN_CUSTOMER}>
-              <span className="text-lead font-bold">{order.customer.name}</span>
+              <span className="text-lead font-semibold">{order.customer.name}</span>
               <span className="text-body text-ledger-text">{format.phone(order.customer.phone)}</span>
             </div>
           ) : (
@@ -433,7 +433,7 @@ export function OrderForm({
               {found && (
                 <div role="status" className={cn(KNOWN_CUSTOMER, "md:mt-7.5 md:flex-[2_1_0%]")}>
                   <Check aria-hidden="true" className="size-5 flex-none text-marigold-text" strokeWidth={2.5} />
-                  <span className="text-lead font-bold">{found.name}</span>
+                  <span className="text-lead font-semibold">{found.name}</span>
                   <span className="text-body text-ledger-text">
                     {t("orders.form.returning")} ·{" "}
                     {t("customers.orderCount", { count: format.number(found.orderCount) })}
@@ -524,7 +524,7 @@ export function OrderForm({
                 )}
                 <Button
                   variant="outline"
-                  className="ml-auto h-11 rounded-[10px] border-[1.5px] border-primary px-3 text-body font-bold text-primary hover:text-primary md:px-3.5"
+                  className="ml-auto h-11 rounded-[10px] border-[1.5px] border-primary px-3 text-body font-semibold text-primary hover:text-primary md:px-3.5"
                   onClick={() => setAdding(true)}
                 >
                   <Plus aria-hidden="true" />
@@ -651,7 +651,7 @@ export function OrderForm({
               )}
               {/* On phones this is in the bar that stays on screen. */}
               <div className="flex items-center justify-between gap-2.5 rounded-[10px] bg-accent p-3 text-accent-foreground max-md:hidden">
-                <span className="text-lead font-bold">{t("orders.cod")}</span>
+                <span className="text-lead font-semibold">{t("orders.cod")}</span>
                 <span className="text-title font-bold whitespace-nowrap">{codText}</span>
               </div>
             </section>
@@ -661,7 +661,7 @@ export function OrderForm({
               </Alert>
             )}
             <Button
-              className="mt-1 h-13 rounded-[10px] text-lead font-bold max-md:hidden"
+              className="mt-1 h-13 rounded-[10px] text-lead font-semibold max-md:hidden"
               disabled={save.isPending || !canWrite}
               onClick={() => submit(primaryConfirms)}
             >
@@ -689,7 +689,7 @@ export function OrderForm({
         </p>
         <button
           type="button"
-          className="min-h-12.5 cursor-pointer rounded-[10px] bg-marigold-text px-3 text-lead font-bold text-ledger hover:bg-marigold focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-marigold-text disabled:opacity-60"
+          className="min-h-12.5 cursor-pointer rounded-[10px] bg-marigold-text px-3 text-lead font-semibold text-ledger hover:bg-marigold focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-marigold-text disabled:opacity-60"
           disabled={save.isPending || !canWrite}
           onClick={() => submit(primaryConfirms)}
         >
@@ -702,7 +702,7 @@ export function OrderForm({
 
 function Amount({ label, value, strong }: { label: string; value: string; strong?: boolean }) {
   return (
-    <p className={cn("flex justify-between gap-3", strong && "border-t pt-2.5 text-lead font-bold")}>
+    <p className={cn("flex justify-between gap-3", strong && "border-t pt-2.5 text-lead font-semibold")}>
       <span>{label}</span>
       <span className={cn(!strong && "font-semibold")}>{value}</span>
     </p>
@@ -828,7 +828,7 @@ function LineRow({
         </div>
         <p className="col-span-2 flex items-baseline justify-between gap-2.5 md:col-span-1 md:justify-end">
           <span className="text-body text-muted-foreground md:hidden">{t("orders.total")}</span>
-          <span className="font-bold">{format.taka(quantity * price)}</span>
+          <span className="font-semibold">{format.taka(quantity * price)}</span>
         </p>
         <Button
           variant="ghost"
